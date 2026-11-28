@@ -2,9 +2,9 @@
 
 Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Google Antigravity** e demais agentes.
 
-- **1. Data da última atualização:** 2026-11-28 (20:51 BRT / UTC-3)
+- **1. Data da última atualização:** 2026-11-28 (20:59 BRT / UTC-3)
 - **2. Agente responsável pela última execução:** Google Antigravity *(em continuidade à inspeção inicial de offsets/rascunho realizada pelo OpenAI Codex entre 19:59 e 20:08 BRT)*
-- **3. Branch e commit de referência:** Branch `main` | Sem commits realizados (`No commits yet on main`) e sem repositório remoto configurado (em respeito estrito à proibição de commits, pushes ou alterações remotas sem autorização explícita).
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Commit base da Etapa 02: `66f2a0e19c668a529f6271a1730cea90a75b4087` (seguido pelo commit imediato de registro deste handoff). Repositório `Guibas698/QuantumAML` preservado intacto.
 - **4. Etapa e tarefa atuais:** **Etapa 02** — Tarefas `02.1` a `02.5` no estado **`Implementada`** (código, auditoria estrutural/documental, testes unitários `15/15` e 5 notebooks Colab concluídos localmente); Tarefa `02.6` **`Bloqueada`** aguardando execução dos notebooks na conta Google Colab do usuário e retorno do `.zip` de resultados reais. **Etapa 03 não iniciada.**
 - **5. Objetivo da tarefa:** Executar todas as atividades locais autorizadas e viáveis da Etapa 02 (auditoria de acessibilidade, esquema, vazamentos e cronologia temporal do `FM DataV2` / `FM12 Red`, código modular, testes matemáticos/unitários leves e os 5 notebooks executáveis no Google Colab) sem baixar grandes datasets localmente nem inventar resultados empíricos.
 - **6. Atividades concluídas:**
@@ -45,12 +45,11 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
 - **14. Erros conhecidos:**
   - Nenhum erro conhecido no código, testes ou notebooks.
 - **15. Bloqueadores:**
-  - **B-01 (Execução no Colab):** Necessária intervenção do usuário para executar os notebooks em sua conta Google Colab e disponibilizar o pacote `.zip` resultante em `results/stage02/`.
-  - **B-02 (Publicação Git / Open in Colab):** Sem autorização explícita para `git commit`/`git push` e sem URL de repositório remoto GitHub configurada para ativar badges `Open in Colab` clicáveis no `README.md`.
+  - **B-01 (Execução no Colab):** Necessária intervenção do usuário para executar os notebooks em sua conta Google Colab (clicando diretamente nos botões `Open in Colab` já ativos em `https://github.com/Guibas698/QuantumCredit`) e disponibilizar o pacote `.zip` resultante em `results/stage02/`.
 - **16. Próxima ação autorizada:**
-  - Assim que o usuário depositar os resultados exportados do Colab em `results/stage02/` (ou enviar o `.zip`), o próximo agente (Codex ou Antigravity) deve: (1) inspecionar todos os manifestos, CSVs, JSONs e gráficos reais; (2) atualizar as seções empíricas e os Gates `G3`/`G4` em `docs/reports/STAGE_02_REPORT.md` e `docs/TEMPORAL_AUDIT.md`; (3) promover `02.1`–`02.6` para `Testada` / `Aguardando homologação` em `docs/CHECKLIST.md`; e (4) submeter o parecer consolidado à conversa principal (sem iniciar a Etapa 03). Caso o usuário autorize commit/push e informe o repositório remoto GitHub, publicar checkpoint e atualizar os links `Open in Colab` no `README.md` preservando `QuantumAML`.
+  - Assim que o usuário depositar os resultados exportados do Colab em `results/stage02/` (ou enviar o `.zip`), o próximo agente (Codex ou Antigravity) deve: (1) inspecionar todos os manifestos, CSVs, JSONs e gráficos reais; (2) atualizar as seções empíricas e os Gates `G1`–`G5` em `docs/reports/STAGE_02_REPORT.md` e `docs/TEMPORAL_AUDIT.md`; (3) promover `02.1`–`02.6` para `Testada` / `Aguardando homologação` em `docs/CHECKLIST.md`; e (4) submeter o parecer consolidado à conversa principal (sem iniciar a Etapa 03).
 - **17. Critérios de aceite ainda pendentes:**
   - Execução real dos 5 notebooks no Google Colab e incorporação das métricas medidas em `results/stage02/` e `docs/reports/STAGE_02_REPORT.md`.
   - Homologação formal das Etapas 01 e 02 pela conversa principal de planejamento científico.
 - **18. Alterações locais não commitadas:**
-  - Branch `main` sem commits (`No commits yet on main`); todos os arquivos do projeto encontram-se na árvore de trabalho local não rastreada (`??`): `.gitignore`, `AGENTS.md`, `README.md`, `configs/`, `docs/`, `notebooks/`, `results/`, `src/`, `tests/`.
+  - Nenhuma alteração pendente: árvore de trabalho local limpa e sincronizada com `origin/main` (`https://github.com/Guibas698/QuantumCredit`).
