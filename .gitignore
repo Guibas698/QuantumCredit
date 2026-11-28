@@ -1,0 +1,98 @@
+# =============================================================================
+# QuantumCredit — Proteção contra versionamento de dados brutos, credenciais
+# e grandes artefatos (conforme docs/DIRETRIZES.md, seções 2, 3 e 7)
+# =============================================================================
+
+# Credenciais e segredos (NUNCA publicar no GitHub)
+.env
+.env.*
+!.env.example
+*credentials*.json
+*client_secret*.json
+*service_account*.json
+kaggle.json
+*.pem
+*.key
+*.pfx
+*secret*
+
+# Datasets brutos e processados de grande volume (NUNCA publicar dados financeiros brutos)
+data/
+datasets/
+*.sas7bdat
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.orc
+*.arrow
+*.h5
+*.hdf5
+*.db
+*.sqlite
+*.sqlite3
+
+# Checkpoints, pesos de modelos e pacotes pesados do Colab
+checkpoints/
+artifacts/
+outputs/
+wasm/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.cbm
+*.ubj
+*.npy
+*.npz
+
+# Exceções permitidas para documentação, esquemas leves, fixtures e relatórios/métricas compactos de resultados
+!docs/**
+!configs/**
+!tests/fixtures/**
+!results/stage02/**
+results/stage02/**/*.parquet
+results/stage02/**/*.sas7bdat
+results/stage02/**/*.npz
+results/stage02/**/*.zip
+
+# Jupyter / Google Colab
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Python / Ambientes virtuais / Testes locais leves
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

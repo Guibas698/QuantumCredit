@@ -1,0 +1,58 @@
+{
+  "TRAIN": {
+    "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/e00b8817-e716-4e2f-958b-43af6bdf5f77/file_downloaded",
+    "arquivo": "FM DataV2.zip",
+    "zip_bytes_totais": 1076041235,
+    "zip_sha256_publicado": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+    "membro": "FM DataV2/SAS/FM12/red/train.sas7bdat",
+    "offset": 703509682,
+    "compactado": 8069043,
+    "bytes": 34865152,
+    "crc": 182636980,
+    "linhas_cabecalho": 263029,
+    "colunas": 1468,
+    "fim": "DFlag"
+  },
+  "OOS": {
+    "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/e00b8817-e716-4e2f-958b-43af6bdf5f77/file_downloaded",
+    "arquivo": "FM DataV2.zip",
+    "zip_bytes_totais": 1076041235,
+    "zip_sha256_publicado": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+    "membro": "FM DataV2/SAS/FM12/red/oos.sas7bdat",
+    "offset": 684150585,
+    "compactado": 8071956,
+    "bytes": 34865152,
+    "crc": 2016384178,
+    "linhas_cabecalho": 263513,
+    "colunas": 1468,
+    "fim": "DFlag"
+  },
+  "OOT": {
+    "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/e00b8817-e716-4e2f-958b-43af6bdf5f77/file_downloaded",
+    "arquivo": "FM DataV2.zip",
+    "zip_bytes_totais": 1076041235,
+    "zip_sha256_publicado": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+    "membro": "FM DataV2/SAS/FM12/red/oot.sas7bdat",
+    "offset": 692222606,
+    "compactado": 11287009,
+    "bytes": 57147392,
+    "crc": 4097063791,
+    "linhas_cabecalho": 420137,
+    "colunas": 1468,
+    "fim": "DFlag"
+  },
+  "OOU": {
+    "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/c6073523-786c-4768-a842-53ffb8680fc7/file_downloaded",
+    "arquivo": "OutOfUniverse.zip",
+    "zip_bytes_totais": 49938328,
+    "zip_sha256_publicado": "7cf96f338167b141c8d6fb936ccf79bc5decbdff90094d5293a98749186faa79",
+    "membro": "OutOfUniverse/oouandoot_12_red.sas7bdat",
+    "offset": 34493320,
+    "compactado": 15444646,
+    "bytes": 76021760,
+    "crc": 1789425970,
+    "linhas_cabecalho": 526521,
+    "colunas": 1517,
+    "fim": "Orgination_year"
+  }
+}
