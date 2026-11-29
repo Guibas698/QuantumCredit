@@ -90,6 +90,20 @@ Abra o notebook pelo botão abaixo e selecione **Ambiente de execução → Exec
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/04_data_preparation.ipynb)
 
+### Etapa 05 — Baselines clássicos em TRAIN
+
+Execute em ordem. As três buscas podem usar sessões independentes. Guarde cada ZIP para a calibração e a consolidação. O cache persistente do Drive é opcional. Para comparar CUDA e CPU no XGBoost, selecione uma GPU disponível na sua conta do Colab.
+
+| Ordem | Notebook | Acesso |
+|---|---|---|
+| 05.01 | DummyClassifier | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_01_dummy_classifier.ipynb) |
+| 05.02 | Regressão logística | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_02_logistic_regression.ipynb) |
+| 05.03 | XGBoost | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_03_xgboost.ipynb) |
+| 05.04 | Calibração | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_04_calibration.ipynb) |
+| 05.05 | Consolidação | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_05_consolidation.ipynb) |
+
+[Plano de busca e separação temporal](docs/STAGE_05_SEARCH_AMENDMENT.md)
+
 ### Registro de Reprodutibilidade — Experimentos Definitivos
 
 | Experimento | Commit Hash | Configuração | Versão dos Dados | Dependências Principais | Relatório / Artefatos |
