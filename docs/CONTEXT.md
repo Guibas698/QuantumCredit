@@ -5,30 +5,31 @@
 O projeto **QuantumCredit** investiga a aplicação científica e estritamente reproduzível de **Machine Learning clássico**, **Quantum Feature Maps**, **circuitos quânticos simulados**, **modelos híbridos clássico-quânticos** e **adaptação temporal** à avaliação de risco de inadimplência em concessão de crédito.
 
 - **Independência em relação ao `QuantumAML`:** O projeto `QuantumAML` permanece completamente isolado e intocado.
-- **Escopo atual (Etapa 02):** Auditoria documental, estrutural e temporal do dataset prioritário **Freddie Mac — FM DataV2 (`FM12 Red`)** e implementação dos pilotos de viabilidade clássica e quântica para execução no **Google Colab da conta do usuário** (sem contratar serviços pagos adicionais). Não assumimos superioridade ou vantagem quântica a priori.
+- **Estado atual (Etapa 03 — `03.9`):** Protocolo científico e experimental **`v1.1` congelado** (condicionado à confirmação final da conversa principal; progresso **3/10 etapas**), após conclusão e homologação das Etapas 01 e 02 sobre o dataset **Freddie Mac — FM DataV2 (`FM12 Red`)** no **Google Colab da conta do usuário** (sem contratar serviços pagos adicionais). Não assumimos superioridade ou vantagem quântica, não alegamos *concept drift* comprovado apenas por mudanças marginais ou de prevalência e não atribuímos causalidade pandêmica às variações observadas em `OOU`.
 
 ---
 
-## 2. Especificação Científica Reconciliada na Etapa 02
+## 2. Especificação Científica Consolidada (Etapas 02 e 03)
 
-| Dimensão Científica | Definição Reconciliada (Etapa 02) | Fonte Verificada |
+| Dimensão Científica | Definição Consolidada (`v1.1`) | Fonte Verificada |
 |---|---|---|
-| **Dataset prioritário** | Freddie Mac — `FM DataV2` (`FM12 Red`: hipotecas de taxa fixa, *Credit Score* < 730, janela de 12 meses) | Mendeley Data v3 (`DOI: 10.17632/bzr2rxttvz.3`, licença **CC BY 4.0**) |
+| **Dataset fixo** | Freddie Mac — `FM DataV2` (`FM12 Red`: hipotecas de taxa fixa, *Credit Score* < 730, janela de 12 meses) | Mendeley Data v3 (`DOI: 10.17632/bzr2rxttvz.3`, licença **CC BY 4.0**) |
 | **Artigo de referência dos dados** | Mushava & Murray (2024), *Data in Brief*, 54, 110262 | `PMC11220865` (`DOI: 10.1016/j.dib.2024.110262`) |
 | **Variável-alvo (`DFlag`)** | Inadimplência binária (`1` = 3+ parcelas em atraso nos primeiros 12 meses pós-concessão; `0` = caso contrário) | Padrão IFRS 9 / Basileia (`PMC11220865`) |
-| **Partições e volumes (`FM12 Red`)** | `TRAIN` (`263.029`, 2016, `IR=86`), `OOS` (`263.513`, 2016, `IR=85`), `OOT` (`420.137`, 2018, `IR=72`), `OOU` (`526.521`, 2019→COVID-19, `IR=19`) | Tabelas 2 e 3 de `PMC11220865` + cabeçalhos SAS (`configs/fm12_red_v3.json`) |
-| **Atributos elegíveis iniciais** | 8 atributos financeiros contratuais na concessão (`Credit_Score`, `Debt_to_income`, `OLoan_to_value`, `CLoan_to_value`, `Original_amount`, `OEIR`, `Mortgage_Insurance`, `Loan_term`) + atributos estruturais/categóricos limpos de originação (excluindo 47 colunas `servicer_*` pós-concessão de `OOU` e 1.385 proxies geográficos) | Cabeçalhos SAS + [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md) |
-| **Enquadramento temporal** | **Cenário B** — Avaliação temporal `2016 → 2018 → 2019` viável e sem sobreposição; adaptação supervisionada limitada pela omissão da safra `2017` e pelo prazo de 12 meses de maturação dos rótulos | [docs/TEMPORAL_AUDIT.md](TEMPORAL_AUDIT.md) |
-| **Biblioteca quântica principal** | **PennyLane** (`default.qubit` statevector analítico em CPU, `shots=None`, circuitos de `4` e `6` qubits com `RY` + `CNOT` linear e observáveis Pauli `Z` e `ZZ`, pareados com controles não lineares clássicos) | `src/stage02.py` + `DEC-013` |
+| **Partições e volumes (`FM12 Red`)** | `TRAIN` (`263.029`, 2016, `IR=86`), `OOS` (`263.513`, 2016, `IR=85`), `OOT` (`420.137`, 2018, `IR=72`), `OOU` (`526.521`, concessão em 2019 com acompanhamento até 2020, `IR=19`) | Tabelas 2 e 3 de `PMC11220865` + cabeçalhos SAS (`configs/fm12_red_v3.json`) |
+| **Atributos elegíveis (28)** | 8 atributos financeiros contratuais na concessão (`Credit_Score`, `Debt_to_income`, `OLoan_to_value`, `CLoan_to_value`, `Original_amount`, `OEIR`, `Mortgage_Insurance`, `Loan_term`) + 20 atributos estruturais/categóricos limpos de originação (excluindo 47 colunas `servicer_*` pós-concessão de `OOU` e 1.385 proxies geográficos) | Cabeçalhos SAS + [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md) |
+| **Protocolo temporal (`03.5`)** | `TRAIN (2016)` completo como ajuste base; `OOS (2016)` referência retrospectiva contemporânea; **`OOT (2018Q2–Q4)` avaliação prospectiva conservadora principal (confirmatória)**; `OOT (2018Q1)` sensibilidade de lag zero; `OOU (2019Q1–Q4)` regime severo; atualização supervisionada defasada (`TRAIN + 2018Q1 → OOU 2019Q3–Q4`) como análise complementar | [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) Seção 8 |
+| **Arquitetura quântica e controles (`03.2` / `03.9`)** | **PennyLane** (`default.qubit` statevector analítico em CPU, `shots=None`): **`QFM_NC_2L` com `6 qubits` (escolha pragmática principal)**, `4 qubits` como ablação e `8 qubits` excluído da grade principal; controles estáticos **e** adaptativos iso-dimensionais (`R4s/R4a` RBF, `R5s/R5a` polinomial, `R6s/R6a` equivalente exato 1L e `R7s/R7a` sem emaranhamento) | [src/stage03.py](../src/stage03.py) + [src/stage03_frozen_protocol.py](../src/stage03_frozen_protocol.py) |
+| **Contribuição central investigada (`03.1`)** | Codificação angular adaptativa suavizada e causalmente restrita (`E2`) aplicada simetricamente aos atributos numéricos contínuos do ramo linear e aos ângulos do ramo não linear usando apenas covariáveis históricas $\mathcal{H}_{<t}$ (sem assumir melhora a priori) | [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) Seções 4.2 e 6.3 |
 | **Ambiente obrigatório** | Google Colab da conta do usuário para todos os experimentos; ambiente local exclusivo para código modular, documentação, revisão e testes unitários leves (`pytest`) | [docs/DIRETRIZES.md](DIRETRIZES.md) e `DEC-009` |
 
 ---
 
 ## 3. Arquitetura de Execução (Local Leve → Google Colab da Conta do Usuário)
 
-1. **Aquisição seletiva inteligente:** Uso de requisições `HTTP 206 Range` com descompressão `DEFLATE` em fluxo sobre os offsets exatos catalogados em `configs/fm12_red_v3.json` (`40,89 MiB` baixados vs. `1,05 GiB` dos pacotes completos), seguidos de cache `.parquet` seletivo das colunas de originação.
-2. **Isolamento estrito dos conjuntos de teste:** Nos pilotos da Etapa 02 (`02_04` e `02_05`), utiliza-se **exclusivamente a partição `TRAIN` (`2016Q1–Q3` desenvolvimento vs. `2016Q4` validação natural)**; `OOS`, `OOT` e `OOU` permanecem intocados para o protocolo experimental definitivo.
-3. **Hardware e registro de aceleradores (`DEC-009`):** Todos os notebooks verificam e registram CPU, RAM, disco e modelo/VRAM de eventuais GPUs disponíveis na conta Colab do usuário, priorizando simulação analítica statevector em CPU para 4–6 qubits e vedando contratação de serviços pagos adicionais.
+1. **Aquisição seletiva inteligente:** Uso de requisições `HTTP 206 Range` com descompressão `DEFLATE` em fluxo sobre os offsets exatos catalogados em `configs/fm12_red_v3.json` (`40,89 MiB` baixados vs. `1,05 GiB` dos pacotes completos), seguidos de cache `.parquet` seletivo das colunas de originação (`~18,60 MiB`).
+2. **Blindagem e transparência sobre os conjuntos de avaliação:** Estatísticas descritivas agregadas de `OOS`, `OOT` e `OOU` foram auditadas nas Tarefas `02.1`–`02.3` (exposição registrada na Seção 9 de `EXPERIMENTAL_PROTOCOL.md`); entretanto, todos os pilotos preditivos (`02.4`, `02.5`) e a validação de escala (`03.7`) utilizaram **exclusivamente `TRAIN`**, mantendo métricas preditivas externas intocadas antes do congelamento `v1.1`.
+3. **Escala real medida vs. projeções (`03.7`):** Em `03_protocol_validation.ipynb` (`main@70f5e6a`), `QFM_NC_2L (6q)` transformou `25.000` contratos em `1,85 s`, `50.000` em `3,71 s` e `191.072` (desenvolvimento interno completo) em `14,20 s` (valores **medidos**); tempos para `263.029` (`TRAIN` completo, `≈ 19,5 s`), `OOT` (`≈ 31 s`) e `OOU` (`≈ 39 s`) são **projeções lineares**.
 
 ---
 

@@ -23,7 +23,7 @@
 4. **Concentração Exponencial em Kernels e Embeddings Quânticos (Thanasilp et al., 2024):**
    - *Referência:* Thanasilp, S., Wang, S., Cerezo, M., & Holmes, Z. (2024). *Exponential concentration in quantum kernel methods*. **Nature Communications**, 15, 5200.
    - *Síntese técnica:* Embeddings excessivamente expressivos, profundos ou com número elevado de qubits e observáveis globais sofrem concentração exponencial das variâncias dos observáveis em torno de constantes.
-   - *Implicação de projeto:* Fundamenta nossa restrição a circuitos rasos (`4` e `6` qubits, avaliando `8` qubits apenas com monitoria explícita da variância empírica dos observáveis) e observáveis locais de 1 e 2 corpos ($\langle Z_i \rangle, \langle Z_i Z_{i+1} \rangle$).
+   - *Implicação de projeto (sem alegar concentração empírica em larguras pequenas):* A literatura motiva restringir a arquitetura a circuitos rasos e observáveis locais de 1 e 2 corpos ($\langle Z_i \rangle, \langle Z_i Z_{i+1} \rangle$), monitorando descritivamente a variância empírica dos observáveis em `4`, `6` e `8` qubits. Ressalta-se que diferenças de variância observadas entre três larguras finitas (`4q`, `6q`, `8q`) constituem apenas diagnóstico descritivo de condicionamento e **não comprovam concentração exponencial de medida nem *barren plateaus***.
 
 ---
 
@@ -39,7 +39,7 @@
 
 3. **Mudança Distribucional em Dados Tabulares (Gardner et al., 2023):**
    - *Referência:* Gardner, J., Popovic, Z., & Schmidt, L. (2023). *Benchmarking distribution shift in tabular data with TableShift*. **NeurIPS 2023 Datasets and Benchmarks**.
-   - *Síntese técnica:* Demonstra que em bases tabulares reais coexistem mudanças em $P(X)$ (*covariate shift*) e mudanças em $P(Y \mid X)$ (*concept shift*), e que modelos lineares/gradient boosting bem regularizados constituem baselines difíceis de superar por arquiteturas complexas — reforçando nosso desenho fatorial pareado `M1`–`M4`.
+   - *Síntese técnica e cautela metodológica:* Em bases tabulares reais podem coexistir alterações em $P(X)$ e alterações em $P(Y \mid X)$ (as quais não podem ser comprovadas apenas por diferenças marginais ou de prevalência), e modelos lineares/gradient boosting bem regularizados constituem referências fortes — reforçando nosso desenho fatorial pareado `M1`–`M4` com controles estáticos e adaptativos equivalentes.
 
 ---
 
@@ -69,4 +69,4 @@ Estudos recentes aplicaram circuitos variacionais e kernels quânticos a *credit
 - Predominam divisões aleatórias estáticas ou bases reduzidas (ex.: *German*, *Australian* ou recortes pequenos), sem separar formalmente `OOS`, `OOT` e `OOU` sob restrição estrita de maturação de rótulos de 12 meses;
 - Pouca atenção é dada à equivalência analítica exata entre circuitos rasos comutativos e polinômios trigonométricos clássicos, bem como à saturação da codificação $\arctan$ sob deslocamento macroeconômico de covariáveis.
 
-> **Posicionamento cauteloso (sem alegação prematura de originalidade ou superioridade):** O `QuantumCredit` não reivindica vantagem quântica computacional ou preditiva. Sua contribuição metodológica reside em formular e testar rigorosamente — com controles clássicos exatos e não lineares pareados sobre `1,47 milhão` de contratos hipotecários reais — se uma **codificação angular adaptativa suavizada e causalmente restrita (`E2`)** estabiliza observáveis quânticos não comutativos (`QFM_NC_2L`) sob deslocamento temporal de covariáveis sem destruir informação financeira absoluta.
+> **Posicionamento cauteloso (sem alegação de originalidade absoluta, vantagem quântica ou melhora garantida):** O `QuantumCredit` não reivindica vantagem quântica computacional ou preditiva nem assume que a adaptação melhore necessariamente o desempenho. Sua contribuição metodológica reside em formular e testar rigorosamente — com controles clássicos exatos e não lineares estáticos e adaptativos de igual orçamento dimensional sobre `1,47 milhão` de contratos hipotecários reais — os efeitos principais e a interação fatorial entre uma **codificação angular adaptativa suavizada e causalmente restrita (`E2`)** e uma arquitetura não comutativa (`QFM_NC_2L`) sob deslocamento temporal entre safras.

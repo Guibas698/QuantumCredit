@@ -1,0 +1,35 @@
+{
+  "protocol_id": "quantumcredit-stage03-protocol-v1.1",
+  "task": "03.9_protocol_homologation_and_freeze",
+  "freeze_date": "2026-11-29",
+  "status": "congelado_v1.1_condicionado_a_confirmacao_final_da_conversa_principal",
+  "progress_reported": "3/10 etapas (condicionado a confirmacao da conversa principal)",
+  "external_predictive_metrics_consulted": false,
+  "stage04_started": false,
+  "frozen_files": {
+    "docs/EXPERIMENTAL_PROTOCOL.md": {
+      "sha256": "a99115390e9aea98f70ad7c32e75469305c91ebd3b3794f8f2a0f5443dcbfdc2",
+      "bytes": 33590
+    },
+    "configs/stage03_experimental_protocol.json": {
+      "sha256": "78255f9eda508f50b58c0d2e075539b0115680a8105417ba0665e50311a70e92",
+      "bytes": 15264
+    },
+    "configs/fm12_red_v3.json": {
+      "sha256": "91f29a0ec3fa958eeec49488bcb9eeb0ad275b1fac997d807187592e275e21aa",
+      "bytes": 2163
+    },
+    "src/stage02.py": {
+      "sha256": "e5a03b2dcf6e62fe0ea8f22db5549a606312736b34c38df0ef37237169380654",
+      "bytes": 88476
+    },
+    "src/stage03.py": {
+      "sha256": "21389c572f5179312c93697f5f9a29d7435b6f54e77eb5db7fefb936e0a80623",
+      "bytes": 42555
+    },
+    "src/stage03_frozen_protocol.py": {
+      "sha256": "0f1c4aec32b58dc0f833ca5e2d09201bd25a7c43c2fd8cf55da940638d0f4826",
+      "bytes": 23626
+    }
+  }
+}

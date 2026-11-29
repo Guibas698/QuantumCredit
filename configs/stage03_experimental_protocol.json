@@ -1,7 +1,22 @@
 {
-  "protocol_id": "quantumcredit-stage03-protocol-v1",
-  "status": "aguardando_homologacao_conversa_principal",
+  "protocol_id": "quantumcredit-stage03-protocol-v1.1",
+  "supersedes": "quantumcredit-stage03-protocol-v1",
+  "status": "congelado_v1.1_condicionado_a_confirmacao_final_da_conversa_principal",
+  "freeze": {
+    "freeze_date": "2026-11-29",
+    "task": "03.9",
+    "rule": "Arquitetura, hipóteses, contrastes, métricas, amostragem, sementes, margens (regra de derivação) e critérios de interpretação ficam congelados antes de qualquer consulta a métricas preditivas de OOS, OOT ou OOU. Qualquer alteração posterior exige nova versão do protocolo, registro em DECISIONS.md e justificativa independente dos resultados externos.",
+    "frozen_artifacts": [
+      "docs/EXPERIMENTAL_PROTOCOL.md",
+      "configs/stage03_experimental_protocol.json",
+      "src/stage03.py",
+      "src/stage03_frozen_protocol.py"
+    ],
+    "integrity_manifest": "configs/stage03_protocol_freeze_manifest.json",
+    "external_predictive_metrics_consulted_before_freeze": false
+  },
   "stage02_audited_commit": "732aafacb82cafbe95476cedcdd348e1226dfc76",
+  "stage03_colab_validation_commit": "70f5e6a553c4962f51f6113a46ce097a52a8fdeb",
   "dataset": {
     "name": "Freddie Mac FM DataV2 — FM12 Red",
     "doi": "10.17632/bzr2rxttvz.3",
@@ -10,48 +25,67 @@
     "total_contracts": 1473200,
     "total_defaults": 37905,
     "eligible_origination_columns": 28,
-    "prior_exposure_disclosure": "Estatísticas descritivas agregadas (contagens, prevalências trimestrais e quantis marginais) de OOS, OOT e OOU foram inspecionadas na auditoria da Etapa 02; nenhum rótulo individual de OOS, OOT ou OOU foi ou será usado para seleção de variáveis, arquiteturas ou hiperparâmetros."
+    "modification_allowed": false,
+    "prior_exposure_disclosure": "Estatísticas descritivas agregadas (contagens, prevalências trimestrais e quantis marginais) de OOS, OOT e OOU foram inspecionadas na auditoria da Etapa 02; nenhum rótulo individual nem métrica preditiva de OOS, OOT ou OOU foi usado para seleção de variáveis, arquiteturas, hiperparâmetros ou critérios."
   },
   "seeds": {
     "primary_seed": 202603,
+    "confirmatory_fit_seed": 202603,
     "stability_seeds": [202603, 202613, 202623, 202633, 202643],
+    "subsample_seeds_25k_50k": [202603, 202613, 202623, 202633, 202643],
     "bootstrap_seed": 202699,
-    "bootstrap_replicates": 2000
+    "bootstrap_replicates": 2000,
+    "seed_interpretation": "Sementes de estabilidade quantificam variabilidade algorítmica/subamostral; não são populações independentes e não entram em testes de hipótese como réplicas."
   },
   "sampling": {
-    "primary_train_sizes": [25000, 50000],
-    "evaluate_full_train_dev_if_within_budget_s": 180.0,
+    "primary_scale": "TRAIN_completo",
+    "final_fit_rows": 263029,
+    "internal_development_rows_2016Q1_Q3": 191072,
+    "internal_validation_rows_2016Q4": 71957,
+    "scale_analysis_train_sizes": [25000, 50000],
+    "scale_analysis_role": "secundaria_descritiva",
+    "subsample_scheme": "amostragem aleatória simples sem reposição dentro de TRAIN, com prevalência natural (sem cota de positivos)",
     "preserve_natural_prevalence_in_eval": true,
     "artificial_positive_cap": null,
     "auxiliary_enrichment": {
       "enabled_as_ablation": true,
+      "role": "exploratoria",
       "target_positive_rate": 0.05,
       "mandatory_prior_correction": "bayes_elkan_analytical",
       "calibration_split": "particao_interna_independente_de_TRAIN"
     }
   },
   "adaptive_encoding": {
-    "primary_mode": "E2_causal_historical_damped_clipped",
+    "primary_mode": "causal_damped",
+    "primary_label": "E2_causal_historical_damped_clipped",
     "candidates": ["E0_static", "E1_causal_full", "E2_causal_damped_clipped", "E3_transductive_batch_sensitivity"],
     "shrinkage_alpha_grid": [0.25, 0.5, 0.75],
     "mean_shift_clip_sigma": 1.5,
     "std_ratio_clip": 1.5,
     "angle_mapping": "2 * arctan(z / scale)",
-    "default_scale": 1.0
+    "default_scale": 1.0,
+    "history_window_rule": "Para pontuar o trimestre t, covariáveis não rotuladas do trimestre t-1 (para 2018Q1: TRAIN 2016Q4; para 2019Q1: OOT 2018Q4).",
+    "branch_treatment": {
+      "linear_branch": "AdaptiveLinearStandardizer sobre os atributos numéricos contínuos de concessão (num_cols do pré-processador; padronizados no treino). Indicadores one-hot/binários nunca são adaptados.",
+      "nonlinear_branch": "PCA estática ajustada no treino -> AdaptiveAngularEncoder (mesmo modo, alpha, limites e janela histórica do ramo linear) -> mapa não linear -> StandardScaler ajustado no treino.",
+      "same_history_for_all_components": true,
+      "implementation": "src/stage03_frozen_protocol.py::build_factorial_feature_pipeline + set_adaptation_history",
+      "alpha_selection": "alpha selecionado separadamente para cada modelo adaptativo com a mesma grade e o mesmo critério interno; o valor escolhido é registrado no manifesto antes da avaliação externa."
+    }
   },
   "quantum_architectures": {
     "backend": "PennyLane default.qubit analytical statevector (CPU)",
     "shots": null,
-    "primary_qubits": [4, 6],
-    "exploratory_scale_check_qubits": [8],
-    "max_single_pass_50k_budget_s": 60.0,
+    "primary_qubits": 6,
+    "ablation_qubits": 4,
+    "excluded_from_main_grid_qubits": [8],
     "candidates": {
       "QFM_1L_Legacy": {
         "layers": 1,
         "gates": ["RY(theta_i)", "CNOT_linear_cascade"],
         "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
         "classical_exact_equivalent": "E[Z_i] = prod_{j<=i} cos(theta_j); E[Z_i Z_{i+1}] = cos(theta_{i+1})",
-        "role": "ablacao_equivalencia_classica_exata"
+        "role": "controle_R6_equivalencia_classica_exata"
       },
       "QFM_NC_2L": {
         "layers": 2,
@@ -70,26 +104,35 @@
         "layers": 2,
         "gates": ["RY(theta_i + pi/4)", "RZ(theta_{(i+1)%n})", "RX(theta_i)"],
         "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
-        "role": "ablacao_sem_emaranhamento"
+        "role": "controle_R7_sem_emaranhamento"
       }
     }
   },
   "factorial_models": {
-    "M1_Classical_Static": "Atributos de concessão + pré-processamento estático (TRAIN) + classificador regularizado",
-    "M2_Classical_Adaptive": "Atributos de concessão + alinhamento causal suavizado E2 + classificador regularizado",
-    "M3_Hybrid_Static": "Atributos de concessão estáticos concatenados com QFM_NC_2L sob codificação estática E0",
-    "M4_Hybrid_Adaptive": "Atributos de concessão concatenados com QFM_NC_2L sob codificação angular adaptativa causal E2"
+    "M1_Classical_Static": {"representation": "classical", "adaptation": "static"},
+    "M2_Classical_Adaptive": {"representation": "classical", "adaptation": "causal_damped"},
+    "M3_Hybrid_Static": {"representation": "hybrid_qfm_nc", "adaptation": "static", "n_qubits": 6},
+    "M4_Hybrid_Adaptive": {"representation": "hybrid_qfm_nc", "adaptation": "causal_damped", "n_qubits": 6},
+    "classifier": "LogisticRegression L2, C in [0.01, 0.1, 1.0, 10.0], class_weight=None, max_iter=2000"
   },
-  "controls_and_baselines": [
-    "R0_Dummy_Prior",
-    "R1_XGBoost_Static_and_Adaptive",
-    "R2_PCA_Linear_NoCircuit",
-    "R3_Quantum_Isolated_QFM_NC",
-    "R4_Classical_Plus_RBF_IsoDim",
-    "R5_Classical_Plus_PolyTrig_IsoDim",
-    "R6_Classical_Exact_1L_CosineProd_Control",
-    "R7_Hybrid_QFM_NC_NoEntanglement"
-  ],
+  "controls_and_baselines": {
+    "R0_Dummy_Prior": {"role": "referencia_minima"},
+    "R1s_XGBoost_Static": {"representation": "classical", "adaptation": "static"},
+    "R1a_XGBoost_Adaptive": {"representation": "classical", "adaptation": "causal_damped"},
+    "R2_PCA_Linear_NoCircuit": {"representation": "pca_linear", "adaptation": "static"},
+    "R3s_Quantum_Isolated": {"representation": "quantum_only", "adaptation": "static"},
+    "R3a_Quantum_Isolated": {"representation": "quantum_only", "adaptation": "causal_damped"},
+    "R4s_Classical_Plus_RBF": {"representation": "hybrid_rbf", "adaptation": "static", "rbf_gamma_rule": "scale = 1/(n*Var(theta_treino))"},
+    "R4a_Classical_Plus_RBF": {"representation": "hybrid_rbf", "adaptation": "causal_damped", "rbf_gamma_rule": "scale = 1/(n*Var(theta_treino))"},
+    "R5s_Classical_Plus_Poly2": {"representation": "hybrid_poly", "adaptation": "static", "features": "[theta_i^2] ++ [theta_i*theta_{i+1}]"},
+    "R5a_Classical_Plus_Poly2": {"representation": "hybrid_poly", "adaptation": "causal_damped", "features": "[theta_i^2] ++ [theta_i*theta_{i+1}]"},
+    "R6s_Classical_Plus_Exact1L": {"representation": "hybrid_exact_1l", "adaptation": "static"},
+    "R6a_Classical_Plus_Exact1L": {"representation": "hybrid_exact_1l", "adaptation": "causal_damped"},
+    "R7s_Classical_Plus_NoEntanglement": {"representation": "hybrid_qfm_noent", "adaptation": "static"},
+    "R7a_Classical_Plus_NoEntanglement": {"representation": "hybrid_qfm_noent", "adaptation": "causal_damped"},
+    "M4ang_Sensitivity_AngularOnly": {"representation": "hybrid_qfm_nc", "adaptation": "causal_damped", "adapt_linear_branch": false, "role": "sensibilidade_exploratoria"},
+    "isodimensional_budget": "Todos os híbridos e controles R4–R7 usam d_linear + (2n - 1) características, com os mesmos ângulos de entrada, a mesma grade de C e o mesmo procedimento de seleção."
+  },
   "temporal_protocol": {
     "train_cohort": "TRAIN (2016Q1–2016Q4)",
     "train_labels_available_zero_lag": "2018-01-01",
@@ -102,24 +145,106 @@
     "complementary_lagged_supervised_update": {
       "update_cohort": "OOT 2018Q1 (desfechos 12m maduros em 2019-04-01 sem lag / 2019-07-01 com lag conservador de 1T)",
       "eligible_eval_cohorts": ["OOU 2019Q3", "OOU 2019Q4"],
+      "role": "complementar",
       "caveat": "Não dispõe de desfechos ocorridos durante o choque de 2020; avalia apenas recalibração pré-choque."
     }
   },
   "metrics": {
     "primary": ["average_precision", "brier_score"],
+    "direction": {"average_precision": "max", "brier_score": "min", "roc_auc": "max", "log_loss": "min"},
+    "contrast_orientation": "Todos os contrastes são reportados como melhoria: AP(B) - AP(A) e Brier(A) - Brier(B); positivo = B melhor.",
     "secondary": [
       "roc_auc",
       "log_loss",
       "calibration_intercept",
       "calibration_slope",
-      "brier_skill_score",
+      "brier_skill_score_vs_train_prior",
+      "brier_skill_score_vs_cohort_climatology",
+      "ap_lift_over_prevalence",
       "precision_at_train_threshold",
       "recall_at_train_threshold",
       "psi_max",
       "wasserstein_mean",
+      "ks_mean",
       "wall_time_s",
       "peak_rss_mib",
       "quantum_resources"
     ]
+  },
+  "statistical_inference": {
+    "confirmatory_cohort": "OOT 2018Q2–2018Q4",
+    "confirmatory_family_F1": {
+      "contrasts": {
+        "C1": "M2 vs M1 (efeito da adaptação, ramo clássico)",
+        "C2": "M4 vs M3 (efeito da adaptação, híbrido)",
+        "C3": "M3 vs M1 (efeito da representação híbrida, estático)",
+        "C4": "M4 vs M2 (efeito da representação híbrida, adaptativo)",
+        "C5": "Interação (M4 - M3) - (M2 - M1)",
+        "C6": "M4 vs R4a (especificidade frente a RBF adaptativo)",
+        "C7": "M4 vs R5a (especificidade frente a polinomial adaptativo)",
+        "C8": "M4 vs R7a (contribuição do emaranhamento sob adaptação)"
+      },
+      "metrics": ["average_precision", "brier_score"],
+      "n_hypotheses": 16,
+      "null_hypothesis": "H0: contraste orientado = 0 (bilateral)",
+      "p_value": "bootstrap pareado centrado: p = (1 + #{|T*_b - T_obs| >= |T_obs|}) / (B + 1)",
+      "multiplicity": "Holm-Bonferroni sobre as 16 hipóteses, FWER = 0.05",
+      "fit_used": "ajuste com confirmatory_fit_seed em TRAIN completo"
+    },
+    "secondary_families": {
+      "F2_static_controls_OOT": "M3 vs R4s, R5s, R6s, R7s; M4 vs R6a — Holm dentro da família",
+      "F3_adaptation_variants_OOT": "E2 vs E0, E2 vs E1, M4 vs M4ang — Holm dentro da família",
+      "F4_other_cohorts": "Repetição de F1 em OOS, OOT 2018Q1 e cada trimestre de OOU — Holm dentro de cada coorte; interpretação descritiva/de suporte",
+      "F5_lagged_supervised_update": "Atualização TRAIN + OOT 2018Q1 vs estático em OOU 2019Q3–Q4 — Holm dentro da família"
+    },
+    "bootstrap": {
+      "type": "pareado_estratificado",
+      "strata": "trimestre_de_concessao x DFlag",
+      "replicates": 2000,
+      "seed": 202699,
+      "ci_decision": "percentil 95%",
+      "ci_equivalence": "percentil 90% (TOST)",
+      "dependence_sensitivity": "bootstrap por blocos de trimestre (Loanref ordenado) reportado como sensibilidade"
+    },
+    "margins": {
+      "rule": "delta_AP = 0.10 * (AP_M1 - AP_R0); delta_Brier = 0.10 * (Brier_R0 - Brier_M1), calculados na validação interna TRAIN 2016Q1–Q3 -> 2016Q4 com M1 e R0 e registrados no manifesto antes de qualquer avaliação externa",
+      "fraction": 0.10,
+      "justification": "Perder até 10% do ganho do modelo clássico de referência sobre o classificador de prior é considerado irrelevante na prática; margem expressa na mesma escala de skill para AP e Brier.",
+      "illustrative_stage02_values": {"delta_AP": 0.00204, "delta_Brier": 0.000008, "note": "valores ilustrativos do piloto 25k; os definitivos serão recalculados com TRAIN completo"},
+      "if_no_internal_skill": "interromper e submeter à conversa principal"
+    },
+    "non_significance_is_not_equivalence": true,
+    "equivalence_tests": {
+      "method": "TOST com IC 90% inteiramente em (-delta, +delta)",
+      "prespecified_pairs": ["M4 vs R4a", "M4 vs R5a", "M4 vs R7a", "M2 vs M1", "M4 vs M3"],
+      "role": "secundario"
+    },
+    "non_inferiority": "limite inferior do IC 95% da melhoria > -delta (unilateral 2,5%)",
+    "hyperparameter_selection": "Dentro de TRAIN: maior AP na validação interna 2016Q4, restrito a Brier <= melhor Brier da mesma família + delta_Brier interno; empates resolvidos pelo modelo mais regularizado (menor C) e menor alpha."
+  },
+  "success_criteria": {
+    "per_contrast_categories": [
+      "superioridade_em_ambas",
+      "superioridade_em_<metrica>_com_nao_inferioridade_em_<outra>",
+      "superioridade_em_<metrica>_sem_nao_inferioridade_em_<outra>",
+      "conflito_melhora_<metrica>_piora_<outra>",
+      "inferioridade",
+      "nao_inferioridade_sem_superioridade",
+      "inconclusivo"
+    ],
+    "success_definition": "Sucesso de um contraste = superioridade em ambas OU superioridade Holm-significativa em uma co-primária com não inferioridade na outra.",
+    "conflict_handling": "Conflito AP x Brier nunca é declarado sucesso; reportar como trade-off discriminação/calibração, com calibration intercept/slope e Brier após recalibração ajustada apenas em partição interna de TRAIN (secundário).",
+    "H1_adaptation": "Sucesso se C2 (ou C1) atender a definição de sucesso.",
+    "H2_hybrid_representation": "Sucesso se C3 ou C4 atender a definição de sucesso.",
+    "H3_quantum_specificity": "Requer sucesso de C4 E sucesso de C6, C7 e C8; caso contrário, não se atribui o ganho à estrutura quântica.",
+    "H_interaction": "C5 positivo e Holm-significativo indica que a adaptação beneficia mais o híbrido que o clássico; não significativo não implica ausência de interação."
+  },
+  "claims_policy": {
+    "quantum_advantage": "proibido alegar",
+    "concept_drift": "não alegar comprovação; descrever mudanças como compatíveis com alteração em P(Y|X) apenas quando suportadas por análises condicionais",
+    "pandemic_causality": "não atribuir causalidade; usar 'temporalmente coincidente com o período pandêmico'",
+    "six_qubit_choice": "escolha pragmática pré-especificada por critérios não preditivos; não alegar optimalidade",
+    "measure_concentration": "não alegar; reportar apenas variância média dos observáveis medida",
+    "projections": "toda quantidade não medida deve ser rotulada como projeção"
   }
 }

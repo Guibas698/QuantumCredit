@@ -12,12 +12,13 @@ Antes de qualquer intervenção no repositório, siga o protocolo de início de 
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Estado atual de transferência entre agentes, bloqueadores e próxima ação autorizada |
 | [docs/CHECKLIST.md](docs/CHECKLIST.md) | Planejamento numerado por etapas e estado de execução/homologação |
 | [docs/CONTEXT.md](docs/CONTEXT.md) | Contexto científico, dataset `FM DataV2` (`FM12 Red`) e arquitetura adaptada ao Colab |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Registro auditável de decisões científicas/técnicas (`DEC-001` a `DEC-019`) |
-| [docs/RESEARCH.md](docs/RESEARCH.md) | Revisão bibliográfica crítica (Fourier quântico, concentração, TTA tabular e calibração) |
-| [docs/EXPERIMENTAL_PROTOCOL.md](docs/EXPERIMENTAL_PROTOCOL.md) | Protocolo científico e experimental consolidado da Etapa 03 (`v1.0`) |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Registro auditável de decisões científicas/técnicas (`DEC-001` a `DEC-023`) |
+| [docs/RESEARCH.md](docs/RESEARCH.md) | Revisão bibliográfica crítica (Fourier quântico, substitutos clássicos, TTA tabular e calibração) |
+| [docs/EXPERIMENTAL_PROTOCOL.md](docs/EXPERIMENTAL_PROTOCOL.md) | Protocolo científico e experimental congelado da Etapa 03 (`v1.1` — Tarefa `03.9`) |
 | [docs/TEMPORAL_AUDIT.md](docs/TEMPORAL_AUDIT.md) | Auditoria cronológica das coortes e viabilidade causal de adaptação temporal (Tarefa 02.3) |
 | [docs/reports/STAGE_02_REPORT.md](docs/reports/STAGE_02_REPORT.md) | Relatório consolidado da Etapa 02, avaliação dos Gates `G1`–`G5` e parecer final |
 | [docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md](docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md) | Análise científica aprofundada da Etapa 02 para reunião de orientação acadêmica |
+| [docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md](docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md) | Parecer científico consolidado da Etapa 03 (`v1.1`) para reunião de orientação acadêmica |
 | [docs/DIRETRIZES.md](docs/DIRETRIZES.md) | Texto normativo integral das diretrizes permanentes incorporadas na Etapa 01 |
 | [notebooks/README.md](notebooks/README.md) | Especificação técnica dos notebooks Colab e instruções de reutilização de sessão |
 
@@ -29,22 +30,28 @@ quantica_artigos/
 ├── README.md                        # Visão geral e catálogo de experimentos no Google Colab
 ├── .gitignore                       # Bloqueio de dados brutos, credenciais e pacotes pesados
 ├── configs/
-│   └── fm12_red_v3.json             # Offsets HTTP Range, CRCs e metadados verificados (FM12 Red)
+│   ├── fm12_red_v3.json             # Offsets HTTP Range, CRCs e metadados verificados (FM12 Red)
+│   ├── stage03_experimental_protocol.json    # Especificação versionável do protocolo congelado v1.1
+│   └── stage03_protocol_freeze_manifest.json # Hashes SHA-256 dos artefatos congelados na Tarefa 03.9
 ├── docs/
-│   ├── CONTEXT.md                   # Contexto científico e arquitetura experimental
-│   ├── CHECKLIST.md                 # Checklist numerado e estados oficiais
-│   ├── DECISIONS.md                 # Histórico imutável de decisões
+│   ├── CONTEXT.md                   # Contexto científico e arquitetura experimental consolidada
+│   ├── CHECKLIST.md                 # Checklist numerado e estados oficiais (progresso 3/10 condicionado)
+│   ├── DECISIONS.md                 # Histórico imutável de decisões (DEC-001 a DEC-023)
 │   ├── DIRETRIZES.md                # Diretrizes permanentes
+│   ├── EXPERIMENTAL_PROTOCOL.md     # Protocolo científico e experimental congelado (v1.1)
 │   ├── HANDOFF.md                   # Estado de transferência entre agentes (18 campos)
+│   ├── RESEARCH.md                  # Revisão bibliográfica e posicionamento teórico
 │   ├── TEMPORAL_AUDIT.md            # Linha do tempo das coortes e análise do Cenário B
-│   └── reports/
-│       └── STAGE_02_REPORT.md       # Relatório consolidado da Etapa 02
-├── notebooks/                       # 5 notebooks executáveis da Etapa 02 (Google Colab)
+│   └── reports/                     # Relatórios científicos das Etapas 02 e 03
+├── notebooks/                       # 6 notebooks executáveis e validados no Google Colab (Etapas 02 e 03)
 ├── results/
-│   └── stage02/                     # Resultados compactos transferíveis (dataset, temporal, classical, quantum)
+│   ├── stage02/                     # Resultados compactos da Etapa 02 (dataset, temporal, classical, quantum)
+│   └── stage03/protocol_validation/ # Benchmarks medidos em TRAIN (25k, 50k e 191k) e diagnósticos da Etapa 03
 ├── src/
-│   └── stage02.py                   # Módulo modular reproduzível da Etapa 02
-└── tests/                           # Testes unitários leves e validação estrutural dos notebooks
+│   ├── stage02.py                   # Módulo reproduzível da Etapa 02 (preservado intacto)
+│   ├── stage03.py                   # Módulo validado no Colab em 70f5e6a (preservado intacto)
+│   └── stage03_frozen_protocol.py   # Pipelines simétricos, controles estáticos/adaptativos e inferência v1.1
+└── tests/                           # Testes unitários, estruturais e de congelamento metodológico
 ```
 
 ---

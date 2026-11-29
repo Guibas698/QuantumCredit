@@ -1,235 +1,361 @@
 # Protocolo Científico e Experimental Consolidado (`EXPERIMENTAL_PROTOCOL.md`)
 
 **Projeto:** `QuantumCredit`  
-**Versão:** `v1.0` (Etapa 03) · **Configuração associada:** [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json)  
-**Estado:** `Aguardando homologação` *(somente será considerado congelado após aprovação formal pela conversa principal de planejamento científico; vedado iniciar a Etapa 04 antes da homologação).*
+**Versão:** `v1.1` (Tarefa `03.9` — homologação e congelamento) · substitui a `v1.0` (Tarefa `03.8`)  
+**Configuração associada:** [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json) · **Manifesto de integridade:** [configs/stage03_protocol_freeze_manifest.json](../configs/stage03_protocol_freeze_manifest.json)  
+**Implementação de referência:** [src/stage03.py](../src/stage03.py) (inalterado desde a validação no Colab em `70f5e6a`) + [src/stage03_frozen_protocol.py](../src/stage03_frozen_protocol.py) (componentes da `v1.1`)  
+**Estado:** `Congelado (v1.1)` — **condicionado à confirmação final da conversa principal**. A Etapa 04 não é iniciada automaticamente.
+
+> [!IMPORTANT]
+> **Regra de congelamento:** arquitetura, hipóteses, contrastes, métricas, amostragem, sementes, regra de derivação das margens e critérios de interpretação ficam fixados **antes de qualquer consulta a métricas preditivas de `OOS`, `OOT` ou `OOU`**. Até a data do congelamento, nenhuma métrica preditiva dessas partições foi calculada. Qualquer alteração posterior exige nova versão do protocolo, registro em [DECISIONS.md](DECISIONS.md) e justificativa independente dos resultados externos; análises não previstas aqui serão rotuladas como **exploratórias (post hoc)**.
+
+### Alterações da `v1.0` para a `v1.1` (ajustes obrigatórios da conversa principal)
+
+| # | Ajuste | Onde |
+|---|---|---|
+| 1 | Versões estáticas **e** adaptativas de RBF, polinomial, equivalente 1L e circuito sem emaranhamento, com orçamento dimensional e condições equivalentes | Seções 6.2–6.4 |
+| 2 | Contraste de interação $(M4 - M3) - (M2 - M1)$ com sentido definido para métricas de maximização e minimização | Seção 11.2 |
+| 3 | Critérios formais de sucesso com `AP` e `Brier`, incluindo resultados conflitantes | Seção 12 |
+| 4 | Família de hipóteses, contrastes, p-valores e procedimento de Holm-Bonferroni | Seção 11 |
+| 5 | Ausência de significância ≠ equivalência; margens justificadas para não inferioridade/equivalência | Seção 12.3 |
+| 6 | Especificação de quais características são adaptadas em cada ramo, com tratamento idêntico nos controles | Seção 6.3 |
+| 7 | Revisão de afirmações excessivas (concept drift, pandemia, optimalidade de 6 qubits, concentração de medida, superioridade quântica) | Seções 3, 5, 15 e política de alegações |
+| 8 | Separação entre resultados medidos e projeções | Seção 16 |
+| 9 | Congelamento formal antes de métricas externas | Cabeçalho e Seção 17 |
+| 10 | Atualização de protocolo, configuração, `DECISIONS`, `CHECKLIST` e `HANDOFF` | Repositório |
+
+*Correção técnica identificada durante a revisão:* na `v1.0`, a função `stage03.build_leakfree_feature_pipeline(representation="classical_only")` ignorava o modo de codificação; portanto, `M2` seria numericamente idêntico a `M1`. A `v1.1` introduz `build_factorial_feature_pipeline`, que adapta explicitamente o ramo linear (Seção 6.3). `stage03.py` foi mantido intacto para preservar a rastreabilidade do notebook validado no Colab.
 
 ---
 
-## 1. Perguntas de Pesquisa Definitivas
+## 1. Perguntas de Pesquisa
 
-- **RQ1 (Equivalência e Expressividade Quântica):** A arquitetura quântica não comutativa de 2 camadas (`QFM_NC_2L`) produz representações com informação preditiva complementar à base linear clássica e distinta de controles clássicos de igual orçamento dimensional (`RBF`, polinômios/trigonometria e o equivalente trigonométrico exato do circuito de 1 camada)?
-- **RQ2 (Codificação Angular Adaptativa Causal):** Sob mudança distribucional prospectiva (`TRAIN 2016 → OOT 2018Q2–Q4` e `OOU 2019Q1–Q4`), estimar os momentos da codificação angular de forma causal e suavizada sobre covariáveis históricas anteriores (`E2`) reduz a saturação angular de $\arctan$ e melhora discriminação (`Average Precision`) ou qualidade probabilística (`Brier Score`) em relação à codificação estática (`E0`)?
-- **RQ3 (Preservação vs. Perda de Informação Financeira):** O amortecimento em região de confiança ($\alpha \in (0, 1)$ em `E2`) evita a perda de sinal macroeconômico absoluto que ocorreria sob recentragem integral irrestrita ($\alpha = 1$ em `E1`)?
-- **RQ4 (Limites Estruturais entre Adaptação de Representação e Recalibração Supervisionada Defasada):** Qual a diferença empírica entre adaptar apenas a representação de covariáveis ($X_t$) e incorporar atualização supervisionada complementar com rótulos maduros defasados (`OOT 2018Q1` aplicado a `OOU 2019Q3–Q4`), reconhecendo a ausência de desfechos observados da própria crise de 2020 no momento da decisão?
-
----
-
-## 2. Hipóteses Falsificáveis
-
-Cada hipótese possui critério objetivo de refutação ($H_0$):
-
-- **H1 (Efeito de Saturação e Estabilidade de Observáveis):** Deslocamentos nas covariáveis entre `2016` e `2018/2019` reduzem o gradiente angular médio $\bar{\kappa}(\theta) = \mathbb{E}[2/(1+z^2)]$ sob codificação estática `E0`, enquanto a codificação causal suavizada `E2` preserva maior gradiente angular efetivo mantendo deslocamento limitado nos observáveis.
-  - *Critério de falsificação:* Refutada se $\bar{\kappa}_{E2} \le \bar{\kappa}_{E0}$ ou se a variância dos observáveis colapsar em `OOT`/`OOU`.
-- **H2 (Efeito Principal da Adaptação Causal — Fator A: `M2 vs M1` e `M4 vs M3`):** Em avaliação prospectiva conservadora (`OOT 2018Q2–Q4`), o alinhamento causal suavizado `E2` não degrada e melhora significativamente `Average Precision` ou `Brier Score` (IC 95% via bootstrap pareado excluindo zero) frente à versão estática correspondente.
-  - *Critério de falsificação:* Refutada se $\Delta \text{AP} \le 0$ e $\Delta \text{Brier} \ge 0$ (ou intervalos de confiança de 95% incluírem zero / apontarem degradação por perda de nível financeiro absoluto).
-- **H3 (Contribuição da Representação Híbrida Não Comutativa — Fator B: `M3 vs M1` e `M4 vs M2`, e contraste contra controles `R4`–`R7`):** Concatenar o vetor `QFM_NC_2L` às variáveis de concessão melhora `Average Precision` ou `Brier Score` em relação ao modelo linear clássico puro (`M1`/`M2`) e ao circuito sem emaranhamento (`R7`) / equivalente clássico 1L (`R6`).
-  - *Critério de falsificação:* Refutada se `M3/M4` não superarem estatisticamente `M1/M2`, `R6` ou os controles clássicos iso-dimensionais `R4 (RBF)` / `R5 (Poly/Trig)`.
-- **H4 (Insuficiência da Adaptação Não Supervisionada sob Choque Condicional Severo):** Nas coortes `OOU 2019Q2–Q4` (onde a prevalência salta de `1,37%` para `3,92%–6,60%`), nem a adaptação não supervisionada de representação (`M2`/`M4`) nem a recalibração supervisionada pré-crise (`2018Q1`) eliminam o erro sistemático de *Calibration Intercept*, comprovando empiricamente a fronteira teórica entre adaptação de covariáveis e choques exógenos posteriores à concessão.
-  - *Critério de falsificação:* Refutada apenas se o $|\text{Calibration Intercept}|$ em `2019Q3–Q4` permanecer próximo de zero sem acesso a rótulos contemporâneos de 2020.
+- **RQ1 (Adaptação causal da representação):** sob mudança distribucional entre safras (`TRAIN 2016 → OOT 2018Q2–Q4`), a adaptação não supervisionada, causal e suavizada da padronização/codificação (`E2`) altera `Average Precision` (`AP`) e `Brier Score` em relação à versão estática (`E0`)?
+- **RQ2 (Representação híbrida):** concatenar os observáveis de `QFM_NC_2L` (6 qubits) às variáveis de concessão altera `AP` e `Brier` em relação ao modelo linear clássico, nas versões estática e adaptativa?
+- **RQ3 (Interação):** o efeito da adaptação difere entre o modelo híbrido e o clássico, isto é, $(M4 - M3) - (M2 - M1) \neq 0$?
+- **RQ4 (Especificidade):** eventuais diferenças do híbrido persistem frente a controles clássicos não lineares iso-dimensionais (RBF, polinomial) e frente ao mesmo circuito sem emaranhamento, todos sob a mesma adaptação?
+- **RQ5 (Limites — descritiva/complementar):** como se comportam adaptação não supervisionada e atualização supervisionada defasada nas coortes `OOU 2019`, cujos desfechos foram acompanhados até 2020?
 
 ---
 
-## 3. Contribuição Científica Pretendida
+## 2. Hipóteses
 
-Sem reivindicar superioridade quântica nem originalidade especulativa, o trabalho busca oferecer **três contribuições metodológicas e empíricas auditáveis**:
-1. **Demonstração algébrica e experimental de controles clássicos exatos e iso-dimensionais para QML em crédito:** prova formal de que o circuito padrão de 1 camada (`RY` + cascata `CNOT` + `Z/ZZ`) é analiticamente idêntico a produtos cumulativos de cossenos (cegos ao sinal das variáveis financeiras) e proposição da arquitetura não comutativa `QFM_NC_2L` com visibilidade comprovada de todas as fases `RZ`.
-2. **Formulação da Codificação Angular Adaptativa Suavizada e Causalmente Restrita (`E2`):** adaptação inspirada em *Test-Time Adaptation* tabular, mas projetada especificamente para evitar tanto a saturação trigonométrica de $\arctan$ quanto a destruição de sinais macroeconômicos absolutos, respeitando rigorosamente a latência de 12 meses dos rótulos.
-3. **Avaliação longitudinal pareada em larga escala (`FM12 Red`, `1,47M` contratos):** separação limpa entre validação retrospectiva (`OOS 2016`), generalização prospectiva conservadora (`OOT 2018Q2–Q4`) e regime de choque (`OOU 2019Q1–Q4`), com decomposição explícita entre discriminação (`AP`) e calibração (`Brier`, *Intercept*, *Slope*).
+As hipóteses confirmatórias são avaliadas **apenas** na coorte prospectiva conservadora `OOT 2018Q2–Q4`, com a família de testes da Seção 11 e os critérios de sucesso da Seção 12.
 
----
-
-## 4. Formulação Matemática Completa
-
-### 4.1. Subespaço base ajustado exclusivamente no treinamento (`TRAIN`)
-Seja $x \in \mathbb{R}^{d_{\text{raw}}}$ o vetor dos 28 atributos elegíveis na concessão e $\tilde{x} = T_{\text{train}}(x) \in \mathbb{R}^{d}$ a saída do pré-processador ajustado exclusivamente nos dados de treino (imputação mediana numérica + `StandardScaler`, imputação modal categórica + `OneHotEncoder`). A projeção linear ortogonal fixa de treino para $n$ dimensões é:
-$$u(x) = W_{\text{PCA}}^\top \tilde{x} \in \mathbb{R}^n, \qquad \mu_0 = \mathbb{E}_{\text{train}}[u] = \mathbf{0}, \quad \sigma_0 = \sqrt{\text{Var}_{\text{train}}(u)} \in \mathbb{R}_+^n$$
-
-### 4.2. Regimes de Codificação Angular (`E0`, `E1`, `E2` e sensibilidade `E3`)
-Para avaliar exemplos de um período $t$, seja $\mathcal{H}_{<t}$ o conjunto de **covariáveis historicamente disponíveis de períodos estritamente anteriores a $t$** (sem consultar nenhum rótulo $y$), com média empírica $\hat{\mu}_{\mathcal{H}}$ e desvio-padrão $\hat{\sigma}_{\mathcal{H}}$ no espaço projetado $u$:
-
-1. **Estática (`E0`):**
-   $$z^{(0)}(u) = \frac{u - \mu_0}{\sigma_0}, \qquad \theta^{(0)}(u) = 2\arctan\!\left(\frac{z^{(0)}(u)}{s}\right)$$
-2. **Adaptativa Histórica Plena (`E1`, $\alpha = 1$ sem truncamento):**
-   $$z^{(1)}(u) = \frac{u - \hat{\mu}_{\mathcal{H}}}{\hat{\sigma}_{\mathcal{H}}}, \qquad \theta^{(1)}(u) = 2\arctan\!\left(\frac{z^{(1)}(u)}{s}\right)$$
-3. **Adaptativa Histórica Suavizada e Limitada (`E2` — Formulação Principal, $\alpha \in (0, 1)$):**
-   $$\delta_\mu = \operatorname{clip}\!\left(\frac{\hat{\mu}_{\mathcal{H}} - \mu_0}{\sigma_0},\; -\Delta_{\max},\; +\Delta_{\max}\right), \qquad \mu_{\text{eff}}(\alpha) = \mu_0 + \alpha\,\sigma_0 \odot \delta_\mu$$
-   $$\rho_\sigma = \operatorname{clip}\!\left(\frac{\hat{\sigma}_{\mathcal{H}}}{\sigma_0},\; \frac{1}{r_{\max}},\; r_{\max}\right), \qquad \sigma_{\text{eff}}(\alpha) = \sigma_0 \odot \exp\!\big(\alpha \ln \rho_\sigma\big)$$
-   $$z^{(\alpha)}(u) = \frac{u - \mu_{\text{eff}}(\alpha)}{\sigma_{\text{eff}}(\alpha)}, \qquad \theta^{(\alpha)}(u) = 2\arctan\!\left(\frac{z^{(\alpha)}(u)}{s}\right)$$
-   onde $s = 1,0$, $\Delta_{\max} = 1,5$, $r_{\max} = 1,5$ e $\alpha \in \{0,25;\, 0,50;\, 0,75\}$ é selecionado exclusivamente via validação interna em `TRAIN`.
-4. **Sensibilidade Transdutiva em Lote (`E3` — reportada separadamente):** idêntica a `E2`, porém calculando $(\hat{\mu}, \hat{\sigma})$ sobre o lote contemporâneo não rotulado $\mathcal{B}_t$. **Caracterizada explicitamente como avaliação transdutiva em lote, jamais confundida com escoragem individual prospectiva em tempo real.**
-
-### 4.3. Demonstração da Equivalência Clássica Exata do Circuito de 1 Camada (`03.2`)
-Para o circuito inicial da Etapa 02, $|\psi_{\text{1L}}(\theta)\rangle = \text{CNOT}_{n-2,n-1}\cdots\text{CNOT}_{0,1}\big(\bigotimes_{j=0}^{n-1} R_Y(\theta_j)|0\rangle\big)$:
-Pelas identidades de conjugação de Clifford no quadro de Heisenberg ($\text{CNOT}_{c,t}^\dagger Z_c \text{CNOT}_{c,t} = Z_c$ e $\text{CNOT}_{c,t}^\dagger Z_t \text{CNOT}_{c,t} = Z_c Z_t$), a propagação reversa de $Z_i$ através da cascata linear acumula todas as matrizes $Z_j$ até o fio $0$:
-$$U_{\text{CNOT}}^\dagger Z_i U_{\text{CNOT}} = \prod_{j=0}^{i} Z_j \implies \mathbb{E}[Z_i] = \prod_{j=0}^{i} \langle 0 | R_Y^\dagger(\theta_j) Z_j R_Y(\theta_j) | 0 \rangle = \prod_{j=0}^{i} \cos(\theta_j)$$
-Para o correlador vizinho $Z_i Z_{i+1}$, os fatores $Z_0 \cdots Z_i$ cancelam-se ($Z_j^2 = I$):
-$$U_{\text{CNOT}}^\dagger (Z_i Z_{i+1}) U_{\text{CNOT}} = \left(\prod_{j=0}^{i} Z_j\right)\left(\prod_{j=0}^{i+1} Z_j\right) = Z_{i+1} \implies \mathbb{E}[Z_i Z_{i+1}] = \cos(\theta_{i+1})$$
-*Validação numérica (`tests/test_stage03_protocol.py`):* erro máximo de $5,55 \times 10^{-16}$ (`4q`) e $6,66 \times 10^{-16}$ (`6q`), confirmando que esse circuito é estritamente par ($\phi(-\theta) = \phi(\theta)$, cego ao sinal) e classicamente trivial.
-
----
-
-## 5. Arquiteturas Quânticas Candidatas
-
-### 5.1. Arquitetura Principal Recomendada: `QFM_NC_2L` (`4` e `6` qubits)
-Projetada para superar as duas falhas estruturais do circuito de 1 camada (cegueira de sinal e comutatividade trivial) mantendo **exatamente o mesmo orçamento dimensional de saída ($2n - 1$)** e **leitura em base única $Z$**:
-1. **Codificação sensível ao sinal:** $\bigotimes_{i=0}^{n-1} R_Y(\theta_i + \frac{\pi}{4})$ sobre $|0\rangle^{\otimes n}$ (como $\cos(\theta + \pi/4) = \frac{1}{\sqrt{2}}(\cos\theta - \sin\theta)$, introduz componentes pares e ímpares simultâneas).
-2. **1º Anel de Emaranhamento:** $\prod_{i=0}^{n-1} \text{CNOT}_{i,\, (i+1)\bmod n}$.
-3. **Camada de Fase Cruzada Visível:** $\bigotimes_{i=0}^{n-1} R_Z(\theta_{(i+1)\bmod n})$.
-4. **Misturador Não Comutativo (Re-uploading):** $\bigotimes_{i=0}^{n-1} R_X(\theta_i)$ (como $[R_Z, R_X] \neq 0$, converte as fases relativas acumuladas pelas portas `CNOT` + `RZ` diretamente em amplitudes observáveis no eixo $Z$; ablação local comprovou impacto médio $\|\Delta\phi\|_2 = 0,645$ ao remover `RZ` em `6q`, garantindo **zero fases invisíveis**).
-5. **2º Anel Deslocado de Emaranhamento:** $\prod_{i=0}^{n-1} \text{CNOT}_{(i+1)\bmod n,\, (i+2)\bmod n}$.
-6. **Observáveis Comutativos ($2n - 1$):** $\phi_{\text{NC}}(\theta) = (\langle Z_0\rangle, \dots, \langle Z_{n-1}\rangle, \langle Z_0 Z_1\rangle, \dots, \langle Z_{n-2} Z_{n-1}\rangle) \in [-1, 1]^{2n-1}$.
-
-- **Prioridade de largura (validada empiricamente em `03.7`):** **`6 qubits` (11 observáveis, 30 portas — arquitetura principal: retém `72,46%` da variância PCA, atinge a menor correlação máxima entre observáveis em dados reais `0,4865` e transforma `50.000` contratos em `3,71 s`)** e **`4 qubits` (7 observáveis, 20 portas — ablação compacta: `1,86 s` para `50.000` contratos)**. A arquitetura de **`8 qubits`** (15 observáveis, 40 portas), testada no benchmark `03.7`, não será expandida na matriz fatorial principal porque elevou o tempo em `2,74×` (`10,17 s` em `50k`), aumentou a colinearidade máxima entre observáveis (`0,6706` vs. `0,4865` em `6q`) e reduziu a variância média dos observáveis (`0,0479` vs. `0,0553` em `6q` e `0,0826` em `4q`, sinalizando início de concentração no espaço de Hilbert).
-
----
-
-## 6. Matriz Definitiva de Modelos e Baselines
-
-### 6.1. Desenho Fatorial Principal $2 \times 2$ (Mesmos Exemplos, Folds e Seleção de Hiperparâmetros)
-
-| Código | Fator Representação | Fator Adaptação Temporal | Especificação Exata |
+| Hipótese | Enunciado ($H_1$) | Contrastes | Critério de suporte |
 |---|---|---|---|
-| **`M1`** | Clássica Linear (`27` dims pós-OHE) | Estática (`E0`) | Atributos de concessão padronizados no treino + `LogisticRegression` ($\ell_2$ ajustado em CV interna de `TRAIN`) |
-| **`M2`** | Clássica Linear (`27` dims pós-OHE) | Adaptativa Causal (`E2`) | Atributos numéricos com alinhamento causal suavizado $(\mu_{\text{eff}}, \sigma_{\text{eff}})$ em $\mathcal{H}_{<t}$ + `LogisticRegression` ($\ell_2$) |
-| **`M3`** | Híbrida `[Clássica, QFM_NC_2L]` | Estática (`E0`) | Concatenação das features de `M1` com $\phi_{\text{NC}}(\theta^{(0)}(x))$ (`6q` principal; `4q` ablação) + `LogisticRegression` ($\ell_2$) |
-| **`M4`** | Híbrida `[Clássica, QFM_NC_2L]` | Adaptativa Causal (`E2`) | Concatenação das features com $\phi_{\text{NC}}(\theta^{(\alpha)}(x))$ estimado em $\mathcal{H}_{<t}$ + `LogisticRegression` ($\ell_2$) |
+| **H1 — Adaptação** | A adaptação causal `E2` melhora o desempenho em relação à versão estática | `C1` (M2 vs M1), `C2` (M4 vs M3) | Sucesso (Seção 12.2) em `C2` ou `C1` |
+| **H2 — Representação híbrida** | A concatenação de `QFM_NC_2L` melhora o desempenho em relação ao clássico | `C3` (M3 vs M1), `C4` (M4 vs M2) | Sucesso em `C3` ou `C4` |
+| **H3 — Interação** | A adaptação beneficia mais o híbrido do que o clássico | `C5` = $(M4 - M3) - (M2 - M1)$ | `C5` > 0 e significativo após Holm em ≥ 1 co-primária, sem `C5` significativamente < 0 na outra |
+| **H4 — Especificidade** | O ganho do híbrido adaptativo não é reproduzido pelos controles iso-dimensionais adaptativos | `C6` (M4 vs R4a), `C7` (M4 vs R5a), `C8` (M4 vs R7a) | Sucesso em `C4` **e** em `C6`, `C7` e `C8` |
 
-### 6.2. Referências e Controles Justificados (Conjunto Enxuto para Evitar Explosão Experimental)
+- **H4 é condição necessária** para qualquer frase que atribua o ganho à estrutura do circuito (e, em `C8`, ao emaranhamento). Mesmo com H4 suportada, **não se alega vantagem quântica**: os controles são finitos e a simulação é clássica.
+- **Diagnósticos mecanísticos (não confirmatórios):** gradiente angular médio $\bar{\kappa} = \mathbb{E}[2/(1+z^2)]$, frações de saturação, deslocamento dos observáveis, `PSI`/`Wasserstein`/`KS`. Eles descrevem *como* a representação muda, mas não substituem os testes preditivos.
+- **RQ5** é tratada descritivamente (famílias `F4`/`F5`), sem hipótese confirmatória.
 
-| Código | Modelo / Controle | Orçamento Dimensional | Justificativa Científica da Permanência no Protocolo |
+---
+
+## 3. Contribuição Científica Pretendida (formulação moderada)
+
+1. **Controles exatos para QML em crédito:** demonstração de que o circuito de 1 camada (`RY` + cascata `CNOT` + `Z/ZZ`) equivale a produtos de cossenos (função par das entradas), seu uso como controle `R6` e proposta de `QFM_NC_2L`, na qual todas as camadas, inclusive `RZ`, afetam numericamente os observáveis medidos.
+2. **Codificação angular adaptativa suavizada, causal e limitada (`E2`):** adaptação inspirada em *test-time adaptation*, restrita a covariáveis de períodos anteriores e com amortecimento/limites para reduzir alterações excessivas da representação. **Não se assume que a adaptação melhora os resultados**; o efeito é testado.
+3. **Avaliação temporal pareada em larga escala** (`FM12 Red`, `1,47M` contratos), com desenho fatorial, controles iso-dimensionais estáticos e adaptativos, correção de multiplicidade e critérios de interpretação definidos antes dos resultados, incluindo resultados nulos ou negativos.
+
+---
+
+## 4. Formulação Matemática
+
+### 4.1. Pré-processamento ajustado exclusivamente em treino
+Seja $x$ o vetor dos 28 atributos de concessão. O pré-processador $T_{\text{train}}$ (imputação mediana + `StandardScaler` nos atributos numéricos; imputação modal + `OneHotEncoder` nos categóricos) produz $\tilde{x} = [\tilde{x}^{\text{num}}, \tilde{x}^{\text{cat}}]$. A projeção fixa de treino para $n$ dimensões é $u(x) = W_{\text{PCA}}^\top \tilde{x} \in \mathbb{R}^n$, com momentos de treino $\mu_0, \sigma_0$.
+
+### 4.2. Regra única de adaptação (`E0`, `E1`, `E2`, `E3`)
+Para um bloco de variáveis $v$ (numéricas do ramo linear, ou $u$ do ramo não linear), com momentos de treino $(\mu_0, \sigma_0)$ e momentos $(\hat{\mu}_{\mathcal{H}}, \hat{\sigma}_{\mathcal{H}})$ estimados em **covariáveis não rotuladas de períodos estritamente anteriores** $\mathcal{H}_{<t}$:
+
+$$\delta_\mu = \operatorname{clip}\!\left(\frac{\hat{\mu}_{\mathcal{H}} - \mu_0}{\sigma_0}, -\Delta_{\max}, \Delta_{\max}\right), \quad \mu_{\text{eff}} = \mu_0 + \alpha\,\sigma_0 \odot \delta_\mu$$
+$$\rho_\sigma = \operatorname{clip}\!\left(\frac{\hat{\sigma}_{\mathcal{H}}}{\sigma_0}, \frac{1}{r_{\max}}, r_{\max}\right), \quad \sigma_{\text{eff}} = \sigma_0 \odot \exp(\alpha \ln \rho_\sigma)$$
+
+- `E0` (estática): $\alpha = 0$. `E1` (histórica plena): momentos históricos sem amortecimento nem limites. **`E2` (principal):** $\alpha \in \{0{,}25; 0{,}50; 0{,}75\}$, $\Delta_{\max} = 1{,}5$, $r_{\max} = 1{,}5$. `E3` (transdutiva): `E2` com momentos do próprio lote avaliado — **somente análise de sensibilidade**, rotulada como transdutiva.
+- **Ramo linear:** $\tilde{x}^{\text{num}}_{\text{adapt}} = \mu_0 + \sigma_0 \odot (\tilde{x}^{\text{num}} - \mu_{\text{eff}}) / \sigma_{\text{eff}}$ (identidade em `E0`).
+- **Ramo não linear:** $z = (u - \mu_{\text{eff}})/\sigma_{\text{eff}}$, $\theta = 2\arctan(z/s)$, $s = 1$.
+- **Distinção conceitual:** adaptar a representação altera a geometria das entradas sob mudança de $P(X)$; **não** equivale a recalibrar probabilidades quando $P(Y \mid X)$ ou a prevalência mudam. Recalibração é tratada separadamente (Seção 8, atualização supervisionada defasada).
+
+### 4.3. Equivalência clássica exata do circuito de 1 camada
+Para $|\psi_{\text{1L}}(\theta)\rangle = \text{CNOT}_{n-2,n-1}\cdots\text{CNOT}_{0,1}\bigotimes_j R_Y(\theta_j)|0\rangle$, usando $\text{CNOT}_{c,t}^\dagger Z_t \text{CNOT}_{c,t} = Z_c Z_t$, $\text{CNOT}_{c,t}^\dagger Z_c \text{CNOT}_{c,t} = Z_c$ e $Z_j^2 = I$:
+$$\mathbb{E}[Z_i] = \prod_{j=0}^{i}\cos\theta_j, \qquad \mathbb{E}[Z_i Z_{i+1}] = \cos\theta_{i+1}.$$
+**Medido no Colab** (`1.024` contratos de `TRAIN`, PennyLane `0.45.1`): erro absoluto máximo $6{,}66\times10^{-16}$ em `4q` e `6q`; $\phi(-\theta) = \phi(\theta)$ (diferença `0,0`). A representação é par nas entradas, isto é, insensível ao sinal de cada $\theta_j$.
+
+---
+
+## 5. Arquiteturas Quânticas
+
+### 5.1. `QFM_NC_2L` (principal: 6 qubits; ablação: 4 qubits)
+1. $\bigotimes_i R_Y(\theta_i + \pi/4)|0\rangle^{\otimes n}$ (introduz componentes pares e ímpares, pois $\cos(\theta + \pi/4) = (\cos\theta - \sin\theta)/\sqrt{2}$);
+2. anel de `CNOT` $(i \to (i+1) \bmod n)$;
+3. $\bigotimes_i R_Z(\theta_{(i+1) \bmod n})$;
+4. $\bigotimes_i R_X(\theta_i)$ (não comuta com `RZ`, convertendo fases relativas em populações na base $Z$);
+5. anel deslocado de `CNOT` $((i+1) \bmod n \to (i+2) \bmod n)$;
+6. observáveis $\langle Z_i\rangle$ e $\langle Z_i Z_{i+1}\rangle$ — dimensão $2n - 1$ (11 em `6q`, 7 em `4q`).
+
+### 5.2. Diagnósticos medidos no Colab (não preditivos, apenas `TRAIN`)
+
+| Qubits | Saídas | Posto centrado | Variância PCA retida | Corr. máx. entre observáveis | Variância média dos observáveis | $\lVert\phi(\theta)-\phi(-\theta)\rVert_2$ | Remoção `RZ` ($L_2$) | Remoção `CNOT` ($L_2$) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 7 | 7 | 57,11% | 0,5599 | 0,0831 | 1,0189 | 0,6449 | 1,3439 |
+| **6** | **11** | **11** | **72,46%** | **0,4865** | **0,0568** | **1,0078** | **0,6880** | **1,7071** |
+| 8 | 15 | 15 | 81,43% | 0,6706 | 0,0487 | 1,1160 | 0,8132 | 2,0062 |
+
+### 5.3. Justificativa da escolha (sem alegação de optimalidade)
+- **6 qubits** é uma **escolha pragmática pré-especificada**, baseada exclusivamente em critérios não preditivos medidos em `TRAIN`: posto completo, maior variância PCA retida que `4q`, menor correlação máxima entre observáveis entre as três larguras testadas e custo compatível com o `TRAIN` completo. **Não se afirma que 6 qubits seja ótimo** para discriminação ou calibração; essa propriedade não foi testada e não será selecionada com dados externos.
+- **4 qubits** permanece como ablação de largura.
+- **8 qubits** é excluído da grade principal por custo medido `2,74×` maior que `6q` em `50k` e maior correlação máxima entre observáveis. A menor variância média dos observáveis em `8q` é **apenas um dado descritivo**; com três larguras e sem análise assintótica, **não constitui evidência de concentração de medida** nem de *barren plateaus*.
+- A comparação com o circuito de 2 camadas da Etapa 02 (corr. máx. `0,922`) envolve arquiteturas diferentes e não isola uma causa única.
+
+---
+
+## 6. Matriz de Modelos, Controles e Equivalência de Tratamento
+
+### 6.1. Fatorial $2 \times 2$ central
+Todos com `LogisticRegression` L2, mesma grade $C \in \{0{,}01; 0{,}1; 1; 10\}$, mesmos contratos, mesmas divisões e mesmo critério de seleção.
+
+| Código | Representação | Adaptação | Implementação (`build_factorial_feature_pipeline`) |
 |---|---|---|---|
-| **`R0`** | `DummyClassifier` (*prior* de `TRAIN`) | 0 | Linha de base mínima obrigatória para `AP` e `Brier Skill Score` histórico. |
-| **`R1`** | `XGBoost` (Estático e Adaptativo `E2`) | 27 | Referência não linear tabular estado da arte em *credit scoring* (Gardner et al., 2023). |
-| **`R2`** | `PCA` Linear sem circuito (`6d`) | $n$ | Isola a perda de informação causada puramente pela compressão linear $27 \to n$. |
-| **`R3`** | `QFM_NC_2L` Isolado (sem ramo clássico) | $2n - 1$ | Quantifica o sinal contido exclusivamente nos observáveis quânticos. |
-| **`R4`** | Clássico + `RBFSampler` Iso-dimensional | $27 + (2n - 1)$ | Controle essencial de expansão de kernel clássico com **exatamente o mesmo número de features** de `M3`/`M4`. |
-| **`R5`** | Clássico + Polinomial/Trigonométrico Iso-dim. | $27 + (2n - 1)$ | Testa se harmônicos trigonométricos clássicos simples reproduzem `QFM_NC_2L`. |
-| **`R6`** | Clássico + Equivalente Exato 1L ($\prod\cos\theta_j$) | $27 + (2n - 1)$ | Controle matemático exato da Tarefa `03.2` (isola ganho da não comutatividade frente ao circuito legado). |
-| **`R7`** | Clássico + `QFM_NC_Prod` (Sem Emaranhamento) | $27 + (2n - 1)$ | Mesmas portas `RY`, `RZ`, `RX` sem `CNOT`: isola estritamente a contribuição do **emaranhamento quântico**. |
+| **M1** | Clássica linear | `E0` | `representation="classical", adaptation="static"` |
+| **M2** | Clássica linear | `E2` | `representation="classical", adaptation="causal_damped"` |
+| **M3** | Clássica + `QFM_NC_2L` (6q) | `E0` | `representation="hybrid_qfm_nc", adaptation="static"` |
+| **M4** | Clássica + `QFM_NC_2L` (6q) | `E2` | `representation="hybrid_qfm_nc", adaptation="causal_damped"` |
 
----
+### 6.2. Controles e referências (versões estáticas `s` e adaptativas `a`)
 
-## 7. Estratégia de Amostragem e Validação Cruzada Sem Vazamento (`03.4`)
+| Código | Descrição | Dimensão | Estática | Adaptativa | Papel |
+|---|---|---:|:-:|:-:|---|
+| **R0** | `DummyClassifier` (prior de `TRAIN`) | 0 | ✓ | — | Linha de base de `AP` e `BSS`; define as margens (Seção 12.3) |
+| **R1** | `XGBoost` sobre o ramo linear | $d$ | `R1s` | `R1a` | Referência tabular não linear forte |
+| **R2** | PCA ($n = 6$) sem circuito | 6 | ✓ | — | Isola a perda por compressão $d \to 6$ |
+| **R3** | `QFM_NC_2L` isolado | 11 | `R3s` | `R3a` | Sinal contido apenas nos observáveis |
+| **R4** | Clássico + RBF (Random Fourier Features) | $d + 11$ | `R4s` | `R4a` | Kernel clássico iso-dimensional |
+| **R5** | Clássico + polinomial grau 2: $[\theta_i^2] \Vert [\theta_i\theta_{i+1}]$ | $d + 11$ | `R5s` | `R5a` | Expansão polinomial iso-dimensional |
+| **R6** | Clássico + equivalente exato 1L ($\prod\cos\theta_j$, $\cos\theta_{i+1}$) | $d + 11$ | `R6s` | `R6a` | Controle matemático exato do circuito legado |
+| **R7** | Clássico + `QFM_NC_Prod` (mesmas portas, sem `CNOT`) | $d + 11$ | `R7s` | `R7a` | Isola o emaranhamento |
+| **M4ang** | Como `M4`, adaptando **apenas** o ramo angular | $d + 11$ | — | ✓ | Sensibilidade exploratória (família `F3`) |
 
-1. **Tamanhos de amostra primários (prevalência natural, sem limitar positivos):**
-   - **`25.000` contratos** e **`50.000` contratos** amostrados de forma reprodutível a partir de `TRAIN`, além da avaliação do **conjunto completo de desenvolvimento de `TRAIN` (`191.072` contratos em `2016Q1–Q3` / `263.029` no treino final)** caso o benchmark `03.7` confirme tempo de transformação em 50k compatível (`< 60 s`).
-2. **Prevalência natural intocada nas avaliações:** Todos os conjuntos de validação interna e avaliação final (`OOS`, `OOT`, `OOU`) preservam 100% da prevalência natural.
-3. **Experimento auxiliar de enriquecimento com correção de *prior*:** Avaliado apenas como ablação controlada (`5%` de positivos no subconjunto de ajuste), aplicando obrigatoriamente a **correção analítica de Bayes/Elkan** ($\pi_{\text{amostral}} \to \pi_{\text{nat, treino}}$) e verificando calibração (Platt/isotônica, se necessário) em partição interna independente de `TRAIN` nunca usada no treino dos pesos.
-4. **Correção do pipeline de validação cruzada:** Todos os transformadores (`SimpleImputer`, `OneHotEncoder`, `StandardScaler`, `PCA`, `AdaptiveAngularEncoder` e padronizador pós-circuito) são encapsulados em `sklearn.pipeline.Pipeline` (`src/stage03.py`) e ajustados **estritamente dentro de cada fold** durante seleção de hiperparâmetros ($C \in \{0.01, 0.1, 1.0, 10.0\}$, $\alpha \in \{0.25, 0.50, 0.75\}$) e definição de limiar OOF.
-5. **Natureza da validação interna de 2016:** A divisão `2016Q1–Q3 → 2016Q4` é explicitamente registrada como **desenvolvimento retrospectivo ordenado** (já que rótulos de 12m de `2016Q1–Q3` ainda não estavam maduros em `2016Q4`), jamais como simulação prospectiva em tempo real.
+Justificativa do conjunto: `R4`, `R5` e `R7` são os controles mínimos para separar "não linearidade genérica", "expansão polinomial" e "emaranhamento"; `R6` liga o estudo ao circuito da Etapa 02; `R1` e `R0` ancoram a escala de desempenho; `R2`/`R3` decompõem o ramo não linear. Não são adicionados outros controles.
 
----
+### 6.3. Características adaptadas em cada ramo (ajuste obrigatório 6)
 
-## 8. Cronologia das Coortes e Protocolo Temporal (`03.5`)
-
-### 8.1. Disponibilidade temporal do modelo base (`TRAIN` 2016 completo)
-- Última concessão em `TRAIN`: `31/12/2016` (`2016Q4`).
-- Fechamento da janela de 12 meses: `31/12/2017`.
-- **Disponibilidade sob hipótese de lag zero:** **`01/01/2018`** (habilita avaliar `2018Q1` apenas como análise de sensibilidade de lag zero).
-- **Disponibilidade sob hipótese conservadora (+1 trimestre de lag operacional):** **`01/04/2018`** → define **`OOT 2018Q2–2018Q4` (`321.083` contratos) como o cenário prospectivo conservador principal**!
-
-### 8.2. Papel formal de cada partição e janela de referência histórica ($\mathcal{H}_{<t}$)
-
-| Cenário / Coorte Avaliada | Classificação Metodológica | Covariáveis Históricas Permitidas em `E2` ($\mathcal{H}_{<t}$) | Rótulos Supervisionados Permitidos |
+| Componente | Variáveis | `E0` (M1, M3, R·s) | `E2` (M2, M4, R·a) |
 |---|---|---|---|
-| **`OOS` (`2016Q1–Q4`)** | Referência retrospectiva contemporânea *(não prospectiva)* | Apenas estatísticas de `TRAIN` (`E0` = `E2`) | `TRAIN (2016)` |
-| **`OOT` Sensibilidade (`2018Q1`)** | Sensibilidade prospectiva sob hipótese de *lag zero* | `TRAIN (2016Q4)` *(sem dados de 2017 no dataset)* | `TRAIN (2016)` |
-| **`OOT` Principal (`2018Q2–Q4`)** | **Avaliação prospectiva conservadora principal** | Para cada trimestre $q \in \{\text{18Q2}, \text{18Q3}, \text{18Q4}\}$, covariáveis não rotuladas do trimestre imediatamente anterior $q - 1$ (`18Q1` p/ `18Q2`; `18Q2` p/ `18Q3`; `18Q3` p/ `18Q4`) | `TRAIN (2016)` |
-| **`OOU` Completo (`2019Q1–Q4`)** | Avaliação prospectiva sob mudança severa de regime (2019→2020) | Para `19Q1`: `OOT 18Q4`; para `19Q2..19Q4`: covariáveis não rotuladas de $q - 1$ (`19Q1..19Q3`) | `TRAIN (2016)` |
-| **`OOU` Recalibração Defasada (`2019Q3–Q4`)** | **Experimento complementar de atualização supervisionada com desfechos maduros** | Covariáveis de $q - 1$ (`19Q2` p/ `19Q3`; `19Q3` p/ `19Q4`) | `TRAIN (2016)` **+ `OOT 2018Q1`** *(cujos 12m fecharam em `31/03/2019`, maduros em `01/07/2019` com 1T de lag)* |
+| Ramo linear — numéricos contínuos | `credit_score`, `debt_to_income`, `oloan_to_value`, `cloan_to_value`, `original_amount`, `oeir`, `mortgage_insurance`, `loan_term`, `number_of_units` (as colunas efetivamente presentes em `num_cols`) | Padronização de treino | `AdaptiveLinearStandardizer` (Seção 4.2) com $\mathcal{H}_{<t}$ |
+| Ramo linear — indicadores one-hot/binários | Finalidade, ocupação, canal, tipo de imóvel, primeiro imóvel, proponente único etc. | Inalterados | **Inalterados** (proporções de categorias não são recentradas) |
+| Ramo não linear — entrada | $\tilde{x}$ completo (numéricos padronizados no treino + one-hot) | PCA de treino | **PCA de treino (não readaptada)** |
+| Ramo não linear — codificação | $u \in \mathbb{R}^6 \to \theta$ | $\mu_0, \sigma_0$ | `AdaptiveAngularEncoder` (`E2`) com o **mesmo** $\alpha$, limites e $\mathcal{H}_{<t}$ |
+| Ramo não linear — mapa | `QFM_NC_2L` / RBF / Poly2 / Exato 1L / `QFM_NC_Prod` | Mesmos $\theta$ | Mesmos $\theta$ adaptados |
+| Padronização pós-mapa | `StandardScaler` de treino | Fixa | Fixa |
 
-> **Regras inegociáveis do protocolo temporal:**
-> 1. Nenhuma coorte é jamais usada simultaneamente para ajuste (mesmo não supervisionado em `E2`) e avaliação no protocolo prospectivo principal.
-> 2. A variante transdutiva (`E3`, que usa estatísticas marginais não rotuladas do próprio trimestre avaliado) será reportada em tabela separada de análise de sensibilidade, nunca misturada à avaliação prospectiva individual.
-> 3. Na atualização supervisionada complementar (`TRAIN 2016 + OOT 2018Q1 → OOU 2019Q3–Q4`), registra-se expressamente que **os rótulos disponíveis em jul/2019 refletem o regime econômico de 2018–mar/2019 e NÃO contêm nenhum desfecho da crise de 2020**, avaliando-se portanto recalibração pré-choque e não aprendizagem pós-choque.
+Garantias de equivalência (verificadas em [tests/test_stage03_frozen_protocol.py](../tests/test_stage03_frozen_protocol.py)):
+- `set_adaptation_history(model, X_hist)` propaga a **mesma** janela histórica a todos os componentes adaptativos (1 componente em `M2`/`R1a`; 2 em `M4` e em `R4a`–`R7a`; nenhum em modelos estáticos).
+- Para os mesmos dados, `M4`, `R4a`, `R5a`, `R6a` e `R7a` recebem **ângulos idênticos** e **ramo linear idêntico** (diferença ≤ $10^{-12}$).
+- A atualização da história nunca altera os coeficientes ajustados em treino.
 
----
-
-## 9. Registro Explícito de Exposição Prévia das Partições de Teste
-
-Em conformidade com as boas práticas de transparência científica:
-- As partições `OOS`, `OOT` e `OOU` **não permaneceram cegas quanto às suas estatísticas descritivas agregadas**: durante as Tarefas `02.1`–`02.3`, foram inspecionados tamanhos amostrais, contagens de colunas (incluindo a detecção e remoção de `servicer_*` em `OOU`), prevalências trimestrais de `DFlag` e quantis marginais dos atributos de concessão.
-- Em contrapartida, **nenhum modelo preditivo, hiperparâmetro, peso, limiar ou arquitetura foi ou será treinado, ajustado ou selecionado consultando predições ou rótulos de `OOS`, `OOT` ou `OOU`** antes da execução única e congelada da Etapa 04+.
+### 6.4. Orçamento dimensional e de ajuste
+- Todos os híbridos e controles `R4`–`R7` têm exatamente $d + (2n - 1)$ características.
+- RBF: $\gamma = 1/(n \cdot \mathrm{Var}(\theta_{\text{treino}}))$ fixado *a priori* (heurística `scale`), sem grade adicional, para não conceder ao controle mais ajuste que ao ramo quântico; sementes de `RBFSampler` = sementes de estabilidade.
+- Grade comum: $C$ (4 valores) para todos; $\alpha$ (3 valores) para todos os adaptativos, selecionado **separadamente por modelo** com o mesmo critério (Seção 7.4). Os valores escolhidos são registrados antes da avaliação externa.
 
 ---
 
-## 10. Métricas Primárias, Secundárias e Efeito da Prevalência (`03.6`)
+## 7. Amostragem, Validação e Seleção (`03.4`)
 
-### 10.1. Métricas Primárias (Co-primárias)
-1. **`Average Precision` (`AP`):** área sob a curva Precision-Recall; métrica primária de discriminação de eventos raros.
-2. **`Brier Score` ($\frac{1}{N}\sum_i (y_i - \hat{p}_i)^2$):** regra de escoragem estritamente própria (*strictly proper scoring rule*) que avalia simultaneamente calibração e refinamento probabilístico.
-
-### 10.2. Métricas Complementares Obrigatórias
-- **Discriminação e verossimilhança:** `ROC-AUC`, `Log Loss`, `Precision` e `Recall` no limiar OOF derivado exclusivamente em `TRAIN`.
-- **Decomposição de calibração (Van Calster et al., 2019):** `Calibration-in-the-Large Intercept` ($\alpha_{\text{cal}}$, ideal $= 0$), `Calibration Slope` ($\beta_{\text{cal}}$, ideal $= 1$), curvas de calibração por quantis e **`Brier Skill Score` (`BSS`)** calculado contra duas referências explícitas: (i) climatologia histórica fixa de `TRAIN` ($\pi_{2016} = 0,011527$), e (ii) climatologia intrínseca da coorte avaliada ($\bar{y}_c$).
-- **Mudança distribucional:** `PSI` (*Population Stability Index*), distância de `Wasserstein-1` e estatística `Kolmogorov-Smirnov` entre `TRAIN` e cada coorte alvo (tanto em $u(X)$ quanto nos observáveis $\phi_Q$).
-- **Custo e recursos:** tempo de parede (treino/transformação/inferência), pico de RAM (`RSS MiB`), número de qubits, portas, profundidade e backend/dispositivo.
-
-### 10.3. Cuidado na comparação entre coortes com prevalências distintas
-Como a linha de base aleatória do `AP` é igual à prevalência positiva da coorte ($\pi_{\text{OOS}} = 1,16\%$, $\pi_{\text{OOT}} = 1,37\%$, $\pi_{\text{OOU}} = 4,95\%$) e a escala absoluta do `Brier Score` também cresce quase linearmente com $\pi(1 - \pi)$, **nunca se deve interpretar um aumento bruto de `AP` em `OOU` como melhora do modelo, nem um aumento bruto de `Brier` em `OOU` apenas como piora de discriminação**. Todas as inferências principais serão **pareadas dentro de cada coorte** ($\Delta\text{AP}_{m_1, m_2}^{(c)}$ e $\Delta\text{Brier}_{m_1, m_2}^{(c)}$) e acompanhadas de `AP / \pi_c` (*lift* sobre o acaso) e `BSS`.
+1. **Escala principal:** `TRAIN` completo (`263.029` contratos, prevalência natural `1,1527%`) para os ajustes finais avaliados externamente.
+2. **Análise de escala (secundária, descritiva):** subamostras aleatórias simples de `25.000` e `50.000` contratos de `TRAIN`, prevalência natural, 5 sementes de subamostragem. Sem cota de positivos.
+3. **Enriquecimento de positivos:** apenas ablação exploratória (5%), com correção analítica de prior (Bayes/Elkan) e verificação de calibração em partição interna independente de `TRAIN`.
+4. **Seleção de hiperparâmetros (somente `TRAIN`):** desenvolvimento `2016Q1–Q3` (`191.072`) → validação interna `2016Q4` (`71.957`), com a adaptação de `2016Q4` usando covariáveis de `2016Q3`. Critério: maior `AP` interna, restrito a `Brier` ≤ melhor `Brier` da mesma família + $\delta_{\text{Brier}}$ interno; empates → menor $C$ e menor $\alpha$. *(Substitui a tolerância fixa de `0,0002` da `v1.0`, maior que o próprio ganho de `Brier` observado no piloto.)* Limitação registrada: a variação de covariáveis dentro de 2016 é pequena; a seleção de $\alpha$ é pouco informativa e isso será declarado.
+5. **Pipelines sem vazamento:** imputação, codificação, padronização, PCA, codificação angular e padronização pós-mapa são ajustados apenas no conjunto de treino de cada etapa/fold.
+6. **Natureza da validação interna:** desenvolvimento retrospectivo ordenado, não simulação prospectiva.
+7. **Ajuste confirmatório:** semente `202603`; as demais sementes (`202613`–`202643`) quantificam estabilidade e não entram como réplicas nos testes.
 
 ---
 
-## 11. Métodos Estatísticos e Inferência Pareada
+## 8. Protocolo Temporal (`03.5`)
 
-1. **Comparações pareadas intra-coorte:** Todos os modelos avaliam exatamente os mesmos contratos $i = 1, \dots, N_c$ de cada coorte $c$.
-2. **Bootstrap pareado estratificado por trimestre × classe ($B = 2.000$ réplicas):** Em cada réplica $b$, reamostram-se com reposição os índices dentro de cada estrato `(trimestre_concessao, DFlag)`, preservando a estrutura temporal trimestral e a contagem de eventos raros, estimando o IC percentílico de 95% para $\Delta\text{AP} = \text{AP}(B) - \text{AP}(A)$ e $\Delta\text{Brier} = \text{Brier}(B) - \text{Brier}(A)$, além de *block bootstrap* por trimestre/sub-blocos cronológicos de `Loanref` para verificar sensibilidade à dependência serial intra-trimestre.
-3. **Controle de multiplicidade:** Nas 4 comparações fatoriais centrais (`M2 vs M1`, `M4 vs M3`, `M3 vs M1`, `M4 vs R4_RBF`), aplica-se o procedimento sequencial de **Holm-Bonferroni** ($\alpha_{\text{FWER}} = 0,05$).
-4. **Papel das múltiplas sementes (`5` sementes `[202603..202643]`):** Utilizadas exclusivamente para quantificar **estabilidade numérica/amostral do algoritmo de treino** (ex.: subamostragem de 25k/50k ou inicialização de `RBFSampler`/`XGBoost`). **Repetições com sementes distintas sobre a mesma população NÃO serão tratadas como amostras independentes em testes *t* ingênuos.**
+### 8.1. Disponibilidade do modelo base
+- Última concessão em `TRAIN`: `2016Q4`; janela de 12 meses fecha em `31/12/2017`.
+- Lag zero: disponível em `01/01/2018` → `2018Q1` como **sensibilidade**.
+- Lag conservador de 1 trimestre: disponível em `01/04/2018` → **`OOT 2018Q2–Q4` (`321.083` contratos) como coorte prospectiva conservadora principal (confirmatória).**
 
----
+### 8.2. Papel de cada partição
 
-## 12. Critérios de Seleção de Hiperparâmetros e Modelos
+| Coorte | Classificação | $\mathcal{H}_{<t}$ para `E2` | Rótulos usados no ajuste |
+|---|---|---|---|
+| `OOS 2016` | Referência retrospectiva contemporânea | Estatísticas de `TRAIN` | `TRAIN` |
+| `OOT 2018Q1` (`99.054`) | Sensibilidade (lag zero) | `TRAIN 2016Q4` | `TRAIN` |
+| **`OOT 2018Q2–Q4`** | **Confirmatória** | Trimestre anterior ($q-1$) | `TRAIN` |
+| `OOU 2019Q1–Q4` | Regime de mudança severa (desfechos até 2020) | `19Q1`: `OOT 18Q4`; demais: $q-1$ | `TRAIN` |
+| `OOU 2019Q3–Q4` (complementar) | Atualização supervisionada defasada | $q-1$ | `TRAIN` + `OOT 2018Q1` (maduro em `01/07/2019`) |
 
-- Toda seleção de hiperparâmetros ($C \in \{0.01, 0.1, 1.0, 10.0\}$ na `LogisticRegression`, regularização do `XGBoost`, amortecimento $\alpha \in \{0.25, 0.50, 0.75\}$ em `E2`) ocorrerá **exclusivamente dentro de `TRAIN` (2016)** usando validação temporal interna (`2016Q1–Q2 → 2016Q3` e `2016Q1–Q3 → 2016Q4`) e validação cruzada estratificada com pipeline livre de vazamento.
-- Critério objetivo primário de seleção: maior `Average Precision` na validação interna de `TRAIN`, sujeito a não degradar o `Brier Score` além de `0,0002` frente ao melhor candidato da mesma família.
-- **Proibição absoluta:** Nenhum hiperparâmetro ou escolha entre `4q` e `6q` será alterado após observar resultados em `OOS`, `OOT` ou `OOU`.
-
----
-
-## 13. Plano Enxuto de Experimentos e Ablações (Etapas Futuras Autorizadas)
-
-1. **Bloco Principal (Fatorial $2 \times 2$):** `M1`, `M2`, `M3`, `M4` (com `QFM_NC_2L` `6q` em `50.000` contratos naturais de `TRAIN` — e `25.000` para curva de escala).
-2. **Bloco de Controles Obrigatórios:** `R0 (Dummy)`, `R1 (XGBoost)`, `R4 (Clássico + RBF 11d)`, `R5 (Clássico + Poly/Trig 11d)`, `R6 (Clássico + Exato 1L)` e `R7 (Clássico + QFM_NC_Prod sem emaranhamento)`.
-3. **Bloco de Sensibilidade Focado:** (i) `4q` vs `6q`; (ii) `E0` ($\alpha=0$) vs `E2` ($\alpha^*$) vs `E1` ($\alpha=1$) vs `E3` (transdutivo); (iii) atualização supervisionada defasada `TRAIN + 2018Q1` avaliada exclusivamente em `OOU 2019Q3–Q4`.
+Regras: (1) nenhuma coorte é usada para ajuste (mesmo não supervisionado) e avaliação do mesmo modelo no protocolo principal; (2) `E3` é reportado em tabela separada como transdutivo; (3) a atualização supervisionada **não dispõe de desfechos ocorridos durante 2020** e avalia recalibração pré-choque, não aprendizagem posterior ao choque.
 
 ---
 
-## 14. Ameaças à Validade e Salvaguardas
+## 9. Exposição Prévia das Partições de Avaliação
 
-- **Validade Interna:** Vazamento pós-concessão (`servicer_*` em `OOU`) neutralizado na origem; vazamento em CV eliminado por pipelines `sklearn` ajustados intra-fold.
-- **Validade de Construto:** *Concept drift* **não** será inferido apenas por variações marginais ou de prevalência; mudanças observadas em `OOU` (2019→2020) serão descritas como compatíveis com o choque macroeconômico do período pandêmico, **sem afirmação de identificação causal econométrica isolada**.
-- **Validade Externa (*Reject Inference*):** Assim como apontado por Mushava & Murray (2024), o dataset contém apenas financiamentos aprovados (*approved loans*), não abrangendo candidatos recusados (*through-the-door population*).
+Estatísticas descritivas agregadas de `OOS`, `OOT` e `OOU` (tamanhos, colunas, prevalências trimestrais de `DFlag`, quantis marginais) foram inspecionadas na Etapa 02. Esses conjuntos **não são completamente desconhecidos**. Nenhuma predição, métrica preditiva, peso, limiar, hiperparâmetro ou arquitetura foi ajustado ou selecionado com esses dados até o congelamento.
 
 ---
 
-## 15. Critérios Prévios de Interpretação e Tratamento de Resultados Negativos
+## 10. Métricas (`03.6`)
 
-Resultados nulos ou negativos são previstos e serão reportados integralmente sem *cherry-picking*:
-- **Caso 1 (`M4 > M3` e `M4 > R4_RBF` com IC 95% > 0):** Evidência favorável à codificação angular adaptativa híbrida sob o recorte estudado (ainda sem alegar vantagem quântica assintótica).
-- **Caso 2 (`M4 ≈ R4_RBF > M1`):** A representação não linear adaptativa auxilia sob *shift*, mas o benefício decorre da expansão não linear adaptativa geral e não especificamente da estrutura quântica — achado metodológico relevante de desmistificação (*dequantization benchmark*).
-- **Caso 3 (`E2` supera `E1`, mas empata com `E0`):** Confirma que recentragem irrestrita (`E1`) destrói informação financeira absoluta, mesmo que o ganho da adaptação suavizada seja neutro.
-- **Caso 4 (`M1` / `XGBoost` superam todos os híbridos):** Confirma a suficiência de modelos tabulares clássicos neste regime de crédito e delimita rigorosamente as limitações práticas de embeddings quânticos baseados em redução `PCA`.
+| Métrica | Papel | Sentido |
+|---|---|---|
+| `Average Precision` | **Co-primária** (discriminação de eventos raros) | Maior é melhor |
+| `Brier Score` | **Co-primária** (qualidade probabilística) | Menor é melhor |
+| `ROC-AUC` | Secundária | Maior é melhor |
+| `Log Loss` | Secundária | Menor é melhor |
+| Calibration intercept / slope | Secundárias | Ideal 0 / 1 |
+| `BSS` vs prior de `TRAIN` ($\pi = 0{,}011527$) e vs climatologia da coorte | Secundárias | Maior é melhor |
+| `AP / prevalência` (lift) | Secundária | Maior é melhor |
+| Precision / Recall no limiar OOF de `TRAIN` | Secundárias | — |
+| `PSI`, `Wasserstein-1`, `KS` | Mudança distribucional (descritiva) | — |
+| Tempo, RSS, qubits, portas, backend | Custo | — |
+
+Como a linha de base de `AP` é a prevalência e o `Brier` cresce com $\pi(1-\pi)$, **valores brutos não são comparados entre coortes**; as inferências são pareadas dentro de cada coorte.
 
 ---
 
-## 16. Orçamento Computacional e Benchmark Real de Escala no Google Colab (`03.7`)
+## 11. Família de Hipóteses e Inferência Estatística (ajustes 2 e 4)
 
-Executado e validado no Google Colab da conta do usuário em `2026-11-29T02:09:45Z` (`main@70f5e6a`, PennyLane `0.45.1` CPU statevector analítico, semente `202603`, exclusivamente sobre `TRAIN` — ver [benchmark_escala_25k_50k.csv](../results/stage03/protocol_validation/benchmark_escala_25k_50k.csv) e [benchmark_escala_stage03.png](../results/stage03/protocol_validation/benchmark_escala_stage03.png)):
+### 11.1. Orientação dos contrastes
+Todo contraste é reportado na **orientação de melhoria** (positivo = primeiro termo melhor):
+$$\Delta^{\text{AP}}(B \text{ vs } A) = \text{AP}_B - \text{AP}_A, \qquad \Delta^{\text{Brier}}(B \text{ vs } A) = \text{Brier}_A - \text{Brier}_B.$$
 
-| Arquitetura | Qubits | Portas | Saídas | Contratos Reais Medidos (`TRAIN`) | Tempo Medido (s) | Custo / 1.000 Ex. (s) | RSS Pico (MiB) | Variância Média Observáveis | Colunas Constantes |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `QFM_1L_Legacy` | 4 | 7 | 7 | 25.000 | 0,5862 | 0,0234 | 911,3 | 0,1933 | 0 |
-| `QFM_1L_Legacy` | 4 | 7 | 7 | 50.000 | 1,1568 | 0,0231 | 911,3 | 0,1929 | 0 |
-| `QFM_NC_2L` | **4** | 20 | 7 | **25.000** | **1,0048** | 0,0402 | 905,8 | 0,0828 | 0 |
-| `QFM_NC_2L` | **4** | 20 | 7 | **50.000** | **1,8559** | 0,0371 | 911,2 | 0,0826 | 0 |
-| `QFM_1L_Legacy` | 6 | 11 | 11 | 25.000 | 1,1846 | 0,0474 | 956,2 | 0,1722 | 0 |
-| `QFM_1L_Legacy` | 6 | 11 | 11 | 50.000 | 2,3058 | 0,0461 | 956,2 | 0,1719 | 0 |
-| `QFM_NC_2L` | **6** | 30 | 11 | **25.000** | **1,8503** | 0,0740 | 911,6 | 0,0554 | 0 |
-| `QFM_NC_2L` | **6** | 30 | 11 | **50.000** | **3,7108** | 0,0742 | 911,7 | 0,0553 | 0 |
-| `QFM_NC_2L` | **6** | 30 | 11 | **191.072 *(dev completo)*** | **14,1952** | 0,0743 | **940,2** | 0,0556 | 0 |
-| `QFM_NC_2L` | 8 | 40 | 15 | 25.000 | 5,1408 | 0,2056 | 956,3 | 0,0480 | 0 |
-| `QFM_NC_2L` | 8 | 40 | 15 | 50.000 | 10,1741 | 0,2035 | 956,5 | 0,0479 | 0 |
+### 11.2. Contraste de interação
+$$I^{\text{AP}} = (\text{AP}_{M4} - \text{AP}_{M3}) - (\text{AP}_{M2} - \text{AP}_{M1})$$
+$$I^{\text{Brier}} = (\text{Brier}_{M3} - \text{Brier}_{M4}) - (\text{Brier}_{M1} - \text{Brier}_{M2})$$
+$I > 0$: a adaptação melhora mais (ou piora menos) o híbrido do que o clássico. $I < 0$: o inverso. Implementação: `oriented_contrast` com pesos $\{M4:+1, M3:-1, M2:-1, M1:+1\}$ e inversão de sinal para métricas de minimização.
 
-- **Conclusão operacional para a Etapa 04:** Como a transformação de todos os `191.072` contratos de desenvolvimento de `TRAIN` em `6 qubits` levou apenas **`14,20 segundos`** com pico de RAM inferior a **`1 GiB`**, o protocolo definitivo poderá avaliar tanto as curvas de `25.000` e `50.000` contratos quanto o **conjunto `TRAIN` integral (`263.029` contratos)** sem risco de timeout no Google Colab.
+### 11.3. Família confirmatória `F1` (coorte `OOT 2018Q2–Q4`)
+
+| Contraste | Pesos | Pergunta |
+|---|---|---|
+| `C1` | M2 − M1 | Efeito da adaptação no clássico |
+| `C2` | M4 − M3 | Efeito da adaptação no híbrido |
+| `C3` | M3 − M1 | Efeito da representação híbrida (estático) |
+| `C4` | M4 − M2 | Efeito da representação híbrida (adaptativo) |
+| `C5` | (M4 − M3) − (M2 − M1) | Interação |
+| `C6` | M4 − R4a | Especificidade vs RBF adaptativo |
+| `C7` | M4 − R5a | Especificidade vs polinomial adaptativo |
+| `C8` | M4 − R7a | Contribuição do emaranhamento sob adaptação |
+
+- **Hipóteses:** 8 contrastes × 2 co-primárias = **16 hipóteses** bilaterais $H_0: \Delta = 0$.
+- **p-valor:** *bootstrap* pareado centrado, $p = \big(1 + \#\{|T^*_b - T_{\text{obs}}| \ge |T_{\text{obs}}|\}\big)/(B + 1)$, $B = 2.000$, semente `202699`, reamostragem estratificada por (trimestre × `DFlag`), mesmos índices para todos os modelos de cada réplica. Resolução mínima $1/2001 \approx 0{,}0005$, inferior ao menor limiar de Holm ($0{,}05/16 = 0{,}003125$).
+- **Holm-Bonferroni:** ordenar $p_{(1)} \le \dots \le p_{(16)}$; rejeitar $H_{(k)}$ enquanto $p_{(k)} \le 0{,}05/(16 - k + 1)$; parar na primeira não rejeição. p-valores ajustados $\tilde{p}_{(k)} = \max_{j \le k} \min\{1, (16 - j + 1)p_{(j)}\}$. Controle forte do FWER em 5%.
+- **Intervalos:** IC percentílico de 95% (não ajustado, reportado ao lado da decisão de Holm) e de 90% (para TOST).
+- **Sensibilidade à dependência:** *bootstrap* por blocos de trimestre/sub-blocos cronológicos, reportado sem alterar a decisão confirmatória.
+
+### 11.4. Famílias secundárias (Holm dentro de cada família; interpretação de suporte)
+- `F2` — controles estáticos em `OOT 2018Q2–Q4`: M3 vs `R4s`, `R5s`, `R6s`, `R7s`; M4 vs `R6a`.
+- `F3` — variantes de adaptação: `E2` vs `E0`, `E2` vs `E1` (para M2 e M4), M4 vs `M4ang`; `E3` apenas descritivo.
+- `F4` — repetição de `F1` em `OOS`, `OOT 2018Q1` e em cada trimestre de `OOU`.
+- `F5` — atualização supervisionada defasada em `OOU 2019Q3–Q4`.
+- Análises não listadas: exploratórias, sem p-valores confirmatórios.
+
+---
+
+## 12. Critérios de Sucesso, Conflitos e Equivalência (ajustes 3 e 5)
+
+### 12.1. Classificação pré-especificada de cada contraste (`classify_contrast_outcome`)
+
+| Situação (após Holm em `F1`) | Categoria | Sucesso? |
+|---|---|:-:|
+| `AP` e `Brier` com melhoria significativa | Superioridade em ambas | ✓ |
+| Uma co-primária com melhoria significativa e a outra **não inferior** (Seção 12.3) | Superioridade com não inferioridade | ✓ |
+| Uma melhora significativamente e a outra **piora significativamente** | **Conflito** (trade-off) | ✗ |
+| Uma melhora significativamente e a outra sem não inferioridade demonstrada | Superioridade parcial | ✗ |
+| Pelo menos uma piora significativa e nenhuma melhora | Inferioridade | ✗ |
+| Nenhuma diferença significativa, ambas não inferiores | Não inferioridade sem superioridade | ✗ |
+| Demais casos | **Inconclusivo** | ✗ |
+
+### 12.2. Interpretação de conflitos `AP` × `Brier`
+- `AP` é invariante a transformações monotônicas das probabilidades; o `Brier` não. Um conflito "`AP` melhora, `Brier` piora" indica ganho de ordenação acompanhado de pior calibração; é reportado como trade-off, com calibration intercept/slope e, como análise **secundária**, `Brier` após recalibração logística ajustada exclusivamente em partição interna de `TRAIN`. A recalibração não converte um conflito em sucesso confirmatório.
+- "`Brier` melhora, `AP` piora" indica melhor calibração com pior ordenação de eventos raros; não é declarado sucesso.
+
+### 12.3. Ausência de significância ≠ equivalência; margens
+- Um teste não significativo é classificado como **inconclusivo**, salvo demonstração formal de não inferioridade ou equivalência.
+- **Margens (regra congelada):** na validação interna `TRAIN 2016Q1–Q3 → 2016Q4`, com `M1` e `R0` ajustados em `2016Q1–Q3`:
+  $$\delta_{\text{AP}} = 0{,}10\,(\text{AP}_{M1} - \text{AP}_{R0}), \qquad \delta_{\text{Brier}} = 0{,}10\,(\text{Brier}_{R0} - \text{Brier}_{M1}).$$
+  **Justificativa:** perder até 10% do ganho do modelo clássico de referência sobre o classificador de prior é considerado sem relevância prática; a margem fica na mesma escala de *skill* para as duas métricas e não depende de dados externos. Os valores são gravados no manifesto antes de qualquer avaliação externa. *Ilustração com o piloto da Etapa 02 (25k):* $\delta_{\text{AP}} \approx 0{,}0020$; $\delta_{\text{Brier}} \approx 0{,}000008$. Se `M1` não superar `R0` internamente, o processo é interrompido e submetido à conversa principal.
+- **Não inferioridade:** limite inferior do IC 95% da melhoria $> -\delta$ (unilateral 2,5%).
+- **Equivalência (TOST, secundária):** IC 90% inteiramente em $(-\delta, +\delta)$; pré-especificada apenas para M4 vs `R4a`, `R5a`, `R7a`, M2 vs M1 e M4 vs M3. Somente com TOST positivo se escreve "equivalente".
+- Margens aplicam-se à coorte confirmatória; nas demais coortes, como as escalas de `AP`/`Brier` mudam com a prevalência, os resultados são descritivos.
+
+### 12.4. Leitura das hipóteses
+- **H1** suportada se `C2` ou `C1` for sucesso; **H2** se `C3` ou `C4` for sucesso; **H3** conforme Seção 2; **H4** exige sucesso em `C4`, `C6`, `C7` e `C8`.
+- Se `C4` for sucesso mas algum de `C6`–`C8` não for, o ganho é atribuído a "expansão não linear adaptativa" e não à estrutura quântica.
+- Se `C8` não for sucesso, não se atribui papel ao emaranhamento.
+
+---
+
+## 13. Cenários de Interpretação Pré-registrados
+
+1. **H2 e H4 suportadas:** evidência, restrita a este dataset e desenho, de que a representação `QFM_NC_2L` contribui além dos controles avaliados; sem alegação de vantagem quântica.
+2. **H2 suportada, H4 não (ex.: `M4` ≈ `R4a`):** o ganho decorre de expansão não linear genérica; "≈" só com TOST, caso contrário "não diferenciado estatisticamente".
+3. **H1 suportada em `C1` mas não em `C2` (ou vice-versa):** efeito da adaptação dependente do ramo; ler junto com `C5`.
+4. **`E2` melhor que `E1` em `F3`:** suporte ao amortecimento; não implica superioridade sobre `E0`.
+5. **`M1`/`R1` não superados:** suficiência dos modelos clássicos neste recorte, reportada integralmente.
+
+---
+
+## 14. Plano de Execução (Etapas 04+, após confirmação)
+
+1. Derivar e registrar margens e hiperparâmetros na validação interna de `TRAIN`; gravar manifesto.
+2. Ajustar `M1`–`M4`, `R0`–`R7` (s/a) e `M4ang` no `TRAIN` completo (semente confirmatória) e estabilidade (demais sementes).
+3. Avaliação única nas coortes externas com `set_adaptation_history` conforme Seção 8.
+4. Famílias `F1`–`F5`, curvas de escala `25k`/`50k`/`TRAIN`, custo e recursos.
+
+---
+
+## 15. Ameaças à Validade e Política de Alegações
+
+- **Validade interna:** `servicer_*` de `OOU` bloqueadas; transformações ajustadas apenas em treino; mesma história causal para todos os componentes adaptativos.
+- **Validade de construto:**
+  - *Mudança distribucional:* alterações em distribuições marginais e na prevalência **não comprovam concept drift**. Afirmações sobre mudança em $P(Y \mid X)$ só serão feitas como "compatíveis com", apoiadas em análises condicionais (ex.: calibração por coorte de um mesmo modelo), sem identificação formal.
+  - *Pandemia:* o aumento de inadimplência em `OOU 2019Q2–Q4` é **temporalmente coincidente** com o período pandêmico; não se atribui causalidade.
+- **Validade externa:** apenas contratos aprovados (sem *reject inference*); um segmento (`FM12 Red`) de um emissor.
+- **Validade estatística:** multiplicidade controlada em `F1`; sementes não são réplicas independentes; dependência temporal avaliada por blocos.
+- **Política de alegações:** proibido alegar vantagem quântica; não alegar optimalidade de 6 qubits; não alegar concentração de medida; rotular projeções como projeções; reportar resultados negativos e inconclusivos.
+
+---
+
+## 16. Orçamento Computacional — Medido vs Projetado (ajuste 8)
+
+**Medido** no Google Colab da conta do usuário (`2026-11-29T02:09:45Z`, `main@70f5e6a`, PennyLane `0.45.1`, `default.qubit` CPU analítico, semente `202603`, apenas `TRAIN`; [benchmark_escala_25k_50k.csv](../results/stage03/protocol_validation/benchmark_escala_25k_50k.csv)). Tempo de transformação do mapa apenas (sem PCA, classificador ou *bootstrap*); uma execução por configuração, sem repetições de tempo.
+
+| Arquitetura | Qubits | Portas | Saídas | Contratos | Tempo (s) | s / 1.000 | RSS pico (MiB) | Natureza |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `QFM_1L_Legacy` | 4 | 7 | 7 | 25.000 / 50.000 | 0,5862 / 1,1568 | 0,023 | 911,3 | Medido |
+| `QFM_NC_2L` | 4 | 20 | 7 | 25.000 / 50.000 | 1,0048 / 1,8559 | 0,037–0,040 | 911,2 | Medido |
+| `QFM_1L_Legacy` | 6 | 11 | 11 | 25.000 / 50.000 | 1,1846 / 2,3058 | 0,046–0,047 | 956,2 | Medido |
+| `QFM_NC_2L` | **6** | 30 | 11 | 25.000 / 50.000 | **1,8503 / 3,7108** | 0,074 | 911,7 | Medido |
+| `QFM_NC_2L` | **6** | 30 | 11 | **191.072** (dev) | **14,1952** | 0,074 | 940,2 | Medido |
+| `QFM_NC_2L` | 8 | 40 | 15 | 25.000 / 50.000 | 5,1408 / 10,1741 | 0,204–0,206 | 956,5 | Medido |
+| `QFM_NC_2L` | 6 | 30 | 11 | 263.029 (`TRAIN` completo) | ≈ 19,5 | 0,074 | — | **Projeção linear** |
+| `QFM_NC_2L` | 6 | 30 | 11 | 420.137 (`OOT`) / 526.521 (`OOU`) | ≈ 31 / ≈ 39 | 0,074 | — | **Projeção linear** |
+
+- Positivos esperados (não medidos): ≈ 288 em `25k` e ≈ 576 em `50k` à prevalência de `TRAIN`; `3.032` no `TRAIN` completo (contagem observada na Etapa 02).
+- O custo total da Etapa 04 (ajustes, seleção, *bootstrap* de `F1`) **não foi medido**; será registrado na execução.
+
+---
+
+## 17. Registro de Congelamento (ajuste 9)
+
+| Item congelado | Referência |
+|---|---|
+| Arquitetura principal / ablação / exclusão | `QFM_NC_2L` 6q / 4q / 8q excluído (Seção 5) |
+| Modelos e controles | Seção 6; chaves `factorial_models` e `controls_and_baselines` da configuração |
+| Adaptação e ramos | Seções 4.2 e 6.3; `adaptive_encoding.branch_treatment` |
+| Hipóteses, famílias, contrastes, Holm | Seções 2 e 11; `statistical_inference` |
+| Critérios de sucesso, margens, TOST | Seção 12; `success_criteria`, `statistical_inference.margins` |
+| Amostragem e sementes | Seção 7; `sampling`, `seeds` |
+| Coortes e janelas temporais | Seção 8; `temporal_protocol` |
+| Integridade | SHA-256 dos artefatos em [stage03_protocol_freeze_manifest.json](../configs/stage03_protocol_freeze_manifest.json) |
+
+O congelamento torna-se definitivo com a confirmação final da conversa principal; até lá, o estado é "congelado condicionalmente" e nenhuma métrica externa é calculada.

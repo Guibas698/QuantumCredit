@@ -2,52 +2,52 @@
 
 Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Google Antigravity** e demais agentes.
 
-- **1. Data da última atualização:** 2026-11-28 (23:25 BRT / UTC-3)
+- **1. Data da última atualização:** 2026-11-29 (00:20 BRT / UTC-3)
 - **2. Agente responsável pela última execução:** Google Antigravity
-- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Notebook `03_protocol_validation.ipynb` executado no Colab sobre `70f5e6a` (`70f5e6a553c4962f51f6113a46ce097a52a8fdeb`), com resultados incorporados e sincronizados em `origin/main`. Repositório `Guibas698/QuantumAML` preservado intacto.
-- **4. Etapa e tarefa atuais:** **Etapa 03 concluída e em `Aguardando homologação`** — Tarefas **`03.1` a `03.8` concluídas (incluindo `03.7` validada no Google Colab sobre `25k`, `50k` e `191.072` contratos reais de `TRAIN`)**; Tarefa `03.9` `Pendente` de homologação/congelamento pela conversa principal. **Etapa 04 não iniciada.** *(Etapas 01 e 02 homologadas — progresso reportado 2/10).*
-- **5. Objetivo da tarefa:** Consolidar o protocolo científico e experimental definitivo do `QuantumCredit` (codificação angular adaptativa causal suavizada, demonstração algébrica/numérica da equivalência clássica do circuito de 1 camada, proposição da arquitetura não comutativa `QFM_NC_2L` sem fases invisíveis, matriz fatorial `M1`–`M4` + controles `R0`–`R7`, correção do pipeline CV, protocolo temporal conservador, métricas/inferência pareada e notebook `03_protocol_validation.ipynb` para benchmark de escala em `25k` e `50k` contratos de `TRAIN`).
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Etapa 02 auditada em `732aafa` (`732aafacb82cafbe95476cedcdd348e1226dfc76`); validação de escala da Etapa 03 executada no Google Colab em `70f5e6a` (`70f5e6a553c4962f51f6113a46ce097a52a8fdeb`); protocolo `v1.1` congelado na Tarefa `03.9` e sincronizado em `origin/main`. Repositório `Guibas698/QuantumAML` preservado intacto.
+- **4. Etapa e tarefa atuais:** **Etapa 03 (`03.9`) concluída — Protocolo `v1.1` congelado** (**progresso 3/10 etapas**, condicionado à confirmação final da conversa principal). **Etapa 04 NÃO iniciada** *(vedado iniciar automaticamente)*.
+- **5. Objetivo da tarefa:** Executar a Tarefa `03.9` (homologação e congelamento do protocolo experimental `v1.1`), incorporando e verificando integralmente os 10 ajustes metodológicos obrigatórios determinados pela conversa principal sem modificar o dataset, sem rodar experimentos preditivos externos e sem iniciar a Etapa 04.
 - **6. Atividades concluídas:**
-  - Protocolo de início de sessão executado e verificação de integridade dos artefatos da Etapa 02 (mantidos 100% inalterados).
-  - Pesquisa bibliográfica complementar e redação de [docs/RESEARCH.md](RESEARCH.md) (Pérez-Salinas et al. 2020; Schuld, Sweke & Meyer 2021; Schreiber, Eisert & Meyer 2023; Thanasilp et al. 2024; Li et al. 2018 AdaBN; Wang et al. 2021 TENT; Gardner et al. 2023 TableShift; Elkan 2001; Saerens et al. 2002; Van Calster et al. 2019).
-  - Demonstração algébrica (quadro de Heisenberg) e validação numérica ($\varepsilon = 5,55 \times 10^{-16}$ em `4q` e $6,66 \times 10^{-16}$ em `6q`) de que o circuito 1L da Etapa 02 equivale exatamente a $\mathbb{E}[Z_i] = \prod_{j\le i}\cos\theta_j$ e $\mathbb{E}[Z_i Z_{i+1}] = \cos\theta_{i+1}$ (função par, cega ao sinal das entradas).
-  - Projeto e validação da arquitetura não comutativa **`QFM_NC_2L`** (`RY(θ+π/4) → CNOT_ring → RZ(θ_next) → RX(θ) → CNOT_staggered`, observáveis comutativos `Z`/`ZZ` de dimensão $2n-1$), comprovando posto completo (`7/7`, `11/11`, `15/15`), quebra da simetria de sinal, redução de colinearidade (`0,573` em `6q`) e visibilidade estrita da camada `RZ` (`\|\|\Delta\phi\|\|_2 = 0,645`).
-  - Implementação de [src/stage03.py](../src/stage03.py) com `AdaptiveAngularEncoder` (`E0` estático, `E1` histórico pleno, `E2` histórico suavizado e limitado em região de confiança, `E3` transdutivo rotulado separadamente), pipelines `sklearn` estritamente intra-fold sem vazamento, correção analítica de *prior* de Bayes/Elkan, `Calibration Intercept`/`Slope`, `Brier Skill Score`, indicadores `PSI`/`Wasserstein`/`KS` e *bootstrap* pareado estratificado.
-  - Criação da configuração versionável [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), do protocolo completo de 16 seções [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), do notebook [notebooks/03_protocol_validation.ipynb](../notebooks/03_protocol_validation.ipynb) e da suíte [tests/test_stage03_protocol.py](../tests/test_stage03_protocol.py) (`24/24` testes aprovados).
-  - Atualização de `README.md` (com botão `Open in Colab` para `03_protocol_validation.ipynb`), `notebooks/README.md`, `docs/DECISIONS.md` (`DEC-015`–`DEC-019`), `docs/CHECKLIST.md`, redação do parecer acadêmico [docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md](reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md) e atualização deste `HANDOFF.md`.
+  - Implementação de [src/stage03_frozen_protocol.py](../src/stage03_frozen_protocol.py) preservando [src/stage03.py](../src/stage03.py) byte a byte idêntico ao hash `SHA-256` validado no Google Colab em `70f5e6a`:
+    - `AdaptiveLinearStandardizer` (adapta apenas atributos numéricos contínuos do ramo linear clássico, mantendo indicadores *one-hot*/binários inalterados e corrigindo o fato de que na `v1.0` `M2` seria idêntico a `M1`);
+    - Controles estáticos e adaptativos iso-dimensionais ($d + 2n - 1$): `R4s/R4a` (`IsoDimRBFTransformer` com regra `scale`), `R5s/R5a` (`IsoDimPolyTransformer` grau 2), `R6s/R6a` (equivalente exato 1L) e `R7s/R7a` (`QFM_NC_Prod` sem emaranhamento), todos consumindo exatamente os mesmos ângulos e a mesma janela histórica $\mathcal{H}_{<t}$ via `set_adaptation_history`;
+    - Inferência confirmatória (`paired_bootstrap_contrasts`, `oriented_contrast` com interação `(M4 - M3) - (M2 - M1)` orientada para melhoria em maximização e minimização, `holm_bonferroni`, `derive_margins_from_internal_validation`, `tost_equivalence` e `classify_contrast_outcome`).
+  - Reescrita de [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) para a versão congelada **`v1.1`** (17 seções) e atualização de [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json).
+  - Geração do manifesto criptográfico de congelamento [configs/stage03_protocol_freeze_manifest.json](../configs/stage03_protocol_freeze_manifest.json) com hashes `SHA-256` dos 6 artefatos normativos/código antes de qualquer consulta a métricas preditivas externas.
+  - Revisão e moderação de afirmações em `EXPERIMENTAL_PROTOCOL.md`, `CONTEXT.md`, `RESEARCH.md`, `README.md` e `docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md` (remoção de qualquer afirmação de optimalidade dos 6 qubits, concentração de medida em 8 qubits, *concept drift* comprovado por marginais, causalidade da pandemia ou vantagem quântica, e rotulagem explícita de projeções lineares vs. medições diretas).
+  - Registro das decisões `DEC-020` a `DEC-023` em [docs/DECISIONS.md](DECISIONS.md) (preservando intactas `DEC-001` a `DEC-019`) e atualização de [docs/CHECKLIST.md](CHECKLIST.md) e deste `HANDOFF.md`.
 - **7. Atividades parcialmente concluídas:**
-  - Nenhuma pendência técnica ou experimental na Etapa 03 (`03.7` executada no Colab e incorporada). Resta apenas a homologação e congelamento formal do protocolo pela conversa principal (`03.9`).
+  - Nenhuma pendência técnica na Etapa 03. O progresso de **3/10 etapas** aguarda apenas a confirmação final da conversa principal para autorizar a Etapa 04.
 - **8. Arquivos criados ou modificados:**
-  - *Inalterados (preservação estrita da Etapa 02):* `src/stage02.py`, `configs/fm12_red_v3.json`, `notebooks/02_01_*.ipynb` .. `02_05_*.ipynb`, `results/stage02/**`, `docs/TEMPORAL_AUDIT.md`, `docs/reports/STAGE_02_REPORT.md`, `docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md`.
-  - *Criados na Etapa 03:* `src/stage03.py`, `configs/stage03_experimental_protocol.json`, `notebooks/03_protocol_validation.ipynb`, `tests/test_stage03_protocol.py`, `docs/RESEARCH.md`, `docs/EXPERIMENTAL_PROTOCOL.md`, `docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md`, `results/stage03/protocol_validation/**`, `resultados_experimentos_colab/03_07_validacao_escala_protocolo_25k_50k/**`.
-  - *Modificados na Etapa 03:* `.gitignore`, `README.md`, `notebooks/README.md`, `docs/DECISIONS.md`, `docs/CHECKLIST.md`, `docs/HANDOFF.md`.
+  - *Preservados sem qualquer modificação (integridade auditada por SHA-256):* `src/stage02.py`, `src/stage03.py`, `configs/fm12_red_v3.json`, `notebooks/02_01_*.ipynb` .. `02_05_*.ipynb`, `notebooks/03_protocol_validation.ipynb`, `results/stage02/**`, `results/stage03/protocol_validation/**`, `docs/TEMPORAL_AUDIT.md`, `docs/reports/STAGE_02_REPORT.md`, `docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md`.
+  - *Criados na Tarefa `03.9`:* `src/stage03_frozen_protocol.py`, `tests/test_stage03_frozen_protocol.py`, `configs/stage03_protocol_freeze_manifest.json`.
+  - *Atualizados na Tarefa `03.9`:* `docs/EXPERIMENTAL_PROTOCOL.md` (`v1.1`), `configs/stage03_experimental_protocol.json` (`v1.1`), `docs/DECISIONS.md` (`DEC-020`–`DEC-023`), `docs/CHECKLIST.md`, `docs/CONTEXT.md`, `docs/RESEARCH.md`, `docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_03.md`, `README.md`, `docs/HANDOFF.md`.
 - **9. Comandos relevantes executados:**
-  - Verificação de estado Git (`git status -sb`, `git log --oneline -n 3`).
-  - Verificação matemática local da equivalência clássica 1L e ablações de sensibilidade de `QFM_NC_2L`.
-  - Geração determinística de `notebooks/03_protocol_validation.ipynb` e execução de `python -m pytest tests/ -v` (`24 passed`).
-  - Verificação de links Markdown e integridade dos artefatos da Etapa 02 (`git diff results/stage02/`).
+  - Geração determinística de `configs/stage03_protocol_freeze_manifest.json` com verificação de hashes `SHA-256`.
+  - Execução completa da suíte `python -m pytest tests/ -q` (`34 passed`).
+  - Verificação de estado Git (`git status -sb`, `git diff results/`).
 - **10. Testes realizados:**
-  - `24/24` testes automatizados aprovados em `pytest` (`5` em `test_notebooks_structure.py`, `10` em `test_stage02_unit.py` e `9` em `test_stage03_protocol.py`), cobrindo equivalência exata 1L (`4q`/`6q`), sensibilidade de componentes e visibilidade de fase `RZ` (`4q`/`6q`/`8q`), limites de `AdaptiveAngularEncoder`, ausência de vazamento entre folds de CV, correção de *prior* Bayes/Elkan, calibração, bootstrap pareado e isolamento de `03_protocol_validation.ipynb`.
+  - **`34/34` testes automatizados aprovados em `pytest`**:
+    - `5` em `tests/test_notebooks_structure.py` (estrutura e integridade dos notebooks Colab);
+    - `10` em `tests/test_stage02_unit.py` (módulo da Etapa 02);
+    - `9` em `tests/test_stage03_protocol.py` (equivalência exata 1L, sensibilidade `QFM_NC_2L`, saturação, CV sem vazamento e hash de `03_protocol_validation.ipynb`);
+    - `10` em `tests/test_stage03_frozen_protocol.py` (adaptação restrita a numéricos no ramo linear, orçamento iso-dimensional $d+2n-1$, propagação idêntica de $\mathcal{H}_{<t}$ e igualdade exata de ângulos em `M4/R4a/R5a/R6a/R7a`, orientação da interação para `AP` e `Brier`, Holm-Bonferroni em 16 hipóteses, distinção entre inconclusivo e equivalência TOST, margens de `10%` do *skill* interno e integridade SHA-256 do manifesto de congelamento).
 - **11. Resultados efetivamente obtidos:**
-  - **Equivalência clássica exata do circuito 1L validada no Google Colab (`1.024` contratos reais de `TRAIN`, PennyLane `0.45.1`):** erro absoluto máximo $\max|\Delta| = 6,66 \times 10^{-16}$ em `4q` e `6q`.
-  - **Sensibilidade de `QFM_NC_2L` validada no Google Colab em dados reais:** equivalência PennyLane vs NumPy $\le 2,22 \times 10^{-16}$; em `6q` (11 saídas, `72,46%` da variância PCA), correlação máxima entre observáveis caiu para **`0,4865`** (contra `0,922` na Etapa 02), com visibilidade comprovada de `RZ` (`0,6880`), `CNOT` (`1,7071`) e sinal (`1,0078`).
-  - **Benchmark REAL de escala medido diretamente no Google Colab (`2026-11-29T02:09:45Z`, `main@70f5e6a`, exclusivo em `TRAIN`):**
-    - `QFM_NC_2L` `4q`: `25k` = **`1,0048 s`** | `50k` = **`1,8559 s`**
-    - `QFM_NC_2L` `6q` *(principal)*: `25k` = **`1,8503 s`** | `50k` = **`3,7108 s`** | **`191.072` (dev completo) = `14,1952 s`** (RSS pico `940,2 MiB`)
-    - `QFM_NC_2L` `8q`: `25k` = **`5,1408 s`** | `50k` = **`10,1741 s`** (descartado da grade principal por custo `2,74x` maior, maior correlação `0,6706` e menor variância média `0,0479`).
+  - **Medidos anteriormente no Google Colab (`03.7`, `70f5e6a`, apenas `TRAIN`):** equivalência 1L com $\max|\Delta| = 6{,}66\times 10^{-16}$; `QFM_NC_2L (6q)` com correlação máxima `0,4865` e tempos medidos de `1,8503 s` (`25k`), `3,7108 s` (`50k`) e `14,1952 s` (`191.072` contratos de desenvolvimento, RSS pico `940,2 MiB`). *(Tempos para `263.029` contratos de `TRAIN` completo `≈ 19,5 s`, `OOT` `≈ 31 s` e `OOU` `≈ 39 s` registrados explicitamente como **projeções lineares**).*
+  - **Na Tarefa `03.9`:** nenhum novo experimento preditivo foi executado (conforme instrução expressa); protocolo `v1.1` integralmente verificado e congelado antes de consultar métricas externas.
 - **12. Localização dos artefatos:**
-  - Protocolo e pesquisa: [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), [docs/RESEARCH.md](RESEARCH.md), [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json).
-  - Resultados de escala da Etapa 03: `results/stage03/protocol_validation/` e pasta amigável `resultados_experimentos_colab/03_07_validacao_escala_protocolo_25k_50k/`.
+  - Protocolo congelado e manifesto: [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), [configs/stage03_protocol_freeze_manifest.json](../configs/stage03_protocol_freeze_manifest.json).
+  - Código congelado para a Etapa 04: [src/stage03_frozen_protocol.py](../src/stage03_frozen_protocol.py) (usar `build_factorial_feature_pipeline` e `set_adaptation_history` na Etapa 04).
+  - Benchmarks empíricos da Etapa 03: `results/stage03/protocol_validation/` e `resultados_experimentos_colab/03_07_validacao_escala_protocolo_25k_50k/`.
 - **13. Experimentos pendentes no Colab:**
-  - **Nenhum** na Etapa 03 (`6/6` notebooks existentes no repositório já foram executados e validados no Google Colab).
+  - **Nenhum** nas Etapas 01–03 (`6/6` notebooks existentes já validados no Google Colab). Os notebooks da Etapa 04 somente serão criados e executados no Google Colab após autorização explícita da conversa principal.
 - **14. Erros conhecidos:**
-  - Nenhum erro conhecido.
+  - Nenhum erro conhecido. *(Nota importante para o agente da Etapa 04: construir os pipelines fatoriais sempre via `stage03_frozen_protocol.build_factorial_feature_pipeline`, jamais via `stage03.build_leakfree_feature_pipeline` legado).*
 - **15. Bloqueadores:**
-  - Nenhum bloqueador técnico. A Etapa 04 aguarda apenas a homologação e congelamento formal do protocolo pela conversa principal.
+  - Nenhum bloqueador técnico; aguarda-se apenas a confirmação da conversa principal sobre o congelamento `03.9` e a instrução de abertura da Etapa 04.
 - **16. Próxima ação autorizada:**
-  - Submeter o fechamento empírico da Etapa 03 e [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) à conversa principal para homologação (3/10) e autorização de início da Etapa 04.
+  - Apresentar o relatório breve de conclusão da Tarefa `03.9` à conversa principal para confirmação de **3/10 etapas** e liberação formal da Etapa 04.
 - **17. Critérios de aceite ainda pendentes:**
-  - Execução no Google Colab de `notebooks/03_protocol_validation.ipynb` com registro dos tempos reais medidos em `25k` e `50k` contratos de `TRAIN`.
-  - Homologação e congelamento formal do protocolo pela conversa principal de planejamento científico.
+  - Confirmação final da conversa principal de planejamento científico homologando o fechamento da Etapa 03 (`3/10`).
 - **18. Alterações locais não commitadas:**
-  - Nenhuma alteração rastreável pendente: árvore local limpa e 100% sincronizada com `origin/main` (`https://github.com/Guibas698/QuantumCredit`).
+  - Nenhuma alteração rastreável pendente: árvore local limpa e sincronizada com `origin/main` (`https://github.com/Guibas698/QuantumCredit`).
