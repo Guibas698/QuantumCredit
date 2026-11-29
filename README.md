@@ -35,7 +35,7 @@ quantica_artigos/
 │   └── stage03_protocol_freeze_manifest.json # Hashes SHA-256 dos artefatos congelados na Tarefa 03.9
 ├── docs/
 │   ├── CONTEXT.md                   # Contexto científico e arquitetura experimental consolidada
-│   ├── CHECKLIST.md                 # Checklist numerado e estados oficiais (progresso 3/10 condicionado)
+│   ├── CHECKLIST.md                 # Checklist numerado e estados oficiais (progresso 3/10 homologadas)
 │   ├── DECISIONS.md                 # Histórico imutável de decisões (DEC-001 a DEC-023)
 │   ├── DIRETRIZES.md                # Diretrizes permanentes
 │   ├── EXPERIMENTAL_PROTOCOL.md     # Protocolo científico e experimental congelado (v1.1)
@@ -83,6 +83,12 @@ Todos os experimentos computacionalmente relevantes são executados no **Google 
 | **03.7** | Verificação de escala (`25k`, `50k` e `191k` em `TRAIN`), equivalência 1L e sensibilidade `QFM_NC_2L` | [notebooks/03_protocol_validation.ipynb](notebooks/03_protocol_validation.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/03_protocol_validation.ipynb) | **`Testada` (Validada no Colab em `70f5e6a`)** |
 
 > **Dica de Reutilização da Mesma Sessão (Zero Downloads Repetidos):** Na Célula 7 de `notebooks/02_01_dataset_acquisition.ipynb`, defina `RUN_ALL_STAGE02_IN_SAME_SESSION = True` para executar sequencialmente `02.1 → 02.2 → 02.3 → 02.4 → 02.5` na mesma VM do Colab aproveitando o cache local `/content/quantumcredit/data/fm12_v3` e baixar um único arquivo consolidado `quantumcredit_stage02_complete_results.zip`.
+
+### Etapa 04 — Preparação definitiva dos dados
+
+Abra o notebook pelo botão abaixo e selecione **Ambiente de execução → Executar tudo**.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/04_data_preparation.ipynb)
 
 ### Registro de Reprodutibilidade — Experimentos Definitivos
 

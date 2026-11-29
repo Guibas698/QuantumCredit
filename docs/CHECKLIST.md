@@ -1,6 +1,6 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Controle oficial de planejamento, tarefas numeradas e estados de execução (progresso: **3/10 etapas**, condicionado à confirmação final da conversa principal sobre o congelamento da Tarefa `03.9`; Etapas 01 e 02 homologadas).
+Progresso oficial em 29/11/2026: **3/10 etapas homologadas**. A Etapa 04 está em andamento.
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
@@ -38,7 +38,7 @@ Controle oficial de planejamento, tarefas numeradas e estados de execução (pro
 
 ## Etapa 03 — Consolidação do Protocolo Científico e Experimental
 
-**Estado geral da Etapa 03:** `Aguardando homologação` *(aprovada pela conversa principal com 10 ajustes metodológicos obrigatórios; todos os 10 ajustes implementados, testados e congelados no protocolo `v1.1` na Tarefa `03.9` — progresso **3/10 etapas**, condicionado à confirmação final da conversa principal).*
+**Estado geral da Etapa 03** — `Homologada` pela conversa principal na abertura da Etapa 04. Protocolo v1.1 congelado.
 
 | Tarefa | Descrição | Estado | Evidência Consolidada |
 |---|---|---|---|
@@ -50,12 +50,17 @@ Controle oficial de planejamento, tarefas numeradas e estados de execução (pro
 | **03.6** | Métricas co-primárias (`AP`, `Brier`), família `F1` (`16` hipóteses com interação `(M4-M3)-(M2-M1)`), Holm-Bonferroni, critérios de conflito e margens TOST/não inferioridade | `Homologada` | Seções 10–12 de [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) e funções confirmatórias testadas em `tests/test_stage03_frozen_protocol.py` |
 | **03.7** | Verificação de escala no Google Colab (`25k`, `50k` e `191.072` medidos em `TRAIN`, separados de projeções lineares, sem consultar `OOS`/`OOT`/`OOU`) | `Homologada` | Validada no Google Colab (`commit 70f5e6a`, `123,97 s` totais, RSS pico `1.096,6 MiB`): `QFM_NC_2L 6q` mediu `1,85 s` (`25k`), `3,71 s` (`50k`) e `14,20 s` (`191.072` dev) em [benchmark_escala_25k_50k.csv](../results/stage03/protocol_validation/benchmark_escala_25k_50k.csv) |
 | **03.8** | Consolidação documental e configuração versionável do protocolo | `Homologada` | [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) (`v1.1`), [stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), `DECISIONS.md` (`DEC-020`–`DEC-023`), `CONTEXT.md`, `RESEARCH.md` e `HANDOFF.md` atualizados |
-| **03.9** | Homologar e congelar formalmente o protocolo experimental da Etapa 03 (`v1.1`) | `Aguardando homologação` | Todos os 10 ajustes obrigatórios implementados, verificados em `pytest` e selados em [stage03_protocol_freeze_manifest.json](../configs/stage03_protocol_freeze_manifest.json) antes de qualquer métrica externa; aguardando confirmação final da conversa principal para registrar 3/10 etapas homologadas |
+| **03.9** | Congelamento do protocolo v1.1 | `Homologada` | Confirmação explícita na solicitação de abertura da Etapa 04 e seis arquivos verificados no manifesto |
 
 ---
+## Etapa 04 — Preparação definitiva dos dados
 
-## Etapas 04 a 10 *(Não Iniciadas — Vedado Iniciar Automaticamente)*
+| Tarefa | Estado | Evidência |
+|---|---|---|
+| 04.1–04.3 · Dados, características e divisões | Implementada | Pipeline, configuração e manifestos gerados em execução |
+| 04.4 · Integridade e prevenção de vazamento | Testada | 15 casos unitários locais aprovados |
+| 04.5 · Preparação integral no Colab | Em andamento | Notebook entregue. Execução real e inspeção do ZIP pendentes |
 
-| Etapa | Escopo Previsto | Estado | Pré-requisito de Desbloqueio |
-|---|---|---|---|
-| **Etapa 04 e seguintes** | Execução no Google Colab dos experimentos congelados (`v1.1`), ablações, análises estatísticas confirmatórias e síntese científica | `Pendente` | Confirmação final do congelamento `03.9` pela conversa principal e autorização explícita para iniciar a Etapa 04 |
+A homologação cabe à conversa principal após revisão das evidências. Etapas 05–10 pendentes.
+
+[Relatório da Etapa 04](reports/STAGE_04_REPORT.md)

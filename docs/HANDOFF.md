@@ -1,3 +1,26 @@
+# Transferência entre agentes — QuantumCredit
+
+1. **Data** — 29/11/2026.
+2. **Agente** — OpenAI Codex.
+3. **Revisão** — `main`, base `d5e35bc34404d3bef61be562931df8d3aada2930`.
+4. **Estado** — Etapa 03 homologada. Etapa 04 em andamento. Progresso oficial 3/10.
+5. **Objetivo** — Preparar FM12 Red para as avaliações previstas no protocolo v1.1.
+6. **Concluído** — Código modular, configuração, notebook autocontido, testes negativos e relatório metodológico.
+7. **Parcial** — Validação empírica do cache, das amostras e das dimensões na sessão Colab do usuário.
+8. **Arquivos** — `src/stage04.py`, `configs/stage04_preparation.json`, `tests/test_stage04.py`, `notebooks/04_data_preparation.ipynb`, `docs/reports/STAGE_04_REPORT.md`, README, CHECKLIST, DECISIONS e HANDOFF.
+9. **Comandos** — `python -m pytest -q`, verificação de hashes e estrutura do notebook, `git status --short`.
+10. **Testes** — 49 casos locais aprovados, incluindo 15 da Etapa 04.
+11. **Resultados** — Os seis arquivos congelados conferem. A suíte verifica projeção, ordem, separação, amostragem, janelas e equivalência angular.
+12. **Artefatos** — Relatório em `docs/reports/`. O Colab gera `QuantumCredit_Etapa04_resultados.zip` com manifesto, testes e resumo.
+13. **Pendente no Colab** — Executar o notebook 04 em CPU e devolver o ZIP.
+14. **Questões conhecidas** — Não inferioridade marginal participa da classificação e a derivação congelada exige verificação adicional de finitude das margens.
+15. **Bloqueadores** — Evidência da execução integral para aceite. Decisão metodológica da conversa principal antes de avaliação externa.
+16. **Próxima ação autorizada** — Conferir o ZIP real da Etapa 04.
+17. **Aceite pendente** — Conferência das 16 coortes, dez amostras, custos, esquemas e homologação científica.
+18. **Git** — Publicação da Etapa 04 em `main` autorizada pelo usuário.
+
+## Histórico preservado da transição anterior
+
 # Documento de Transferência entre Agentes (`HANDOFF.md`)
 
 Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Google Antigravity** e demais agentes.

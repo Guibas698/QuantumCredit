@@ -1,0 +1,20 @@
+{
+  "base_commit": "d5e35bc34404d3bef61be562931df8d3aada2930",
+  "years": {
+    "TRAIN": 2016,
+    "OOS": 2016,
+    "OOT": 2018,
+    "OOU": 2019
+  },
+  "development": [
+    "2016Q1",
+    "2016Q2",
+    "2016Q3"
+  ],
+  "cohort_roles": {
+    "OOS": "retrospectivo",
+    "OOT 2018Q1": "sensibilidade",
+    "OOT 2018Q2–Q4": "confirmatório",
+    "OOU 2019Q1–Q4": "complementar"
+  }
+}
