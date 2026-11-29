@@ -1,0 +1,273 @@
+{
+  "splits": {
+    "TRAIN": {
+      "all": {
+        "n": 263029,
+        "ordered_sha256": "4f65086b6c7d5b14c3d441da4b3ab7d6056f7d4cfb0bb802400c742d8e2e0cd6",
+        "positives": 3032
+      },
+      "quarters": {
+        "2016Q1": {
+          "n": 51154,
+          "ordered_sha256": "f12fe7f5d47cf1c3d955c90659128358acf8457e1682c8cbcfb0cdcd4bf78cef"
+        },
+        "2016Q2": {
+          "n": 67084,
+          "ordered_sha256": "a88c4fa715afae954d9208ea54aeb756ca8d60ebed8e4ae5b865ec1dd0823b11"
+        },
+        "2016Q3": {
+          "n": 72834,
+          "ordered_sha256": "7a028ab0def647f8b1fcf7e34d9fd5f406db447deb074265cbfcec693a3a58cc"
+        },
+        "2016Q4": {
+          "n": 71957,
+          "ordered_sha256": "de7f00d4d33fffad819995db2b008eea9d13c8250a4c55771e67b25e7993bcd7"
+        }
+      },
+      "development": {
+        "n": 191072,
+        "ordered_sha256": "ae5048cdfe344d5000a4174620eeba4edb83716ce89ad36d6c67487cf62bcffc"
+      },
+      "validation": {
+        "n": 71957,
+        "ordered_sha256": "de7f00d4d33fffad819995db2b008eea9d13c8250a4c55771e67b25e7993bcd7"
+      }
+    },
+    "OOS": {
+      "all": {
+        "n": 263513,
+        "ordered_sha256": "3a72952d183cbb86f6e448cb3374eff3289d0c78684bd1c82f4dec8d9f11146e"
+      },
+      "quarters": {
+        "2016Q1": {
+          "n": 50764,
+          "ordered_sha256": "4e93b313fac62e36cb57f460a807abcd2bc5dc8ccc56445704f845b4e5906c2a"
+        },
+        "2016Q2": {
+          "n": 67696,
+          "ordered_sha256": "aa67e583b8b53d02681afe60b2a08081c1d1a84261d47dcb7b4e8132058e2e21"
+        },
+        "2016Q3": {
+          "n": 72843,
+          "ordered_sha256": "194e521082f1a9a86bdb5acb041626a352f31ab75c61d67c0233e3022345d1bc"
+        },
+        "2016Q4": {
+          "n": 72210,
+          "ordered_sha256": "41690fef678d67e645113948f550a5936bc861eb88a6811444b117dbe5f16e50"
+        }
+      }
+    },
+    "OOT": {
+      "all": {
+        "n": 420137,
+        "ordered_sha256": "e7dcf78f493d27a0f56e272f6c1ffc49e81fa00ecab207938dd127314fc6fc45"
+      },
+      "quarters": {
+        "2018Q1": {
+          "n": 99054,
+          "ordered_sha256": "7aa7fc3f0b99add25c23d87003ade135368ee9b4d0a8109b6385990ba5f27a39"
+        },
+        "2018Q2": {
+          "n": 117727,
+          "ordered_sha256": "d6a734a2e3a91fe600de65a3075abf7b8d79a0e5b7972961963fd67fbcdc2ccd"
+        },
+        "2018Q3": {
+          "n": 107975,
+          "ordered_sha256": "3f935871baa3c1e79c51af99349281f80dde7214dad74e6997a5faf9ee49df91"
+        },
+        "2018Q4": {
+          "n": 95381,
+          "ordered_sha256": "48c56ab3a34c5b9e2e0fc3d6edbc568841da9a513bb4057b8ccab9f678ecdcb7"
+        }
+      }
+    },
+    "OOU": {
+      "all": {
+        "n": 526521,
+        "ordered_sha256": "f05102138f0dacc3ba8026b5aaeb0712bab0585400f9490010b44f324aced5ab"
+      },
+      "quarters": {
+        "2019Q1": {
+          "n": 91675,
+          "ordered_sha256": "dea59b8cb59def5eb320b415ef558d3fa1ce7ed417f1437dd0213418a639455f"
+        },
+        "2019Q2": {
+          "n": 127137,
+          "ordered_sha256": "8ade127c7ca4cdac53af90bac51c1606b2fbfa657e038bdb4f2a2d34fd0acb49"
+        },
+        "2019Q3": {
+          "n": 150942,
+          "ordered_sha256": "8e9d5b5b066b00482416a928eb521b30cc3b84ffea092e6c53999937b56d9511"
+        },
+        "2019Q4": {
+          "n": 156767,
+          "ordered_sha256": "4c688c6de4ce550ffead2e24acda8d7a807005a8cac76362d5c9212e47d39f31"
+        }
+      }
+    }
+  },
+  "samples": {
+    "25000_202603": {
+      "n": 25000,
+      "ordered_sha256": "18849888fdd766609724c5a1feaf2d8d1434dcd176b13e85f585e3d842d6250b",
+      "positives": 308
+    },
+    "25000_202613": {
+      "n": 25000,
+      "ordered_sha256": "0fca92ca4689565b2ddadf7c1d92fa4e41484ae4a1c7e0b143fab5fa976a3192",
+      "positives": 310
+    },
+    "25000_202623": {
+      "n": 25000,
+      "ordered_sha256": "4acde573d4de325f89ae870eee20e59116c62455b682276f403be879f45e6db1",
+      "positives": 290
+    },
+    "25000_202633": {
+      "n": 25000,
+      "ordered_sha256": "b147ea508e193c059e29024f86cd3d855f6451cbbda79e15b0128a5a089a1589",
+      "positives": 315
+    },
+    "25000_202643": {
+      "n": 25000,
+      "ordered_sha256": "41a839e3031ec64536cd9c2ee4d467884bb6a788b9f553be62b78cb7d99ec115",
+      "positives": 311
+    },
+    "50000_202603": {
+      "n": 50000,
+      "ordered_sha256": "c2c50eac52fb7e88e0b86fb46d55ac06bfbefc0998c2513ef83ed7f2e3e4bad2",
+      "positives": 580
+    },
+    "50000_202613": {
+      "n": 50000,
+      "ordered_sha256": "7ec135bae174890725c1e34bd9551e4142e5b4022fd323a03ff8b90c959424ad",
+      "positives": 582
+    },
+    "50000_202623": {
+      "n": 50000,
+      "ordered_sha256": "fd8c9506e26105d7398c61bb49aa694c6cb8f15e9abe437dbf16feff2d143c59",
+      "positives": 571
+    },
+    "50000_202633": {
+      "n": 50000,
+      "ordered_sha256": "2bd00b185535667b960a1269f334a77589d6a63726f6781a7f1b03db1fff816b",
+      "positives": 616
+    },
+    "50000_202643": {
+      "n": 50000,
+      "ordered_sha256": "9ac7efb336f4295bdabf4327807c262c5148b4fb64ad5ef9883cdb90560e8cbf",
+      "positives": 597
+    }
+  },
+  "internal_validation_shape": [
+    71957,
+    27
+  ],
+  "protocol": "quantumcredit-stage03-protocol-v1.1",
+  "cost": {
+    "segundos": 427.9894,
+    "rss_inicio_mib": 249.48,
+    "rss_pico_mib": 1121.24,
+    "rss_delta_pico_mib": 871.75
+  },
+  "base_commit": "d5e35bc34404d3bef61be562931df8d3aada2930",
+  "cohort_roles": {
+    "OOS": "retrospectivo",
+    "OOT 2018Q1": "sensibilidade",
+    "OOT 2018Q2–Q4": "confirmatório",
+    "OOU 2019Q1–Q4": "complementar"
+  },
+  "stage04_sha256": "dbd0baa4ba7165c2834348ef9bd338132fe7a9c2bab7cfec457e96687c8e11b1",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "pyarrow": "23.0.1"
+  },
+  "partitions": {
+    "TRAIN": {
+      "stamp": [
+        "71bd77a7301e1ad3ffb83099dba5fd1f82d004953f0a47bf253e4f092844a05c",
+        "dbd0baa4ba7165c2834348ef9bd338132fe7a9c2bab7cfec457e96687c8e11b1",
+        "quantumcredit-stage03-protocol-v1.1",
+        "311e6e6e16f2c42811a2012540da0919dae8921abff603b59f8d46585e975eeb"
+      ],
+      "hashes": [
+        "a7cedd2f3d353bf4efb9ca170f7477480f161570efddc688704f8e4a02e25c64",
+        "92914565eb251b7cc9914202f788ba4bb0635f26eaaefab79e8422dcd5b3f05f"
+      ],
+      "core_sha256": "794e9044ca04f7df99d92d967ee076ee5a23cd63e4d76e0d7961461c92d23724"
+    },
+    "OOS": {
+      "stamp": [
+        "9774206c8be70650377c5da0c531d78edc597a8beb0008e858ac92344f95a88f",
+        "dbd0baa4ba7165c2834348ef9bd338132fe7a9c2bab7cfec457e96687c8e11b1",
+        "quantumcredit-stage03-protocol-v1.1",
+        "311e6e6e16f2c42811a2012540da0919dae8921abff603b59f8d46585e975eeb"
+      ],
+      "hashes": [
+        "bba8735b3f07ea5af9337cbd45cb50f5ae4033444e3a33bc656f28dcf30f927d",
+        "bc4f2c66cd907fbd4129513e575f9663544fa55da41736144746855a7e94f076"
+      ],
+      "core_sha256": "5385713aaf6d88930710e097439817f0d18287d35e80155a5d75cf89b39cc64c"
+    },
+    "OOT": {
+      "stamp": [
+        "d15e50f178455b0f6dce0a58bf622008be0722d251f1e6bde87d7ca79d4923b4",
+        "dbd0baa4ba7165c2834348ef9bd338132fe7a9c2bab7cfec457e96687c8e11b1",
+        "quantumcredit-stage03-protocol-v1.1",
+        "311e6e6e16f2c42811a2012540da0919dae8921abff603b59f8d46585e975eeb"
+      ],
+      "hashes": [
+        "fe15d0b072f4044130b26250b5c532ef44d7e9f32f2bfba8d61a66a70dd63950",
+        "0fe0a98399d13b36eed49271dc55d75c9442c5c9a909a1b78981ba5374fd5769"
+      ],
+      "core_sha256": "ff75093915efb1196769d2b4e85d5abbf880121bbd91f2cb7672df08689dd623"
+    },
+    "OOU": {
+      "stamp": [
+        "f29fc1b19e0b1a6bfa17c2104442350ddf5640a868717eaa6a4a284ec0ed97dc",
+        "dbd0baa4ba7165c2834348ef9bd338132fe7a9c2bab7cfec457e96687c8e11b1",
+        "quantumcredit-stage03-protocol-v1.1",
+        "311e6e6e16f2c42811a2012540da0919dae8921abff603b59f8d46585e975eeb"
+      ],
+      "hashes": [
+        "eeabad107f34356ae056e785c6ff4fa00a1746e361880e3bc003be1638f2b5ba",
+        "09a1ab9d6a2fd793c7747ce4fdaee9af820dc7ecbb272e3ebd84bb9cbc5dddb1"
+      ],
+      "core_sha256": "1b831295330a41602c3b57c7ed3b910095763730e00369b3c2c1f775eddd4f4f"
+    }
+  },
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_logicos": 8,
+    "ram_total_mib": 52214.04,
+    "ram_disponivel_mib": 50471.85,
+    "disco_total_gib": 235.68,
+    "disco_livre_gib": 235.58,
+    "gpus_alocadas": [
+      {
+        "modelo": "Tesla T4",
+        "vram_total": "15360 MiB",
+        "driver": "580.82.07"
+      }
+    ],
+    "dispositivo_efetivamente_utilizado": "CPU",
+    "backend_utilizado": "pandas / PyArrow / scikit-learn / NumPy",
+    "bibliotecas": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "xgboost": "3.4.1",
+      "matplotlib": "3.10.0",
+      "psutil": "5.9.5",
+      "requests": "2.32.4"
+    },
+    "dataset_doi": "10.17632/bzr2rxttvz.3",
+    "artigo_doi": "10.1016/j.dib.2024.110262",
+    "artigo_pmcid": "PMC11220865"
+  },
+  "package_sha256": "0e73070bee6a20af49b146940a0470d87223e5cd6c4bb919c117b2865f6f24b7",
+  "dataset_doi": "10.17632/bzr2rxttvz.3"
+}

@@ -1,6 +1,6 @@
 # QuantumCredit — Etapa 04 · Preparação dos dados
 
-Em 29/11/2026 a conversa principal confirmou a homologação da Etapa 03. O progresso oficial é **3/10**. A preparação está implementada. O aceite empírico depende da execução no Colab e da inspeção do ZIP.
+Em 29/11/2026 a conversa principal confirmou a homologação da Etapa 03. O progresso oficial é **3/10**. A preparação está implementada. A execução integral no Colab foi conferida. A etapa aguarda homologação científica.
 
 ## O que foi verificado
 
@@ -11,7 +11,7 @@ Em 29/11/2026 a conversa principal confirmou a homologação da Etapa 03. O prog
 | Cache | Reutilização, reconstrução de Parquet privado corrompido e rejeição de origem adulterada | Teste unitário com origem simulada |
 | Separação | Rejeição de IDs em comum, y reordenado, colunas proibidas, ajuste externo e uso de Q4 no ajuste de validação | Fronteiras da API e dos artefatos |
 | Representações | Mesmo histórico e mesmos ângulos nos cinco ramos híbridos com parâmetros iguais, 11 saídas adicionais em 6 qubits | Teste numérico por NumPy, categorias inéditas e variância quase nula |
-| Colab / FM12 v3 integral | Execução pendente | Tempos, RAM, contagens, prevalências amostrais e dimensões reais serão registrados na execução |
+| Colab / FM12 v3 integral | 1.473.200 contratos, 16 coortes, 15 testes aprovados | 427,99 s de preparação em CPU, pico RSS de 1.121,24 MiB, T4 alocada |
 
 ## Dados e divisões
 
@@ -43,4 +43,10 @@ O construtor fatorial congelado ajusta imputação, OneHot, escala, PCA, codific
 
 Abrir o notebook 04 no Colab e usar **Executar tudo** em CPU. O Drive é opcional e vem desativado. O notebook contém os módulos e referências agregadas com hashes, identifica o commit-base e registra o hash do código da Etapa 04. O ZIP exporta por lista explícita o manifesto agregado, o resultado dos testes e o resumo da execução. Manter o cache que contém SAS, Parquet e chaves de contratos na sessão ou no Drive privado.
 
-Após o retorno do ZIP, conferir contagens, hashes, testes, recursos, dimensões e as dez amostras. A decisão sobre a proposta inferencial cabe à conversa principal antes de qualquer avaliação externa. A homologação da Etapa 04 permanece pendente. O progresso passa a 4/10 somente após homologação.
+A conferência do ZIP confirmou os hashes do pacote incorporado no notebook publicado em `420609f`, do módulo da Etapa 04 e dos quatro membros SAS e quatro projeções Parquet da auditoria anterior. As contagens das 16 coortes coincidiram. O ajuste interno usou 191.072 contratos e produziu 27 características para os 71.957 contratos de validação. Em TRAIN houve 3.032 positivos. Nas cinco amostras de 25k houve 290–315 positivos e nas cinco de 50k houve 571–616. Os dez hashes ordenados são distintos. Os identificadores individuais permanecem privados. A conferência local usa as contagens e os hashes exportados pelo Colab.
+
+[Manifesto de execução](../../results/stage04/data_preparation/manifest.json) · [Testes do Colab](../../results/stage04/data_preparation/tests.txt)
+
+SHA-256 do ZIP recebido: `c3a5e0ba23fdd7f368d17f27e4c7d6874611fbfd5c8d1c506113df827e05fa18`.
+
+ A decisão sobre a proposta inferencial cabe à conversa principal antes de qualquer avaliação externa. A homologação da Etapa 04 permanece pendente. O progresso passa a 4/10 somente após homologação.

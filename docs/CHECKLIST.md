@@ -1,6 +1,6 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Progresso oficial em 29/11/2026: **3/10 etapas homologadas**. A Etapa 04 está em andamento.
+Progresso oficial em 29/11/2026: **3/10 etapas homologadas**. A Etapa 04 aguarda homologação.
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
@@ -57,10 +57,22 @@ Progresso oficial em 29/11/2026: **3/10 etapas homologadas**. A Etapa 04 está e
 
 | Tarefa | Estado | Evidência |
 |---|---|---|
-| 04.1–04.3 · Dados, características e divisões | Implementada | Pipeline, configuração e manifestos gerados em execução |
-| 04.4 · Integridade e prevenção de vazamento | Testada | 15 casos unitários locais aprovados |
-| 04.5 · Preparação integral no Colab | Em andamento | Notebook entregue. Execução real e inspeção do ZIP pendentes |
+| 04.1–04.3 · Dados, características e divisões | Testada | Manifesto integral conferido com as 16 coortes da Etapa 02 |
+| 04.4 · Integridade e prevenção de vazamento | Testada | 15 casos aprovados localmente e no Colab |
+| 04.5 · Preparação integral no Colab | Aguardando homologação | ZIP do Colab conferido, dez amostras e 71.957 × 27 na validação |
 
-A homologação cabe à conversa principal após revisão das evidências. Etapas 05–10 pendentes.
+A homologação cabe à conversa principal após revisão das evidências.
+
+## Etapa 05 — Baselines clássicos em TRAIN
+
+| Tarefa | Estado | Evidência pendente no Colab |
+|---|---|---|
+| 05.01 Dummy | Implementada | Prior e ZIP de referência |
+| 05.02 Regressão logística | Implementada | Grade de 48 configurações e estabilidade |
+| 05.03 XGBoost | Implementada | Benchmark da GPU alocada e busca limitada pelo custo medido |
+| 05.04 Calibração | Implementada | Comparação em reserva interna com três modelos fixados |
+| 05.05 Consolidação | Implementada | Conferência dos quatro ZIPs e relatório final |
+
+Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. Experimentos reais da Etapa 05 pendentes. Etapas 06–10 pendentes.
 
 [Relatório da Etapa 04](reports/STAGE_04_REPORT.md)
