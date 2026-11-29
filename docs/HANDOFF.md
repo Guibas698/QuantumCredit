@@ -4,7 +4,7 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
 
 - **1. Data da última atualização:** 2026-11-28 (22:55 BRT / UTC-3)
 - **2. Agente responsável pela última execução:** Google Antigravity
-- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Último commit publicado no remoto: `540338d` (auditoria empírica da Etapa 02 executada sobre `732aafacb82cafbe95476cedcdd348e1226dfc76` e consolidada em `ae89db8`). Alterações da Etapa 03 preservadas localmente sem `commit`/`push`, conforme restrição explícita da etapa.
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Commit publicado da Etapa 03: `01fc2cd` (seguido por este sync de handoff). Repositório `Guibas698/QuantumAML` preservado intacto.
 - **4. Etapa e tarefa atuais:** **Etapa 03 (`Consolidação do protocolo científico e experimental`)** — Tarefas `03.1` a `03.6` e `03.8` implementadas e testadas localmente (`24/24` testes aprovados em `pytest`); Tarefa **`03.7` (`notebooks/03_protocol_validation.ipynb`) `Implementada` localmente e aguardando execução real de escala (`25k` e `50k` de `TRAIN`) no Google Colab**. **Etapa 04 não iniciada.** *(Etapas 01 e 02 homologadas pela conversa principal — progresso 2/10).*
 - **5. Objetivo da tarefa:** Consolidar o protocolo científico e experimental definitivo do `QuantumCredit` (codificação angular adaptativa causal suavizada, demonstração algébrica/numérica da equivalência clássica do circuito de 1 camada, proposição da arquitetura não comutativa `QFM_NC_2L` sem fases invisíveis, matriz fatorial `M1`–`M4` + controles `R0`–`R7`, correção do pipeline CV, protocolo temporal conservador, métricas/inferência pareada e notebook `03_protocol_validation.ipynb` para benchmark de escala em `25k` e `50k` contratos de `TRAIN`).
 - **6. Atividades concluídas:**
@@ -42,13 +42,11 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
 - **14. Erros conhecidos:**
   - Nenhum erro conhecido.
 - **15. Bloqueadores:**
-  - **B-01 (Medição de escala no Colab — `03.7`):** Aguardando execução pelo usuário de `notebooks/03_protocol_validation.ipynb` no Google Colab e retorno de `quantumcredit_stage03_protocol_validation.zip`.
-  - **B-02 (Publicação Git):** Alterações da Etapa 03 não foram commitadas nem enviadas ao GitHub (`origin/main`) em cumprimento estrito à regra *"Não realizar commits ou pushes sem autorização"* (o notebook já funciona imediatamente por upload direto no Colab graças aos módulos verificados por `SHA-256` embutidos, ou via botão `Open in Colab` assim que o usuário autorizar `commit` + `push`).
+  - **B-01 (Medição de escala no Colab — `03.7`):** Aguardando execução pelo usuário de `notebooks/03_protocol_validation.ipynb` no Google Colab (botão `Open in Colab` já ativo em `Guibas698/QuantumCredit`) e retorno de `quantumcredit_stage03_protocol_validation.zip`.
 - **16. Próxima ação autorizada:**
-  - (1) Caso o usuário autorize `git commit` e `git push`, publicar os arquivos da Etapa 03 em `origin/main` para habilitar abertura direta pelo botão `Open in Colab`; (2) receber o arquivo `quantumcredit_stage03_protocol_validation.zip` gerado no Colab, extrair em `results/stage03/protocol_validation/` (e em `resultados_experimentos_colab/` se solicitado), promover `03.7` para `Testada` com os tempos reais medidos de `25k`/`50k` e aguardar homologação formal da conversa principal antes de iniciar a Etapa 04.
+  - Receber o arquivo `quantumcredit_stage03_protocol_validation.zip` gerado no Colab, extrair em `results/stage03/protocol_validation/` (e em `resultados_experimentos_colab/`), promover `03.7` para `Testada` com os tempos reais medidos de `25k`/`50k` e aguardar homologação formal da conversa principal antes de iniciar a Etapa 04.
 - **17. Critérios de aceite ainda pendentes:**
   - Execução no Google Colab de `notebooks/03_protocol_validation.ipynb` com registro dos tempos reais medidos em `25k` e `50k` contratos de `TRAIN`.
   - Homologação e congelamento formal do protocolo pela conversa principal de planejamento científico.
 - **18. Alterações locais não commitadas:**
-  - Modificados (`M`): `.gitignore`, `README.md`, `notebooks/README.md`, `docs/DECISIONS.md`, `docs/CHECKLIST.md`, `docs/HANDOFF.md`.
-  - Novos não rastreados (`??`): `configs/stage03_experimental_protocol.json`, `docs/EXPERIMENTAL_PROTOCOL.md`, `docs/RESEARCH.md`, `notebooks/03_protocol_validation.ipynb`, `results/stage03/`, `src/stage03.py`, `tests/test_stage03_protocol.py`.
+  - Nenhuma alteração rastreável pendente: árvore local limpa e 100% sincronizada com `origin/main` (`https://github.com/Guibas698/QuantumCredit`).
