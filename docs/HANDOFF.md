@@ -2,10 +2,10 @@
 
 Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Google Antigravity** e demais agentes.
 
-- **1. Data da última atualização:** 2026-11-28 (20:59 BRT / UTC-3)
-- **2. Agente responsável pela última execução:** Google Antigravity *(em continuidade à inspeção inicial de offsets/rascunho realizada pelo OpenAI Codex entre 19:59 e 20:08 BRT)*
-- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Commit base da Etapa 02: `66f2a0e19c668a529f6271a1730cea90a75b4087` (seguido pelo commit imediato de registro deste handoff). Repositório `Guibas698/QuantumAML` preservado intacto.
-- **4. Etapa e tarefa atuais:** **Etapa 02** — Tarefas `02.1` a `02.5` no estado **`Implementada`** (código, auditoria estrutural/documental, testes unitários `15/15` e 5 notebooks Colab concluídos localmente); Tarefa `02.6` **`Bloqueada`** aguardando execução dos notebooks na conta Google Colab do usuário e retorno do `.zip` de resultados reais. **Etapa 03 não iniciada.**
+- **1. Data da última atualização:** 2026-11-28 (22:12 BRT / UTC-3)
+- **2. Agente responsável pela última execução:** Google Antigravity
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Último commit publicado: `732aafa` (`732aafacb82cafbe95476cedcdd348e1226dfc76`, usado na execução dos 5 notebooks no Colab). Repositório `Guibas698/QuantumAML` preservado intacto.
+- **4. Etapa e tarefa atuais:** **Etapa 02 concluída e em `Aguardando homologação`** — Tarefas **`02.1` a `02.5` `Testada` (todas as 5 validadas no Google Colab; Gates `G1`–`G5` = `Atendido`)**; Tarefa `02.6` **`Aguardando homologação`**; Tarefa `02.7` `Pendente` de aprovação pela conversa principal. **Etapa 03 não iniciada.**
 - **5. Objetivo da tarefa:** Executar todas as atividades locais autorizadas e viáveis da Etapa 02 (auditoria de acessibilidade, esquema, vazamentos e cronologia temporal do `FM DataV2` / `FM12 Red`, código modular, testes matemáticos/unitários leves e os 5 notebooks executáveis no Google Colab) sem baixar grandes datasets localmente nem inventar resultados empíricos.
 - **6. Atividades concluídas:**
   - Protocolo de início de sessão cumprido integralmente, com registro explícito das inconsistências da Etapa 01 e da execução anterior interrompida do Codex (Seção 2 de [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md)).
@@ -16,7 +16,7 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
   - Geração dos **5 notebooks autocontidos e verificados por `SHA-256`** em `notebooks/02_01_*.ipynb` a `02_05_*.ipynb` (incluindo modo opcional de sessão única na Célula 7 de `02_01` para evitar downloads repetidos).
   - Elaboração de [docs/TEMPORAL_AUDIT.md](TEMPORAL_AUDIT.md) (classificando o dataset no **Cenário B**) e do relatório consolidado preliminar [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md), além da atualização de `README.md`, `notebooks/README.md`, `docs/CONTEXT.md`, `docs/DECISIONS.md` (`DEC-010`–`DEC-013`) e `docs/CHECKLIST.md`.
 - **7. Atividades parcialmente concluídas:**
-  - Avaliação empírica final dos Gates `G1`–`G5` e preenchimento das tabelas de métricas reais em [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md), que dependem obrigatoriamente da execução dos 5 notebooks no Google Colab do usuário.
+  - Nenhuma pendência técnica ou experimental na Etapa 02 (`5/5` notebooks executados no Colab e incorporados). Resta apenas a homologação científica formal pela conversa principal (`02.7`).
 - **8. Arquivos criados ou modificados:**
   - *Preservados:* `AGENTS.md` (com `DEC-009` do Codex), `docs/DIRETRIZES.md`.
   - *Refinados/atualizados sobre base anterior:* `.gitignore`, `README.md`, `notebooks/README.md`, `configs/fm12_red_v3.json`, `src/stage02.py`, `docs/CONTEXT.md`, `docs/DECISIONS.md`, `docs/CHECKLIST.md`, `docs/HANDOFF.md`.
@@ -30,26 +30,25 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
   - `tests/test_stage02_unit.py` (`10/10` aprovados): integridade de `SPEC`, taxonomia A–E e bloqueio de `servicer_*`/proxies, extração trimestral de `Loanref`, limpeza de códigos especiais Freddie Mac (`9999`, `999`, `99`), seleção de limiar OOF sem consultar validação, 8 propriedades matemáticas dos circuitos quânticos (`4q/1L`, `4q/2L`, `6q/1L`, `6q/2L`) e controles clássicos não lineares.
   - `tests/test_notebooks_structure.py` (`5/5` aprovados): JSON `nbformat=4`, sintaxe AST de todas as células, ausência de caminhos locais absolutos e credenciais, `outputs=[]` limpos e correspondência exata do `SHA-256` de `src/stage02.py`.
 - **11. Resultados efetivamente obtidos:**
-  - Confirmação de acesso `HTTP 206` ao `FM DataV2` v3 (`CC BY 4.0`); identificação exata de `1.468` colunas em `TRAIN/OOS/OOT` e `1.517` em `OOU` (detectando 47 variáveis `servicer_*` de vazamento pós-concessão em `OOU`); enquadramento temporal fundamentado no **Cenário B**; infraestrutura completa de código e 5 notebooks pronta para execução imediata no Colab. **Nenhum número experimental de modelo clássico ou benchmark quântico em dados reais foi produzido ainda (aguarda Colab).**
+  - **Tarefa `02.1` validada no Google Colab (`2026-11-29T00:08:46Z`, commit `732aafa`):** GPU `NVIDIA Tesla T4 (15360 MiB)` detectada na conta Colab do usuário; aquisição HTTP 206 das 4 partições concluída em `2,51 s` (`TRAIN`), `2,79 s` (`OOS`), `12,31 s` (`OOT`) e `3,45 s` (`OOU`), com hashes `SHA-256` registrados e caches `.parquet` gerados (`3,62` a `6,36 MiB`, leitura em `0,13–0,25 s`, pico RSS `889,3 MiB`, tempo total `453,21 s`).
+  - **Tarefa `02.2` validada no Google Colab (`2026-11-29T00:20:19Z`, commit `732aafa`):** VM High-RAM (`51 GiB`, 8 vCPUs + `Tesla T4 15360 MiB`); varredura integral das `1.517` colunas concluída em `345,00 s` (RSS pico `904,9 MiB`), comprovando `0` duplicatas, `0` sobreposições entre partições, prevalências exatas (`TRAIN=1,1527%`, `OOS=1,1635%`, `OOT=1,3674%`, `OOU=4,9499%`), `28` atributos elegíveis na concessão e bloqueio das `47` colunas `servicer_*` em `OOU`. **Gate `G1` promovido para `Atendido`.**
+  - **Tarefa `02.3` validada no Google Colab (`2026-11-29T00:45:25Z`, commit `732aafa`):** `419,01 s`, RSS pico `969,7 MiB`; cronologia trimestral exata confirmada (`TRAIN/OOS=2016Q1–Q4`, `OOT=2018Q1–Q4`, `OOU=2019Q1–Q4` com salto COVID-19 de `1,37%` em `2019Q1` para `6,60%` em `2019Q4`) e **Cenário B** confirmado. **Gate `G2` promovido para `Atendido`.**
+  - **Tarefa `02.4` validada no Google Colab (`2026-11-29T01:02:39Z`, commit `732aafa`):** `97,28 s`, RSS pico `910,8 MiB`; sinal preditivo confirmado em todas as escalas sobre `TRAIN` (`ROC-AUC` escalando de `0,6365` em `2k` para `0,6956` em `25k` natural e `0,7012` em `5k` enriquecido 5%, com `AP` até `2,50x` Dummy). **Gate `G3` promovido para `Atendido`.**
+  - **Tarefa `02.5` validada no Google Colab (`2026-11-29T01:05:31Z`, commit `732aafa`):** PennyLane `0.45.1`, `89,12 s`, RSS pico `1.096,5 MiB`; `8/8` testes matemáticos aprovados (`4q/6q`, `1L/2L`), `2.048` contratos reais transformados em `0,159–0,357 s` (`< 9 s` projetados para `50.000` exemplos), integração híbrida funcional (`C_LogReg_Combinado_4q AUC = 0,6710`, `F1_OOF = 0,0555`) e controles clássicos não lineares medidos (`RBF 4d AUC = 0,6834`, sem alegação de vantagem quântica). **Gates `G4` e `G5` promovidos para `Atendido`. Parecer final da Etapa 02: `VIÁVEL COM RESSALVAS`.**
+  - Todos os 5 pacotes `.zip` salvos com nomes memoráveis e `.txt` explicativos em `resultados_experimentos_colab/02_01_*` a `02_05_*`, além da extração oficial completa em `results/stage02/{dataset,temporal,classical,quantum}/`.
 - **12. Localização dos artefatos:**
-  - Código e config: `src/stage02.py`, `configs/fm12_red_v3.json`.
-  - Notebooks Colab: `notebooks/02_01_dataset_acquisition.ipynb` .. `notebooks/02_05_quantum_feasibility.ipynb`.
-  - Auditoria e relatórios: `docs/TEMPORAL_AUDIT.md`, `docs/reports/STAGE_02_REPORT.md`.
-  - Destino dos resultados retornados do Colab: `results/stage02/{dataset,temporal,classical,quantum}/`.
+  - Pastas amigáveis com ZIP e explicação `.txt`: `resultados_experimentos_colab/02_01_*` a `02_05_piloto_viabilidade_quantica_pennylane/`.
+  - Resultados estruturados completos da Etapa 02: `results/stage02/{dataset,temporal,classical,quantum}/`.
+  - Relatórios consolidados: [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md) e [docs/TEMPORAL_AUDIT.md](TEMPORAL_AUDIT.md).
 - **13. Experimentos pendentes no Colab:**
-  1. `notebooks/02_01_dataset_acquisition.ipynb` *(pode executar toda a sequência `02.1 → 02.5` na mesma sessão ativando `RUN_ALL_STAGE02_IN_SAME_SESSION = True` na Célula 7)*
-  2. `notebooks/02_02_dataset_audit.ipynb`
-  3. `notebooks/02_03_temporal_audit.ipynb`
-  4. `notebooks/02_04_classical_pilot.ipynb`
-  5. `notebooks/02_05_quantum_feasibility.ipynb`
+  - **Nenhum** (`5/5` experimentos da Etapa 02 concluídos e validados no Colab).
 - **14. Erros conhecidos:**
-  - Nenhum erro conhecido no código, testes ou notebooks.
+  - Nenhum erro conhecido.
 - **15. Bloqueadores:**
-  - **B-01 (Execução no Colab):** Necessária intervenção do usuário para executar os notebooks em sua conta Google Colab (clicando diretamente nos botões `Open in Colab` já ativos em `https://github.com/Guibas698/QuantumCredit`) e disponibilizar o pacote `.zip` resultante em `results/stage02/`.
+  - Nenhum bloqueador técnico na Etapa 02. O início da Etapa 03 depende exclusivamente da homologação e deliberação metodológica (variante `B.1`, `B.2` ou `B.3` do Cenário B) pela conversa principal de planejamento científico.
 - **16. Próxima ação autorizada:**
-  - Assim que o usuário depositar os resultados exportados do Colab em `results/stage02/` (ou enviar o `.zip`), o próximo agente (Codex ou Antigravity) deve: (1) inspecionar todos os manifestos, CSVs, JSONs e gráficos reais; (2) atualizar as seções empíricas e os Gates `G1`–`G5` em `docs/reports/STAGE_02_REPORT.md` e `docs/TEMPORAL_AUDIT.md`; (3) promover `02.1`–`02.6` para `Testada` / `Aguardando homologação` em `docs/CHECKLIST.md`; e (4) submeter o parecer consolidado à conversa principal (sem iniciar a Etapa 03).
+  - Submeter [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md) à conversa principal para homologação da Etapa 02 e definição do protocolo da Etapa 03. Caso o usuário autorize explicitamente `git commit` e `git push`, publicar os artefatos compactos de `results/stage02/` e relatórios atualizados em `origin/main` (`Guibas698/QuantumCredit`).
 - **17. Critérios de aceite ainda pendentes:**
-  - Execução real dos 5 notebooks no Google Colab e incorporação das métricas medidas em `results/stage02/` e `docs/reports/STAGE_02_REPORT.md`.
   - Homologação formal das Etapas 01 e 02 pela conversa principal de planejamento científico.
 - **18. Alterações locais não commitadas:**
-  - Nenhuma alteração pendente: árvore de trabalho local limpa e sincronizada com `origin/main` (`https://github.com/Guibas698/QuantumCredit`).
+  - Resultados reais das Tarefas `02.1`–`02.5` em `results/stage02/` e `resultados_experimentos_colab/` (lembrando que `.zip` e `.npz` são ignorados pelo `.gitignore` para manter o Git leve) e atualizações finais em `README.md`, `docs/CHECKLIST.md`, `docs/TEMPORAL_AUDIT.md`, `docs/reports/STAGE_02_REPORT.md` e `docs/HANDOFF.md`, prontos para commit caso autorizado pelo usuário.

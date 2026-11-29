@@ -1,0 +1,5 @@
+particao,linhas,colunas,negativos_dflag_0,positivos_dflag_1,dflag_ausentes,prevalencia_positiva,prevalencia_pct,razao_desbalanceamento_IR
+TRAIN,263029,1468,259997,3032,0,0.011527,1.1527,85.75
+OOS,263513,1468,260447,3066,0,0.011635,1.1635,84.95
+OOT,420137,1468,414392,5745,0,0.013674,1.3674,72.13
+OOU,526521,1517,500459,26062,0,0.049499,4.9499,19.2

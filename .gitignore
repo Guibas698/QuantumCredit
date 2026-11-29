@@ -63,6 +63,7 @@ results/stage02/**/*.parquet
 results/stage02/**/*.sas7bdat
 results/stage02/**/*.npz
 results/stage02/**/*.zip
+resultados_experimentos_colab/**/03_arquivos_extraidos/
 
 # Jupyter / Google Colab
 .ipynb_checkpoints/

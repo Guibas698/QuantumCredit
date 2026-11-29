@@ -1,22 +1,22 @@
 # Relatório Consolidado da Etapa 02 — Auditoria do Dataset e Pilotos de Viabilidade (`STAGE_02_REPORT.md`)
 
 **Projeto:** `QuantumCredit`  
-**Data de atualização:** 28/11/2026  
+**Data de atualização:** 28/11/2026 (22:11 BRT / `2026-11-29T01:11Z`)  
 **Agente responsável pela consolidação atual:** Google Antigravity *(em continuidade à inspeção inicial iniciada pelo OpenAI Codex)*  
-**Estado de execução experimental no Google Colab:** **Notebooks prontos e validados estruturalmente; aguardando execução na conta Google Colab do usuário** *(nenhum resultado empírico de execução no Colab foi inventado ou marcado como concluído).*
+**Revisão de código executada no Colab:** `main@732aafacb82cafbe95476cedcdd348e1226dfc76` (`sha256_stage02_py = e5a03b2dcf6e62fe...`)  
+**Estado de execução experimental no Google Colab:** **100% CONCLUÍDO (`5/5` notebooks executados e validados com dados reais na conta Google Colab do usuário).**
 
 ---
 
 ## 1. Resumo Executivo
 
-A Etapa 02 estruturou, auditou documentalmente/estruturalmente e implementou integralmente os 5 experimentos de viabilidade do **QuantumCredit** sobre o dataset **Freddie Mac — FM DataV2 (`FM12 Red`, horizonte de 12 meses)** publicado por Mushava & Murray (2024, `PMC11220865`, Mendeley Data v3 `DOI: 10.17632/bzr2rxttvz.3`).
+A Etapa 02 auditou empiricamente os **1.473.200 contratos** do dataset **Freddie Mac — FM DataV2 (`FM12 Red`, horizonte de 12 meses)** (Mushava & Murray, 2024, `PMC11220865`, Mendeley Data v3 `DOI: 10.17632/bzr2rxttvz.3`) e executou integralmente no Google Colab da conta do usuário os 5 estudos de viabilidade (`02_01` a `02_05`), respondendo positivamente — com qualificações metodológicas explícitas — às 7 perguntas norteadoras:
 
-Principais conclusões já estabelecidas com evidência verificável (inspeção de metadados HTTP `206`, diretório central dos arquivos `.zip`, cabeçalhos SAS e artigo primário `PMC11220865`):
-1. **Acessibilidade e seletividade confirmadas:** O Mendeley Data v3 suporta requisições parciais `HTTP 206 Range`, permitindo baixar exclusivamente os 4 membros `.sas7bdat` de `FM12 Red` (**40,89 MiB / 42,87 MB compactados** → **193,50 MiB / 202,90 MB em disco**), evitando o download integral de **1,05 GiB (1,126 GB)** dos arquivos `.zip` completos (economia de **96,2%** de tráfego).
-2. **Descoberta crítica de vazamento e incompatibilidade de esquema em `OOU`:** Enquanto `TRAIN`, `OOS` e `OOT` possuem exatamente **1.468 colunas**, o arquivo `OutOfUniverse/oouandoot_12_red.sas7bdat` (`OOU`) possui **1.517 colunas** (+49 colunas), contendo **47 indicadores `servicer_*` (administrador na última atividade do empréstimo — vetor clássico de *target leakage* pós-concessão)**, além de `Prepayment_penalty_mortgage` e `Orgination_year`. Nosso pipeline bloqueia integralmente essas variáveis.
-3. **Descoberta de proxies sensíveis e alta esparsidade:** Dos 1.468 campos de `TRAIN`, **1.385 colunas** são indicadores geográficos (`893 postalcode_*`, `438 msa_*`, `54 is_property_state_*`), que representam forte risco de proxy demográfico (*redlining*) e esparsidade extrema, sendo excluídas do modelo inicial. Todos os **8 atributos financeiros candidatos** estão presentes e confirmados na concessão.
-4. **Enquadramento temporal no Cenário B:** Os autores omitiram intencionalmente a safra `2017` em `FM12` para eliminar sobreposição entre a janela de desempenho de `Train/OOS` (`2016`, desfechos até `2017-12-31`) e as concessões de `OOT` (`2018`). Assim, a **avaliação temporal (`2016 → 2018 → 2019`) é plenamente viável e livre de vazamento**, mas a **adaptação supervisionada** é estruturalmente limitada no recorte publicado (**Cenário B**), exigindo adaptação não supervisionada a *covariate shift*, janela escalonada com defasagem causal $\ge 4$–$5$ trimestres ou suplementação da safra `2017` via base institucional Freddie Mac.
-5. **Engenharia e validação matemática prontas para o Colab:** O módulo `src/stage02.py` e os 5 notebooks (`02_01` a `02_05`) foram aprovados em **15/15 testes automatizados (`pytest`)**, restando apenas a execução na conta Google Colab do usuário para coleta das métricas empíricas reais.
+1. **Acessibilidade e eficiência (`02.1`):** Aquisição seletiva via `HTTP 206 Range` baixou apenas **40,89 MiB** em `21,06 s` somados (vs. `1,05 GiB` dos pacotes completos, economia de **96,2%**), e a conversão para caches `.parquet` acelerou a leitura futura de `76–155 s` para **`0,13–0,25 s`** (**ganho de 325× a 720×**).
+2. **Qualidade, vazamentos e proxies (`02.2`):** Confirmadas `0` duplicatas, **`0` sobreposições de contratos entre `TRAIN`, `OOS`, `OOT` e `OOU`**, `3.032` positivos em `TRAIN` (`1,1527%`, `IR = 85,75`), **28 colunas elegíveis na concessão** e bloqueio rigoroso de **47 colunas `servicer_*` de vazamento pós-concessão** presentes exclusivamente em `OOU` e de **1.385 indicadores geográficos** com risco de *redlining*.
+3. **Dinâmica temporal e adaptação (`02.3`):** Confirmado empiricamente o **Cenário B** — avaliação temporal `2016 → 2018 → 2019` estritamente livre de sobreposição de janelas, capturando o salto de inadimplência da COVID-19 em `OOU` de **`1,37%` (`2019Q1`) para `6,60%` (`2019Q4`)**, enquanto a adaptação supervisionada exige respeitar a maturação de 12 meses (opções sem vazamento `B.1`, `B.2` e `B.3`).
+4. **Sinal preditivo clássico (`02.4`):** `LogisticRegression` e `XGBoost` superam consistentemente o `DummyClassifier` (`ROC-AUC = 0,5000`, `AP = 0,0144`) já a partir de `2.000` exemplos, atingindo **`ROC-AUC = 0,6956` / `AP = 0,0348` (`2,41×` Dummy)** em `25.000` contratos naturais e **`ROC-AUC = 0,7012` / `AP = 0,0361` (`2,50×` Dummy)** com enriquecimento controlado de 5% no treino.
+5. **Viabilidade quântica e controles não lineares (`02.5`):** **PennyLane `0.45.1`** (`default.qubit` statevector analítico em CPU) aprovou `8/8` testes matemáticos nas 4 arquiteturas (`4q/6q`, `1L/2L`) e transformou **`2.048` contratos reais em apenas `0,159 s` (`4q/1L`) a `0,357 s` (`6q/2L`)**, projetando **`3,87 s` a `8,70 s` para `50.000` contratos**! Na integração piloto (`N=2.048`), o modelo híbrido combinado `4q` atingiu `ROC-AUC = 0,6710` (`F1_OOF = 0,0555`, `Recall = 51,7%`), porém controles clássicos não lineares (`RBF = 0,6834`) alcançaram desempenho comparável/superior — confirmando viabilidade técnica plena **sem alegação de vantagem quântica**.
 
 ---
 
@@ -53,46 +53,53 @@ O repositório Mendeley v3 disponibiliza `FM DataV2.zip` (`1.076.041.235 B` = `1
 | **`OOU`** | `OutOfUniverse.zip` (`7cf96f33...aa79`) | `OutOfUniverse/oouandoot_12_red.sas7bdat` | 14,73 | 72,50 | 526.521 | 1.517 |
 | **Total Seletivo** | — | **4 partições `FM12 Red`** | **40,89 MiB** | **193,50 MiB** | **1.473.200** | — |
 
-*(Os hashes `SHA-256` individuais de cada `.sas7bdat` extraído e dos caches `.parquet` serão gravados automaticamente em `results/stage02/dataset/arquivos_adquiridos.json` na execução de `02_01_dataset_acquisition.ipynb`.)*
+*(Hashes `SHA-256` reais extraídos e validados no Google Colab em `2026-11-29T00:08:46Z` — ver [arquivos_adquiridos.json](../../results/stage02/dataset/arquivos_adquiridos.json): `TRAIN = 71bd77a7301e1ad3ffb83099dba5fd1f82d004953f0a47bf253e4f092844a05c` (`2,51 s`), `OOS = 9774206c8be70650377c5da0c531d78edc597a8beb0008e858ac92344f95a88f` (`2,79 s`), `OOT = d15e50f178455b0f6dce0a58bf622008be0722d251f1e6bde87d7ca79d4923b4` (`12,31 s`), `OOU = f29fc1b19e0b1a6bfa17c2104442350ddf5640a868717eaa6a4a284ec0ed97dc` (`3,45 s`). Caches `.parquet` seletivos gerados em `3,62` a `6,36 MiB`, com leitura entre `0,13 s` e `0,25 s` — ganho de `325x` a `720x` sobre SAS.)*
 
 ---
 
 ## 5. Distribuição das Classes
 
-Conforme reportado nas Tabelas 2 e 3 de `PMC11220865` para `FM12 Red` (definição de `DFlag = 1`: 3 ou mais prestações em atraso em até 12 meses pós-concessão; `IR = N_0 / N_1`), a confirmar empiricamente por `02_02_dataset_audit.ipynb`:
+Auditada empiricamente linha a linha sobre os `1.473.200` contratos reais no Google Colab (`02_02_dataset_audit.ipynb` — ver [distribuicao_classes.csv](../../results/stage02/dataset/distribuicao_classes.csv), zero rótulos ausentes em todas as partições):
 
-| Partição | Total de Contratos (`N`) | Razão de Desbalanceamento Publicada (`IR`) | Inadimplentes Estimados (`DFlag=1`) | Prevalência Positiva Estimada | Contagem Exata Verificada no Colab |
-|---|---:|---:|---:|---:|---|
-| **`TRAIN` (2016)** | 263.029 | 86 | ~3.023 | ~1,15% | *Pendente (`02_02_dataset_audit.ipynb`)* |
-| **`OOS` (2016)** | 263.513 | 85 | ~3.064 | ~1,16% | *Pendente (`02_02_dataset_audit.ipynb`)* |
-| **`OOT` (2018)** | 420.137 | 72 | ~5.755 | ~1,37% | *Pendente (`02_02_dataset_audit.ipynb`)* |
-| **`OOU` (2019→COVID)** | 526.521 | 19 | ~26.326 | ~5,00% | *Pendente (`02_02_dataset_audit.ipynb`)* |
+| Partição | Total de Contratos (`N`) | Adimplentes (`DFlag=0`) | Inadimplentes (`DFlag=1`) | Prevalência Positiva Medida | Razão de Desbalanceamento Medida (`IR`) |
+|---|---:|---:|---:|---:|---:|
+| **`TRAIN` (2016)** | 263.029 | 259.997 | **3.032** | **1,1527%** | **85,75** *(86 no artigo)* |
+| **`OOS` (2016)** | 263.513 | 260.447 | **3.066** | **1,1635%** | **84,95** *(85 no artigo)* |
+| **`OOT` (2018)** | 420.137 | 414.392 | **5.745** | **1,3674%** | **72,13** *(72 no artigo)* |
+| **`OOU` (2019→COVID)** | 526.521 | 500.459 | **26.062** | **4,9499%** | **19,20** *(19 no artigo)* |
 
 ---
 
 ## 6. Atributos Elegíveis e Taxonomia (Classes A–E)
 
-A inspeção direta do esquema SAS identificou todas as **1.517 colunas distintas** (`1.468` em `TRAIN/OOS/OOT` + `49` extras em `OOU`):
+A auditoria empírica completa (`1.517` colunas distintas — ver [dicionario_dados.csv](../../results/stage02/dataset/dicionario_dados.csv) e [atributos_elegiveis.csv](../../results/stage02/dataset/atributos_elegiveis.csv)) confirmou:
 
-- **Elegíveis para o modelo inicial (Classe A — comprovadamente disponíveis na concessão, sem proxies geográficos/institucionais: 29 colunas):**
+- **Elegíveis para o modelo inicial (Classe A — comprovadamente disponíveis na concessão, sem proxies geográficos/institucionais: 28 colunas):**
   - **8 atributos financeiros numéricos principais:** `Credit_Score`, `Debt_to_income`, `OLoan_to_value`, `CLoan_to_value`, `Original_amount`, `OEIR`, `Mortgage_Insurance`, `Loan_term`.
   - **2 atributos estruturais escalares/binários de concessão:** `Number_of_units`, `Single_borrower`.
-  - **19 indicadores categóricos de concessão (5 grupos):** `is_Loan_purpose_*` (compra, refinanciamento com/sem troco), `is_First_time_*` (primeiro imóvel), `is_Occupancy_status_*` (residência primária, secundária, investimento), `is_Origination_channel_*` (varejo, corretor, correspondente) e `is_Property_type_*` (tipo da unidade habitacional).
-- **Excluídos com justificativa formal (1.488 colunas):**
+  - **18 indicadores categóricos de concessão (5 grupos):** `is_Loan_purpose_*` (compra, refinanciamento com/sem troco), `is_First_time_*` (primeiro imóvel), `is_Occupancy_status_*` (residência primária, secundária, investimento), `is_Origination_channel_*` (varejo, corretor, correspondente, TPO) e `is_Property_type_*` (tipo da unidade habitacional).
+- **Excluídos com justificativa formal (1.489 colunas):**
   - **Classe A (Excluídos por proxy demográfico / *redlining* e esparsidade — 1.385 colunas):** `postalcode_*` (893), `msa_*` (438), `is_property_state_*` (54).
   - **Classe A (Excluídos por drift institucional de participação de mercado — 49 colunas):** `seller_*` (49).
-  - **Classe A (Excluídos por mudança estrutural de política de subscrição / quase-constância — 5 colunas):** `ACE_Loans` (dispensa automatizada de avaliação introduzida pela Freddie Mac após 2016), `Full_Appraisal`, `Other_Appraisal`, `is_Prepayment_penalty_*` / `Prepayment_penalty_mortgage`.
+  - **Classe A (Excluídos por mudança estrutural de política de subscrição / quase-constância — 5 colunas):** `ACE_Loans`, `Full_Appraisal`, `Other_Appraisal`, `is_Prepayment_penalty_*` / `Prepayment_penalty_mortgage`.
   - **Classe B (Excluídos por indisponibilidade na concessão / vazamento pós-concessão — 47 colunas):** `servicer_*` (47 colunas presentes apenas em `OOU`).
   - **Classe C (Identificadores e metadados temporais — 2 colunas):** `Loanref` e `Orgination_year`.
   - **Classe D (Variável-alvo — 1 coluna):** `DFlag`.
-  - **Classe E (Não confirmadas — 0 colunas após reconciliação completa do esquema SAS):** qualquer coluna inesperada futura cai automaticamente em bloqueio preventivo Classe E.
+  - **Classe E (Não confirmadas — 0 colunas).**
 
 ---
 
 ## 7. Auditoria de Qualidade e Códigos Especiais
 
-- **Códigos especiais Freddie Mac tratados em `src/stage02.py`:** `Credit_Score` (`9999`, `999`), `Debt_to_income` (`999`), `OLoan_to_value` (`999`), `CLoan_to_value` (`999`), `Mortgage_Insurance` (`999`; nota: `0` significa ausência contratual de seguro hipotecário, valor válido!), `Number_of_units` (`99`) e `Single_borrower` (`99`).
-- **Métricas linha a linha pendentes de execução no Colab (`02_02_dataset_audit.ipynb`):** taxas exatas de `NaN`, infinitos, sentinelas por coluna, colunas constantes por partição, duplicatas por `hash64` e verificação empírica de interseção nula de `Loanref` entre `TRAIN`, `OOS`, `OOT` e `OOU`.
+Resultados empíricos medidos no Google Colab (`02_02_dataset_audit.ipynb`, `345,00 s`, RSS pico `904,9 MiB` — ver [qualidade_atributos.csv](../../results/stage02/dataset/qualidade_atributos.csv) e [auditoria_completa.json](../../results/stage02/dataset/auditoria_completa.json)):
+- **Unicidade e independência entre partições:** `0` IDs duplicados internos, `0` linhas duplicadas (`hash64`) e **`0` sobreposições de `Loanref` entre todos os pares de partições (`TRAIN`, `OOS`, `OOT`, `OOU`)**.
+- **Valores infinitos e códigos especiais remanescentes:** `0` infinitos em toda a base; códigos especiais da Freddie Mac (`999`/`9999`) já haviam sido convertidos pelos autores em `NaN` nativo (`0` sentinelas residuais nos 8 atributos financeiros, mantendo nossa máscara defensiva ativa).
+- **Valores ausentes e extremos em `TRAIN` (8 atributos financeiros):**
+  - `credit_score`: `0` nulos (`436` a `729`, mediana `699` — confirma corte `< 730` do segmento Red).
+  - `debt_to_income`: `21.399` nulos (`8,14%`, intervalo `1%` a `50%`, mediana `37%` — tratado por imputação mediana no treino).
+  - `cloan_to_value` e `oloan_to_value`: `5` e `2` nulos respectivamente (medianas `80%` e `79%`, `p99 = 103%` e `97%`, com outliers pontuais até `668%` e `663%`).
+  - `original_amount` (`$6k` a `$1,035M`, mediana `$204k`), `oeir` (`2,25%` a `6,00%`, mediana `3,875%`), `mortgage_insurance` (`0%` a `50%`), `loan_term` (`96` a `360` meses, mediana `360`): `0` nulos.
+- **Colunas constantes detectadas:** `44` colunas constantes em `TRAIN`, `44` em `OOS`, `43` em `OOT` e `83` em `OOU` (concentradas nos indicadores esparsos excluídos).
 
 ---
 
@@ -106,34 +113,88 @@ A inspeção direta do esquema SAS identificou todas as **1.517 colunas distinta
 
 ## 9. Cronologia das Coortes e 10. Viabilidade da Adaptação Temporal
 
-Documentada integralmente em [docs/TEMPORAL_AUDIT.md](../TEMPORAL_AUDIT.md):
-- **Coortes:** `TRAIN` e `OOS` = `2016Q1–2016Q4` (acompanhamento até `2017-12-31`); safra `2017` ausente por desenho dos autores; `OOT` = `2018Q1–2018Q4` (acompanhamento até `2019-12-31`); `OOU` = `2019Q1–2019Q4` (acompanhamento em `2020`, pandemia COVID-19).
-- **Enquadramento:** **Cenário B — Avaliação temporal viável, adaptação supervisionada limitada no recorte publicado**. A avaliação prospectiva (`2016 → 2018 → 2019`) é rigorosa e sem sobreposição de janelas, mas a ausência de `2017` impede recalibração supervisionada intermediária antes de `OOT (2018)`. Três caminhos metodológicos sem vazamento (`B.1` adaptação não supervisionada a *covariate shift*, `B.2` atualização supervisionada escalonada com lag causal de 4–5 trimestres `2018Q1 → 2019Q3–Q4`, ou `B.3` suplementação da safra 2017 na base institucional Freddie Mac) estão especificados para decisão na Etapa 03.
+Validada empiricamente no Google Colab (`02_03_temporal_audit.ipynb`, `419,01 s`, RSS pico `969,7 MiB` — ver [TEMPORAL_AUDIT.md](../TEMPORAL_AUDIT.md) e [coortes_linha_do_tempo.csv](../../results/stage02/temporal/coortes_linha_do_tempo.csv)):
+- **Coortes e dinâmica real de inadimplência medida:**
+  - `TRAIN` (`2016`): `2016Q1` (`51.154`, `0,99%`), `2016Q2` (`67.084`, `1,06%`), `2016Q3` (`72.834`, `1,07%`), `2016Q4` (`71.957`, `1,44%`).
+  - `OOS` (`2016`): `2016Q1` (`50.764`, `1,04%`), `2016Q2` (`67.696`, `0,99%`), `2016Q3` (`72.843`, `1,07%`), `2016Q4` (`72.210`, `1,52%`).
+  - `OOT` (`2018`, zero sobreposição com janela 2016–2017): `2018Q1` (`99.054`, `1,33%`), `2018Q2` (`117.727`, `1,37%`), `2018Q3` (`107.975`, `1,39%`), `2018Q4` (`95.381`, `1,38%`).
+  - `OOU` (`2019` acompanhado em `2020`, `Orgination_year = 2019` em 100% dos registros): captura de forma nítida a chegada do choque da pandemia COVID-19 — **`2019Q1 = 1,37%`** (janela fecha em mar/2020, ainda no patamar pré-COVID) → **`2019Q2 = 3,92%`** → **`2019Q3 = 6,28%`** → **`2019Q4 = 6,60%`** (quase **5× o risco base**).
+- **Enquadramento confirmado:** **Cenário B — Avaliação temporal viável, adaptação supervisionada limitada no recorte publicado** (ausência de `2017` impede recalibração supervisionada antes de `2018`, mantendo válidas as 3 opções sem vazamento `B.1`, `B.2` e `B.3` descritas em `TEMPORAL_AUDIT.md`).
 
 ---
 
 ## 11. Resultados dos Modelos Clássicos (`02_04_classical_pilot.ipynb`)
 
-- **Estado:** **Pipeline implementado e validado localmente em testes unitários (`pytest`); pendente de execução no Google Colab sobre `TRAIN` real.**
-- **Configuração implementada:** Divisão cronológica interna de `TRAIN` (`2016Q1–Q3` desenvolvimento vs. `2016Q4` validação natural); modelos `M0_Dummy`, `M1_LogisticRegression` e `M2_XGBoost` sobre amostras naturais de `2.000`, `5.000`, `10.000` (e `25.000`) exemplos + diagnóstico com enriquecimento controlado de `5%` de positivos no treino em `n=5.000` mantendo validação natural.
+Validados empiricamente no Google Colab (`2026-11-29T01:02:39Z`, `97,28 s`, RSS pico `910,8 MiB` — ver [metricas_classicas.csv](../../results/stage02/classical/metricas_classicas.csv) e [curvas_pr_calibracao.png](../../results/stage02/classical/curvas_pr_calibracao.png)) sobre a divisão cronológica interna exclusiva de `TRAIN` (`2016Q1–Q3`: `191.072` contratos, `1,044%` positivos → validação natural `2016Q4`: `71.957` contratos, `1.037` positivos = **`1,4411%`**; `OOS`, `OOT` e `OOU` intocados):
+
+| Regime / `n_train` (`positivos`) | Modelo | Average Precision (`AP`) | `ROC-AUC` | `Brier` | `LogLoss` | Limiar OOF | `F1` (OOF) | `Recall` (OOF) | Treino (s) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Natural `2.000` (`23`) | `M0_Dummy` | 0,0144 | 0,5000 | 0,01421 | 0,0758 | 0,5000 | 0,0000 | 0,0000 | 0,02 |
+| Natural `2.000` (`23`) | `M1_LogisticRegression` | **0,0276** | **0,6365** | 0,01424 | 0,0775 | 0,0739 | 0,0466 | 0,0415 | 0,03 |
+| Natural `2.000` (`23`) | `M2_XGBoost` | 0,0238 | 0,6228 | 0,01441 | 0,0814 | 0,2437 | 0,0055 | 0,0029 | 0,07 |
+| Natural `5.000` (`53`) | `M1_LogisticRegression` | **0,0279** | **0,6588** | **0,01419** | **0,0753** | 0,0366 | 0,0599 | 0,1041 | 0,22 |
+| Natural `5.000` (`53`) | `M2_XGBoost` | 0,0267 | 0,6528 | 0,01427 | 0,0779 | 0,0784 | 0,0302 | 0,0241 | 0,12 |
+| Natural `10.000` (`95`) | `M1_LogisticRegression` | **0,0305** | 0,6734 | **0,01416** | **0,0748** | 0,0322 | **0,0612** | 0,0945 | 0,12 |
+| Natural `10.000` (`95`) | `M2_XGBoost` | 0,0293 | **0,6800** | 0,01420 | 0,0757 | 0,1035 | 0,0149 | 0,0087 | 0,23 |
+| Natural `25.000` (`243`) | `M1_LogisticRegression` | **0,0348** *(2,41×)* | **0,6956** | **0,01413** | **0,0733** | 0,0493 | 0,0329 | 0,0212 | 0,19 |
+| Natural `25.000` (`243`) | `M2_XGBoost` | 0,0315 *(2,18×)* | 0,6784 | 0,01414 | 0,0744 | 0,0458 | 0,0386 | 0,0318 | 0,41 |
+| Enriquecido 5% `5.000` (`250`) | `M1_LogReg_enr5pct` | **0,0361** *(2,50×)* | **0,7012** | 0,01596 | 0,0868 | 0,0884 | **0,0715** | **0,3124** | 0,08 |
+| Enriquecido 5% `5.000` (`250`) | `M2_XGBoost_enr5pct` | 0,0329 *(2,28×)* | 0,6851 | 0,01606 | 0,0870 | 0,0577 | 0,0554 | **0,4667** | 0,17 |
+
+- **Interpretação científica:** Ambos os modelos superam consistentemente o `DummyClassifier` desde `n = 2.000`, escalando de forma monotônica até `ROC-AUC = 0,6956` / `AP = 0,0348` (`2,41×` a prevalência base) em `n = 25.000` natural (melhorando também `Brier` e `LogLoss`) e `ROC-AUC = 0,7012` / `AP = 0,0361` (`2,50×`) com enriquecimento estratificado de 5% no treino (cujo deslocamento esperado em `Brier`/`LogLoss` confirma empiricamente a necessidade de não tratar probabilidades enriquecidas como calibradas sem ajuste de *prior*). Com limiar fixo `0,50`, todos os modelos naturais produziram `F1 = 0,0000`, validando o uso de limiares OOF derivados exclusivamente no treino.
 
 ---
 
 ## 12. Circuitos Quânticos Implementados, 13. Benchmark Quântico e 14. Integração Híbrida (`02_05_quantum_feasibility.ipynb`)
 
-- **Biblioteca principal selecionada:** **PennyLane** (`default.qubit` statevector analítico em CPU, `shots=None`), pela integração direta com NumPy/scikit-learn, *parameter broadcasting* vetorizado e ausência de ruído amostral na extração determinística de características.
-- **Formulação matemática implementada:**
+Validados empiricamente no Google Colab (`2026-11-29T01:05:31Z`, PennyLane `0.45.1`, `89,12 s`, RSS pico `1.096,5 MiB` — ver [benchmark_quantico.csv](../../results/stage02/quantum/benchmark_quantico.csv), [integracao_piloto.csv](../../results/stage02/quantum/integracao_piloto.csv), [validacao_matematica.json](../../results/stage02/quantum/validacao_matematica.json) e [benchmark_quantico.png](../../results/stage02/quantum/benchmark_quantico.png)):
+
+- **Formulação matemática e validação (`8/8` propriedades aprovadas no PennyLane `0.45.1`):**
   $$x \xrightarrow{\text{Prep + PCA}_n\text{ (treino)}} z \in \mathbb{R}^n \xrightarrow{\theta_i = 2\arctan(z_i / \sigma_{\text{train},i})} |\psi(\theta)\rangle = \prod_{\ell=1}^{L}\left(\prod_{i=0}^{n-2}\text{CNOT}_{i,i+1}\bigotimes_{i=0}^{n-1} R_Y(\theta_i)\right)|0\rangle^{\otimes n}$$
-  gerando $\phi_Q(x) = (\langle Z_0\rangle,\dots,\langle Z_{n-1}\rangle,\langle Z_0 Z_1\rangle,\dots,\langle Z_{n-2}Z_{n-1}\rangle) \in [-1,1]^{2n-1}$ (`7` características para `4 qubits`; `11` características para `6 qubits`, em `L=1` e `L=2` camadas de *data re-uploading*).
-- **Validação matemática já executada localmente (`tests/test_stage02_unit.py`):** **Aprovada (`4/4` configurações: `4q/1L`, `4q/2L`, `6q/1L`, `6q/2L`)** para norma unitária $\|\psi\|_2 = 1$, identidade em zero $\phi_Q(\mathbf{0}) = \mathbf{1}$, cascata analítica $\theta=(\pi,0,\dots,0) \implies |1\dots 1\rangle$, determinismo, consistência individual vs. lote (`N=65`), limites $[-1,1]$ e sensibilidade a perturbações.
-- **Benchmark em dados reais (`128`, `512`, `2.048` exemplos), projeções (`10k`, `50k`) e integração (`A` Clássico, `B` Quântico, `C` Híbrido Combinado e `D` Controles Clássicos Não Lineares Trigonométrico/Polinomial/RBF):** **Pendentes de execução no Google Colab (`02_05_quantum_feasibility.ipynb`).**
+  medindo $\phi_Q(x) = (\langle Z_0\rangle,\dots,\langle Z_{n-1}\rangle,\langle Z_0 Z_1\rangle,\dots,\langle Z_{n-2}Z_{n-1}\rangle) \in [-1,1]^{2n-1}$. Norma $\|\psi\|_2 = 1,0$, equivalência exata com o simulador analítico NumPy (`atol=1e-11`), `0` colunas constantes, posto centrado completo (`7/7` em `4q` com `57,15%` da variância PCA; `11/11` em `6q` com **`72,29%` da variância PCA**).
+
+### 13.1. Benchmark Computacional Medido em Dados Reais (`TRAIN`, CPU Statevector Analítico)
+
+| Qubits | Camadas (`L`) | Portas (`RY` + `CNOT`) | Observáveis | Tempo Medido (`128`) | Tempo Medido (`512`) | Tempo Medido (`2.048`) | Tempo / Exemplo (`2.048`) | Projeção Linear `10.000` *(estimada)* | Projeção Linear `50.000` *(estimada)* | Correlação Máx. Observáveis |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **4** | 1 | 7 (4+3) | 7 | 0,0134 s | 0,0488 s | **0,1587 s** | 0,0775 ms | **0,77 s** | **3,87 s** | 0,6254 |
+| **4** | 2 | 14 (8+6) | 7 | 0,0180 s | 0,0616 s | **0,2292 s** | 0,1119 ms | **1,12 s** | **5,60 s** | 0,8730 |
+| **6** | 1 | 11 (6+5) | 11 | 0,0217 s | 0,0757 s | **0,2553 s** | 0,1247 ms | **1,25 s** | **6,23 s** | 0,6849 |
+| **6** | 2 | 22 (12+10) | 11 | 0,0283 s | 0,0855 s | **0,3565 s** | 0,1741 ms | **1,74 s** | **8,70 s** | 0,9217 |
+
+*(Observação técnica: o broadcasting vetorizado em lotes de 64 tornou o Quantum Feature Map fixo extremamente leve em CPU; caso a Etapa 03 avalie circuitos variacionais treináveis via parameter-shift, o custo por época multiplicará essas avaliações por $2 \times N_{\text{parâmetros}}$.)*
+
+### 14.1. Integração Experimental Mínima e Controles Não Lineares Clássicos (`n_train = 2.048` [`25` pos.], `n_val = 2.048` [`29` pos.])
+
+| Modelo | Família | Dimensão | `Average Precision` | `ROC-AUC` | `Brier` | `LogLoss` | `F1` (OOF) | `Recall` (OOF) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `A_LogReg_Classico` | Clássico base | 27 | **0,0342** | 0,6693 | 0,01402 | 0,0755 | 0,0000 | 0,0000 |
+| `B_LogReg_Quantico_4q` | Quântico puro (4q/1L) | 7 | 0,0213 | 0,5953 | 0,01395 | 0,0740 | 0,0000 | 0,0000 |
+| `C_LogReg_Combinado_4q` | Híbrido clássico+quântico | 34 | 0,0316 | **0,6710** | 0,01403 | 0,0759 | **0,0555** | **0,5172** |
+| `D_Controle_trig_classico_4d` | Controle clássico não linear | 11 | 0,0223 | 0,6593 | 0,01397 | 0,0734 | 0,0000 | 0,0000 |
+| `D_Controle_polinomial_grau2_4d` | Controle clássico não linear | 14 | 0,0242 | 0,6644 | 0,01397 | 0,0736 | 0,0000 | 0,0000 |
+| `D_Controle_rbf_aleatorio_4d` | Controle clássico não linear | 7 | 0,0251 | **0,6834** | **0,01393** | **0,0724** | 0,0540 | **0,6552** |
+| `B_LogReg_Quantico_6q` | Quântico puro (6q/1L) | 11 | 0,0172 | 0,5873 | 0,01405 | 0,0757 | 0,0230 | 0,1379 |
+| `C_LogReg_Combinado_6q` | Híbrido clássico+quântico | 38 | 0,0270 | 0,6533 | 0,01412 | 0,0776 | 0,0000 | 0,0000 |
+| `D_Controle_trig_classico_6d` | Controle clássico não linear | 17 | 0,0246 | 0,6576 | 0,01403 | 0,0747 | 0,0233 | 0,0345 |
+| `D_Controle_polinomial_grau2_6d` | Controle clássico não linear | 27 | 0,0279 | 0,6267 | 0,01411 | 0,0818 | 0,0286 | 0,0345 |
+| `D_Controle_rbf_aleatorio_6d` | Controle clássico não linear | 11 | 0,0168 | 0,5229 | 0,01403 | 0,0768 | 0,0272 | 0,0690 |
+
+- **Leitura científica rigorosa (sem alegação de vantagem quântica):** Com apenas `25` inadimplentes no treino (`2.048` linhas), comprimir 27 atributos em 4–6 componentes PCA reduz o desempenho do embedding quântico isolado (`AUC ~ 0,59` vs `0,67` clássico), enquanto a fusão híbrida `C_LogReg_Combinado_4q` preserva o sinal (`AUC = 0,6710`, maior `F1 = 0,0555`). Contudo, os controles não lineares clássicos (`RBF 4d AUC = 0,6834`) mostram desempenho equivalente/ligeiramente superior nessa escala reduzida — provando empiricamente a importância de manter controles não lineares clássicos pareados e escalar para `10k–50k` exemplos com regularização adequada na Etapa 03.
+- **Recomendação de qubits iniciais:** **6 qubits (1 camada ou 2 camadas com rotações distintas `RY`+`RZ`)**, pois retém `72,29%` da variância PCA (vs. `57,15%` em 4q) e custa apenas `~6,2 s` projetados para `50.000` contratos, mantendo `4 qubits` como ablação de baixo custo.
 
 ---
 
-## 15. Consumo de Recursos
+## 15. Consumo de Recursos Medido
 
-- **Ambiente local (validação leve):** 15 testes `pytest` executados em `5,56 s`, zero download de partições completas (apenas `< 200 KB` de inspeção HTTP Range de cabeçalhos/diretórios ZIP em memória).
-- **Orçamento estimado no Google Colab:** Download seletivo de `40,89 MiB` (`< 15 s` em rede padrão do Colab), `193,50 MiB` em disco para os 4 arquivos `.sas7bdat` + `~15 MiB` para caches `.parquet` e pico estimado de RAM `< 600 MiB` graças à leitura em blocos de 4.096 linhas. Medições reais de tempo, RSS e GPU/CPU serão gravadas em `manifesto_*.json`.
+- **Ambiente Google Colab do usuário (5 execuções reais):** VMs Linux x86_64 com GPU **`NVIDIA Tesla T4 (15.360 MiB VRAM, driver 580.82.07)`** alocada (`12,67 GiB` RAM / `2` vCPUs nas tarefas `02.1`, `02.3`, `02.4`, `02.5` e `51,0 GiB` High-RAM / `8` vCPUs na tarefa `02.2`).
+- **Tempos totais e picos de memória RSS medidos:**
+  - `02_01_dataset_acquisition`: `453,21 s` | RSS pico `889,3 MiB`
+  - `02_02_dataset_audit`: `345,00 s` | RSS pico `904,9 MiB`
+  - `02_03_temporal_audit`: `419,01 s` | RSS pico `969,7 MiB`
+  - `02_04_classical_pilot`: `97,28 s` | RSS pico `910,8 MiB`
+  - `02_05_quantum_feasibility`: `89,12 s` | RSS pico `1.096,5 MiB`
+  - **Total acumulado das 5 execuções independentes:** `1.403,62 s` (`~23,4 min`, incluindo reaquisições por abas independentes; em sessão compartilhada com Parquet já gerado, `02.4 + 02.5` somam `< 3 min`!) e **pico máximo global de RAM de apenas `1,07 GiB`**.
 
 ---
 
@@ -153,40 +214,42 @@ Documentada integralmente em [docs/TEMPORAL_AUDIT.md](../TEMPORAL_AUDIT.md):
 
 ## 17. Notebooks Efetivamente Executados no Colab vs. 18. Notebooks Pendentes
 
-- **Efetivamente executados no Google Colab até o momento:** **Nenhum (`0/5`)** — em respeito estrito à proibição de declarar validação no Colab sem execução remota efetiva.
-- **Pendentes de execução no Google Colab pelo usuário (`5/5`):**
-  1. `notebooks/02_01_dataset_acquisition.ipynb` *(inclui chave opcional `RUN_ALL_STAGE02_IN_SAME_SESSION = True` na Célula 7 para executar sequencialmente `02.1 → 02.5` na mesma VM do Colab sem repetir downloads!)*
-  2. `notebooks/02_02_dataset_audit.ipynb`
-  3. `notebooks/02_03_temporal_audit.ipynb`
-  4. `notebooks/02_04_classical_pilot.ipynb`
-  5. `notebooks/02_05_quantum_feasibility.ipynb`
+- **Efetivamente executados no Google Colab até o momento (`5/5` — 100% concluídos):**
+  1. `notebooks/02_01_dataset_acquisition.ipynb` — **Executado e validado** em `2026-11-29T00:08:46Z` (`main@732aafa`, GPU `Tesla T4 15360 MiB`, `453,21 s`, RSS pico `889,3 MiB`).
+  2. `notebooks/02_02_dataset_audit.ipynb` — **Executado e validado** em `2026-11-29T00:20:19Z` (`main@732aafa`, 8 vCPUs, 51 GiB RAM + `Tesla T4 15360 MiB`, `345,00 s`, RSS pico `904,9 MiB`).
+  3. `notebooks/02_03_temporal_audit.ipynb` — **Executado e validado** em `2026-11-29T00:45:25Z` (`main@732aafa`, GPU `Tesla T4 15360 MiB`, `419,01 s`, RSS pico `969,7 MiB`).
+  4. `notebooks/02_04_classical_pilot.ipynb` — **Executado e validado** em `2026-11-29T01:02:39Z` (`main@732aafa`, GPU `Tesla T4 15360 MiB`, `97,28 s`, RSS pico `910,8 MiB`).
+  5. `notebooks/02_05_quantum_feasibility.ipynb` — **Executado e validado** em `2026-11-29T01:05:31Z` (`main@732aafa`, PennyLane `0.45.1`, GPU `Tesla T4 15360 MiB`, `89,12 s`, RSS pico `1.096,5 MiB`).
+- **Pendentes de execução no Google Colab pelo usuário (`0/5`):** **Nenhum.**
 
 ---
 
 ## 19. Avaliação dos Critérios de Continuidade (`G1`–`G5`)
 
-| Gate | Critério | Classificação Atual | Fundamentação Objetiva |
+| Gate | Critério | Classificação Final | Fundamentação Objetiva |
 |---|---|---|---|
-| **G1** | **Dados** | **Parcialmente atendido** | Acesso público CC BY 4.0, download seletivo HTTP 206, volume (`1,47M` contratos totais; `263k` em `TRAIN` com ~`3.023` defaults) e 8 atributos financeiros na concessão confirmados; aguarda materialização dos hashes e auditoria completa linha a linha no Colab (`02_01` e `02_02`). |
-| **G2** | **Metodologia temporal** | **Parcialmente atendido** | Avaliação cronológica `2016 → 2018 → 2019` defensável e livre de sobreposição; adaptação supervisionada enquadrada no **Cenário B** com opções sem vazamento formalizadas em `docs/TEMPORAL_AUDIT.md`; aguarda tabulação trimestral empírica no Colab (`02_03`). |
-| **G3** | **Viabilidade clássica** | **Não avaliado** | Pipeline sem vazamento implementado e testado unitariamente (`M0`, `M1`, `M2`); aguarda execução sobre dados reais de `TRAIN` no Colab (`02_04`). |
-| **G4** | **Viabilidade quântica** | **Não avaliado** | Circuitos de 4 e 6 qubits validados matematicamente localmente; aguarda benchmark PennyLane e integração sobre dados reais no Colab (`02_05`). |
-| **G5** | **Reprodutibilidade** | **Parcialmente atendido** | Código, configurações, testes (`15/15`), documentação, repositório GitHub `Guibas698/QuantumCredit` com botões `Open in Colab` ativos e 5 notebooks verificados por `SHA-256` disponíveis; aguarda retorno do `.zip` de resultados reais do Colab. |
+| **G1** | **Dados** | **Atendido** | **Validado empiricamente (`02_01` e `02_02`):** `1.473.200` contratos íntegros (`SHA-256`/`CRC32`), `0` duplicatas, `0` sobreposições entre partições, `3.032` positivos em `TRAIN` (`1,1527%`) e `28` colunas elegíveis na concessão livres de vazamento. |
+| **G2** | **Metodologia temporal** | **Atendido** | **Validado empiricamente (`02_03`):** coortes trimestrais `2016Q1–Q4`, `2018Q1–Q4` e `2019Q1–Q4` verificadas sem sobreposição de janelas, regime COVID-19 medido (`1,37% → 6,60%`) e **Cenário B** formalmente estabelecido com regras de maturação de 12 meses sem vazamento. |
+| **G3** | **Viabilidade clássica** | **Atendido** | **Validado empiricamente (`02_04`):** pipeline funcional e livre de vazamento em `TRAIN`, superando consistentemente o `DummyClassifier` (`ROC-AUC` de `0,5000` para `0,6956` natural / `0,7012` enriquecido; `AP` até `2,50×` a base) em `< 0,5 s` de treino por modelo. |
+| **G4** | **Viabilidade quântica** | **Atendido** | **Validado empiricamente (`02_05`):** circuitos PennyLane `4q` e `6q` (`1L` e `2L`) aprovados em `8/8` testes matemáticos, posto completo (`7/7` e `11/11`), transformação de `2.048` exemplos reais em `0,16–0,36 s` (`50k` projetado em `< 9 s`) e integração híbrida funcional. |
+| **G5** | **Reprodutibilidade** | **Atendido** | **Validado integralmente:** repositório `Guibas698/QuantumCredit` publicado (`main@732aafa`), 5 notebooks executados via *Executar tudo* no Colab, sementes/hashes/manifestos registrados e artefatos compactos organizados em `results/stage02/` e `resultados_experimentos_colab/`. |
 
 ---
 
 ## 20. Limitações e Bloqueadores
 
-1. **Execução humana indispensável no Google Colab:** Os agentes locais não possuem acesso direto autenticado à sessão Google Colab do usuário, e downloads/treinamentos pesados locais são vedados. Os 5 notebooks já estão publicados com botões `Open in Colab` em `README.md`.
-2. **Restrição estrutural do Cenário B (`FM12 Red`):** Ausência da safra `2017` impede recalibração supervisionada entre `2016` e `2018` sem usar adaptação não supervisionada ou coortes institucionais adicionais; presença de 47 colunas `servicer_*` em `OOU` exige filtragem obrigatória de esquema (já automatizada em `src/stage02.py`).
+1. **Restrição metodológica estrutural do Cenário B (`FM12 Red`):** A ausência deliberada da safra `2017` no `FM DataV2` impede recalibração supervisionada intermediária entre `Train (2016)` e `OOT (2018)`, e o horizonte de 12 meses impõe defasagem mínima de 4 a 5 trimestres para maturação sem vazamento dos rótulos `DFlag`.
+2. **Assimetria de esquema em `OOU` (`servicer_*`):** As 47 colunas `servicer_*` remanescentes em `oouandoot_12_red.sas7bdat` representam risco crítico de *target leakage* pós-concessão e devem permanecer bloqueadas em todas as etapas futuras.
+3. **Compressão dimensional e variância em amostras pequenas no QML:** Com `2.048` contratos (`25` inadimplentes), comprimir 27 atributos em 4–6 componentes PCA perde informação linear quando o vetor quântico é usado isoladamente, e a repetição idêntica de `RY(θ)` na 2ª camada eleva a correlação entre observáveis (`0,87–0,92`).
 
 ---
 
-## 21. Parecer Científico Preliminar e 22. Recomendação Fundamentada
+## 21. Parecer Científico Final da Etapa 02 e 22. Recomendação Fundamentada
 
-> **Parecer Preliminar (pré-execução empírica no Colab):** **`VIÁVEL COM RESSALVAS`**
+> **Parecer Final Fundamentado:** **`VIÁVEL COM RESSALVAS`**
 
-**Recomendação científica fundamentada:**
-1. **Executar os pilotos no Colab em sessão única reutilizada:** Fazer upload apenas de `notebooks/02_01_dataset_acquisition.ipynb` no Google Colab da conta do usuário, definir `RUN_ALL_STAGE02_IN_SAME_SESSION = True` na última célula e executar **Ambiente de execução → Executar tudo** (ou executar os 5 notebooks sequencialmente com cache no Google Drive autorizado), extraindo o arquivo `quantumcredit_stage02_complete_results.zip` para `results/stage02/` neste diretório compartilhado.
-2. **Autorizar opcionalmente commit e repositório remoto GitHub (preservando `QuantumAML` intacto):** Informar o endereço `USUARIO/REPOSITORIO` e autorizar `git commit` + `git push` caso deseje utilizar abertura direta via botões `Open in Colab` no `README.md`.
-3. **Para o desenho da Etapa 03 (após análise dos resultados do Colab e homologação da conversa principal):** Manter estritamente excluídas as variáveis `servicer_*` e os proxies geográficos (`postalcode_*`, `msa_*`, `is_property_state_*`), adotar **6 qubits** (sujeito à confirmação de custo em `02_05`) com controles clássicos não lineares pareados, e escolher explicitamente na conversa principal entre as opções sem vazamento **B.1** (adaptação não supervisionada a *covariate shift*), **B.2** (atualização supervisionada com lag causal `2018Q1 → 2019Q3–Q4`) ou **B.3** (extração seletiva da safra `2017` da base Freddie Mac SFLLD).
+**Recomendações científicas objetivas para deliberação da conversa principal antes da Etapa 03:**
+1. **Manter o dataset `FM12 Red` com filtragem estrita de esquema:** Preservar os `28` atributos de concessão (8 financeiros + 20 estruturais/originação), bloqueando permanentemente `servicer_*`, `Orgination_year`, `Loanref` e os `1.385` indicadores geográficos.
+2. **Definir formalmente o protocolo de adaptação temporal sob o Cenário B:** Escolher na conversa principal entre **(B.1)** adaptação não supervisionada a *covariate shift* (usando apenas $X_t$ na concessão, preservando 100% de `OOT` e `OOU` como testes puros), **(B.2)** atualização supervisionada escalonada com defasagem realista (`Train 2016 + OOT 2018Q1` já maduro → avaliação em `OOU 2019Q3–Q4`), ou **(B.3)** extração seletiva da safra `2017` na base institucional Freddie Mac SFLLD.
+3. **Arquitetura quântica e controles para a Etapa 03:** Adotar **6 qubits** como configuração principal (mantendo `4 qubits` como ablação), diversificar rotações em múltiplas camadas (`RY` + `RZ` / pesos de *data re-uploading* para reduzir colinearidade), escalar o treinamento híbrido para `10.000–50.000` exemplos com regularização calibrada via OOF (viabilizado pelo custo `< 9 s` do feature map) e **manter obrigatoriamente os controles clássicos não lineares (`RBF`, polinomial e trigonométrico)** para distinguir rigorosamente efeito quântico de mera expansão não linear.
+4. **Aguardar homologação formal:** Conforme `AGENTS.md`, a Etapa 03 **não** deve ser iniciada até a revisão e homologação deste relatório pela conversa principal de planejamento científico.

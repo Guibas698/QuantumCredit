@@ -1,0 +1,331 @@
+{
+  "TRAIN": {
+    "sas": {
+      "particao": "TRAIN",
+      "origem": {
+        "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/e00b8817-e716-4e2f-958b-43af6bdf5f77/file_downloaded",
+        "arquivo": "FM DataV2.zip",
+        "zip_bytes_totais": 1076041235,
+        "zip_sha256_publicado": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+        "membro": "FM DataV2/SAS/FM12/red/train.sas7bdat",
+        "offset": 703509682,
+        "compactado": 8069043,
+        "bytes": 34865152,
+        "crc": 182636980,
+        "linhas_cabecalho": 263029,
+        "colunas": 1468,
+        "fim": "DFlag"
+      },
+      "sha256_membro_extraido": "71bd77a7301e1ad3ffb83099dba5fd1f82d004953f0a47bf253e4f092844a05c",
+      "crc32_verificado": 182636980,
+      "bytes_compactados_baixados": 8069043,
+      "bytes_descompactados_disco": 34865152,
+      "cache_reutilizado": false,
+      "aquisicao": {
+        "segundos": 2.5141,
+        "rss_inicio_mib": 176.91,
+        "rss_pico_mib": 178.65,
+        "rss_delta_pico_mib": 1.74
+      }
+    },
+    "parquet_core": {
+      "particao": "TRAIN",
+      "linhas": 263029,
+      "colunas_core_selecionadas": 30,
+      "lista_colunas_core": [
+        "loanref",
+        "credit_score",
+        "mortgage_insurance",
+        "number_of_units",
+        "cloan_to_value",
+        "debt_to_income",
+        "original_amount",
+        "oloan_to_value",
+        "oeir",
+        "loan_term",
+        "is_first_time_homeowner",
+        "is_first_time_homeowner_no",
+        "is_first_time_homeowner_miss",
+        "single_borrower",
+        "is_loan_purpose_purc",
+        "is_loan_purpose_cash",
+        "is_loan_purpose_noca",
+        "is_occupancy_status_prim",
+        "is_occupancy_status_inve",
+        "is_occupancy_status_seco",
+        "is_origination_channel_reta",
+        "is_origination_channel_brok",
+        "is_origination_channel_corr",
+        "is_origination_channel_tpo",
+        "is_property_type_cond",
+        "is_property_type_coop",
+        "is_property_type_manu",
+        "is_property_type_pud",
+        "is_property_type_sing",
+        "dflag"
+      ],
+      "parquet_bytes": 3793865,
+      "parquet_sha256": "794e9044ca04f7df99d92d967ee076ee5a23cd63e4d76e0d7961461c92d23724",
+      "conversao_sas_para_parquet": {
+        "segundos": 82.096,
+        "rss_inicio_mib": 180.5,
+        "rss_pico_mib": 842.91,
+        "rss_delta_pico_mib": 662.41
+      },
+      "leitura_parquet_benchmark": {
+        "segundos": 0.252,
+        "rss_inicio_mib": 224.14,
+        "rss_pico_mib": 269.23,
+        "rss_delta_pico_mib": 45.09
+      },
+      "cache_parquet_reutilizado": false
+    }
+  },
+  "OOS": {
+    "sas": {
+      "particao": "OOS",
+      "origem": {
+        "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/e00b8817-e716-4e2f-958b-43af6bdf5f77/file_downloaded",
+        "arquivo": "FM DataV2.zip",
+        "zip_bytes_totais": 1076041235,
+        "zip_sha256_publicado": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+        "membro": "FM DataV2/SAS/FM12/red/oos.sas7bdat",
+        "offset": 684150585,
+        "compactado": 8071956,
+        "bytes": 34865152,
+        "crc": 2016384178,
+        "linhas_cabecalho": 263513,
+        "colunas": 1468,
+        "fim": "DFlag"
+      },
+      "sha256_membro_extraido": "9774206c8be70650377c5da0c531d78edc597a8beb0008e858ac92344f95a88f",
+      "crc32_verificado": 2016384178,
+      "bytes_compactados_baixados": 8071956,
+      "bytes_descompactados_disco": 34865152,
+      "cache_reutilizado": false,
+      "aquisicao": {
+        "segundos": 2.7896,
+        "rss_inicio_mib": 269.17,
+        "rss_pico_mib": 269.18,
+        "rss_delta_pico_mib": 0.01
+      }
+    },
+    "parquet_core": {
+      "particao": "OOS",
+      "linhas": 263513,
+      "colunas_core_selecionadas": 30,
+      "lista_colunas_core": [
+        "loanref",
+        "credit_score",
+        "mortgage_insurance",
+        "number_of_units",
+        "cloan_to_value",
+        "debt_to_income",
+        "original_amount",
+        "oloan_to_value",
+        "oeir",
+        "loan_term",
+        "is_first_time_homeowner",
+        "is_first_time_homeowner_no",
+        "is_first_time_homeowner_miss",
+        "single_borrower",
+        "is_loan_purpose_purc",
+        "is_loan_purpose_cash",
+        "is_loan_purpose_noca",
+        "is_occupancy_status_prim",
+        "is_occupancy_status_inve",
+        "is_occupancy_status_seco",
+        "is_origination_channel_reta",
+        "is_origination_channel_brok",
+        "is_origination_channel_corr",
+        "is_origination_channel_tpo",
+        "is_property_type_cond",
+        "is_property_type_coop",
+        "is_property_type_manu",
+        "is_property_type_pud",
+        "is_property_type_sing",
+        "dflag"
+      ],
+      "parquet_bytes": 3805756,
+      "parquet_sha256": "5385713aaf6d88930710e097439817f0d18287d35e80155a5d75cf89b39cc64c",
+      "conversao_sas_para_parquet": {
+        "segundos": 76.3804,
+        "rss_inicio_mib": 269.18,
+        "rss_pico_mib": 857.09,
+        "rss_delta_pico_mib": 587.91
+      },
+      "leitura_parquet_benchmark": {
+        "segundos": 0.1307,
+        "rss_inicio_mib": 271.4,
+        "rss_pico_mib": 302.02,
+        "rss_delta_pico_mib": 30.61
+      },
+      "cache_parquet_reutilizado": false
+    }
+  },
+  "OOT": {
+    "sas": {
+      "particao": "OOT",
+      "origem": {
+        "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/e00b8817-e716-4e2f-958b-43af6bdf5f77/file_downloaded",
+        "arquivo": "FM DataV2.zip",
+        "zip_bytes_totais": 1076041235,
+        "zip_sha256_publicado": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+        "membro": "FM DataV2/SAS/FM12/red/oot.sas7bdat",
+        "offset": 692222606,
+        "compactado": 11287009,
+        "bytes": 57147392,
+        "crc": 4097063791,
+        "linhas_cabecalho": 420137,
+        "colunas": 1468,
+        "fim": "DFlag"
+      },
+      "sha256_membro_extraido": "d15e50f178455b0f6dce0a58bf622008be0722d251f1e6bde87d7ca79d4923b4",
+      "crc32_verificado": 4097063791,
+      "bytes_compactados_baixados": 11287009,
+      "bytes_descompactados_disco": 57147392,
+      "cache_reutilizado": false,
+      "aquisicao": {
+        "segundos": 12.3108,
+        "rss_inicio_mib": 301.03,
+        "rss_pico_mib": 301.04,
+        "rss_delta_pico_mib": 0.01
+      }
+    },
+    "parquet_core": {
+      "particao": "OOT",
+      "linhas": 420137,
+      "colunas_core_selecionadas": 30,
+      "lista_colunas_core": [
+        "loanref",
+        "credit_score",
+        "mortgage_insurance",
+        "number_of_units",
+        "cloan_to_value",
+        "debt_to_income",
+        "original_amount",
+        "oloan_to_value",
+        "oeir",
+        "loan_term",
+        "is_first_time_homeowner",
+        "is_first_time_homeowner_no",
+        "is_first_time_homeowner_miss",
+        "single_borrower",
+        "is_loan_purpose_purc",
+        "is_loan_purpose_cash",
+        "is_loan_purpose_noca",
+        "is_occupancy_status_prim",
+        "is_occupancy_status_inve",
+        "is_occupancy_status_seco",
+        "is_origination_channel_reta",
+        "is_origination_channel_brok",
+        "is_origination_channel_corr",
+        "is_origination_channel_tpo",
+        "is_property_type_cond",
+        "is_property_type_coop",
+        "is_property_type_manu",
+        "is_property_type_pud",
+        "is_property_type_sing",
+        "dflag"
+      ],
+      "parquet_bytes": 5231151,
+      "parquet_sha256": "ff75093915efb1196769d2b4e85d5abbf880121bbd91f2cb7672df08689dd623",
+      "conversao_sas_para_parquet": {
+        "segundos": 116.4646,
+        "rss_inicio_mib": 301.04,
+        "rss_pico_mib": 862.4,
+        "rss_delta_pico_mib": 561.36
+      },
+      "leitura_parquet_benchmark": {
+        "segundos": 0.2512,
+        "rss_inicio_mib": 303.59,
+        "rss_pico_mib": 342.59,
+        "rss_delta_pico_mib": 39.0
+      },
+      "cache_parquet_reutilizado": false
+    }
+  },
+  "OOU": {
+    "sas": {
+      "particao": "OOU",
+      "origem": {
+        "url": "https://data.mendeley.com/public-files/datasets/bzr2rxttvz/files/c6073523-786c-4768-a842-53ffb8680fc7/file_downloaded",
+        "arquivo": "OutOfUniverse.zip",
+        "zip_bytes_totais": 49938328,
+        "zip_sha256_publicado": "7cf96f338167b141c8d6fb936ccf79bc5decbdff90094d5293a98749186faa79",
+        "membro": "OutOfUniverse/oouandoot_12_red.sas7bdat",
+        "offset": 34493320,
+        "compactado": 15444646,
+        "bytes": 76021760,
+        "crc": 1789425970,
+        "linhas_cabecalho": 526521,
+        "colunas": 1517,
+        "fim": "Orgination_year"
+      },
+      "sha256_membro_extraido": "f29fc1b19e0b1a6bfa17c2104442350ddf5640a868717eaa6a4a284ec0ed97dc",
+      "crc32_verificado": 1789425970,
+      "bytes_compactados_baixados": 15444646,
+      "bytes_descompactados_disco": 76021760,
+      "cache_reutilizado": false,
+      "aquisicao": {
+        "segundos": 3.4484,
+        "rss_inicio_mib": 338.64,
+        "rss_pico_mib": 338.64,
+        "rss_delta_pico_mib": 0.0
+      }
+    },
+    "parquet_core": {
+      "particao": "OOU",
+      "linhas": 526521,
+      "colunas_core_selecionadas": 31,
+      "lista_colunas_core": [
+        "loanref",
+        "credit_score",
+        "mortgage_insurance",
+        "number_of_units",
+        "cloan_to_value",
+        "debt_to_income",
+        "original_amount",
+        "oloan_to_value",
+        "oeir",
+        "loan_term",
+        "is_first_time_homeowner",
+        "is_first_time_homeowner_no",
+        "is_first_time_homeowner_miss",
+        "single_borrower",
+        "is_loan_purpose_purc",
+        "is_loan_purpose_cash",
+        "is_loan_purpose_noca",
+        "is_occupancy_status_prim",
+        "is_occupancy_status_inve",
+        "is_occupancy_status_seco",
+        "is_origination_channel_reta",
+        "is_origination_channel_brok",
+        "is_origination_channel_corr",
+        "is_origination_channel_tpo",
+        "is_property_type_cond",
+        "is_property_type_coop",
+        "is_property_type_manu",
+        "is_property_type_pud",
+        "is_property_type_sing",
+        "dflag",
+        "orgination_year"
+      ],
+      "parquet_bytes": 6669909,
+      "parquet_sha256": "1b831295330a41602c3b57c7ed3b910095763730e00369b3c2c1f775eddd4f4f",
+      "conversao_sas_para_parquet": {
+        "segundos": 155.5502,
+        "rss_inicio_mib": 338.64,
+        "rss_pico_mib": 889.3,
+        "rss_delta_pico_mib": 550.67
+      },
+      "leitura_parquet_benchmark": {
+        "segundos": 0.2161,
+        "rss_inicio_mib": 307.59,
+        "rss_pico_mib": 362.75,
+        "rss_delta_pico_mib": 55.16
+      },
+      "cache_parquet_reutilizado": false
+    }
+  }
+}

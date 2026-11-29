@@ -3,7 +3,7 @@
 **Etapa / Tarefa:** Etapa 02 — Tarefa 02.3  
 **Dataset auditado:** Freddie Mac — `FM DataV2` (`FM12 Red`, horizonte de 12 meses, Mendeley Data v3, DOI `10.17632/bzr2rxttvz.3`)  
 **Fonte primária reconciliada:** Mushava & Murray (2024), *Data in Brief*, 54, 110262 (`PMC11220865`, DOI `10.1016/j.dib.2024.110262`) + inspeção estrutural dos cabeçalhos SAS (`configs/fm12_red_v3.json`).  
-**Notebook de verificação empírica no Colab:** [02_03_temporal_audit.ipynb](../notebooks/02_03_temporal_audit.ipynb) *(pendente de execução no Google Colab para preenchimento das contagens exatas por trimestre).*
+**Notebook de verificação empírica no Colab:** [02_03_temporal_audit.ipynb](../notebooks/02_03_temporal_audit.ipynb) *(**Executado e validado no Google Colab** em `2026-11-29T00:45:25Z`, commit `732aafa` — artefatos em `results/stage02/temporal/`).*
 
 ---
 
@@ -42,7 +42,7 @@ Esta auditoria avalia se o segmento **`FM12 Red`** (empréstimos hipotecários d
 | **`OOT`** | `FM DataV2/SAS/FM12/red/oot.sas7bdat` | 420.137 | 72 | ~1,37% | 2018 (`2018Q1`–`2018Q4`) | 2018–2019 (até `2019-12-31`) | Teste prospectivo *Out-of-Time* pré-pandemia |
 | **`OOU`** | `OutOfUniverse/oouandoot_12_red.sas7bdat` | 526.521 | 19 | ~5,00% | 2019 (`2019Q1`–`2019Q4`) | 2019–2020 (choque COVID-19) | Teste de choque estrutural (*Out-of-Universe* + *Out-of-Time*) |
 
-*(Nota: os totais `N` e `IR` provêm da Tabela 2 e Tabela 3 de `PMC11220865` e dos cabeçalhos SAS verificados; a decomposição exata por trimestre `Q1..Q4` será gerada por `notebooks/02_03_temporal_audit.ipynb` em `results/stage02/temporal/coortes_linha_do_tempo.csv`.)*
+*(Contagens trimestrais exatas confirmadas empiricamente no Google Colab em [coortes_linha_do_tempo.csv](../results/stage02/temporal/coortes_linha_do_tempo.csv): em `TRAIN`, `2016Q1=51.154` (`0,9911%`), `2016Q2=67.084` (`1,0614%`), `2016Q3=72.834` (`1,0654%`), `2016Q4=71.957` (`1,4411%`); em `OOT`, `2018Q1=99.054` (`1,3306%`), `2018Q2=117.727` (`1,3744%`), `2018Q3=107.975` (`1,3855%`), `2018Q4=95.381` (`1,3766%`); em `OOU` (`Orgination_year = 2019` em 100% dos `526.521` registros), observa-se a transição exata do choque COVID-19: `2019Q1=91.675` (`1,3711%`) → `2019Q2=127.137` (`3,9210%`) → `2019Q3=150.942` (`6,2753%`) → `2019Q4=156.767` (`6,6009%`).)*
 
 ---
 

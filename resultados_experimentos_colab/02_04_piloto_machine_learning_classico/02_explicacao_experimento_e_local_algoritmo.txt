@@ -1,0 +1,87 @@
+================================================================================
+QUANTUMCREDIT — EXPLICAÇÃO DO EXPERIMENTO E LOCALIZAÇÃO DO ALGORITMO
+================================================================================
+
+1. NOME E IDENTIFICAÇÃO DO EXPERIMENTO
+--------------------------------------------------------------------------------
+- Etapa / Tarefa: Etapa 02 — Tarefa 02.4 (Piloto de Machine Learning Clássico)
+- Arquivo ZIP acima: 01_resultado_piloto_ml_classico.zip
+  (baixado pelo navegador como "quantumcredit_stage02_results (3).zip")
+- Data/Hora da execução no Google Colab: 29/11/2026 às 01:02:39 UTC (28/11/2026 22:02 BRT)
+- Revisão exata do código executado: branch main @ commit 732aafacb82cafbe95476cedcdd348e1226dfc76
+- Semente aleatória registrada: 202602
+
+
+2. O QUE É ESTE EXPERIMENTO (EM LINGUAGEM DIRETA)
+--------------------------------------------------------------------------------
+Este é o quarto experimento da Etapa 02 (Tarefa 02.4). Sem tocar nas bases de
+teste finais (OOS, OOT e OOU ficaram 100% guardadas), ele dividiu apenas a base
+TRAIN (2016) em ordem cronológica:
+  * Desenvolvimento: 2016Q1 a 2016Q3 (191.072 contratos, 1,04% de inadimplência)
+  * Validação natural: 2016Q4 (71.957 contratos, 1.037 inadimplentes = 1,44%)
+
+Usando exclusivamente os atributos elegíveis no momento da concessão do crédito,
+treinou 3 modelos — Dummy (chute ingênuo pela média), Regressão Logística e
+XGBoost — em tamanhos crescentes de amostra (2.000, 5.000, 10.000 e 25.000
+contratos naturais + um teste com enriquecimento controlado de 5% de positivos
+em 5.000 contratos) para comprovar se os dados contêm sinal preditivo real.
+
+
+3. PRINCIPAIS RESULTADOS REAIS OBTIDOS NO COLAB
+--------------------------------------------------------------------------------
+- Ambiente: GPU Tesla T4 detectada | Execução em CPU em apenas 97,28 s | Pico RAM: 910,8 MiB
+
+- Evolução de Desempenho na Validação Natural (71.957 contratos, 1.037 positivos):
+  * M0 — Dummy Classifier (referência sem aprendizado):
+    ROC-AUC = 0,5000 | Average Precision (AP) = 0,0144 | Brier = 0,01423 | LogLoss = 0,0764
+
+  * Amostra n = 2.000 (23 inadimplentes no treino):
+    - M1 Regressão Logística: ROC-AUC = 0,6365 | AP = 0,0276 (1,91x Dummy) | F1(OOF) = 0,0466
+    - M2 XGBoost:             ROC-AUC = 0,6228 | AP = 0,0238 (1,65x Dummy)
+
+  * Amostra n = 5.000 (53 inadimplentes no treino):
+    - M1 Regressão Logística: ROC-AUC = 0,6588 | AP = 0,0279 (1,94x Dummy) | F1(OOF) = 0,0599
+    - M2 XGBoost:             ROC-AUC = 0,6528 | AP = 0,0267 (1,85x Dummy) | F1(OOF) = 0,0302
+
+  * Amostra n = 10.000 (95 inadimplentes no treino):
+    - M1 Regressão Logística: ROC-AUC = 0,6734 | AP = 0,0305 (2,11x Dummy) | F1(OOF) = 0,0612
+    - M2 XGBoost:             ROC-AUC = 0,6800 | AP = 0,0293 (2,04x Dummy)
+
+  * Amostra n = 25.000 (243 inadimplentes no treino):
+    - M1 Regressão Logística: ROC-AUC = 0,6956 | AP = 0,0348 (2,41x Dummy!) | LogLoss = 0,0733
+    - M2 XGBoost:             ROC-AUC = 0,6784 | AP = 0,0315 (2,18x Dummy!) | LogLoss = 0,0744
+
+  * Diagnóstico com Enriquecimento Controlado (n = 5.000 com 250 positivos = 5% no treino):
+    - M1 Regressão Logística: ROC-AUC = 0,7012 | AP = 0,0361 (2,50x Dummy!) | Recall = 31,2% | F1 = 0,0715
+    - M2 XGBoost:             ROC-AUC = 0,6851 | AP = 0,0329 (2,28x Dummy!) | Recall = 46,7% | F1 = 0,0554
+    (Nota científica: o enriquecimento melhora a separação/ranking com poucos dados, mas
+     desloca Brier=0,0160 e LogLoss=0,0868 por alterar a prevalência base sem recalibração.)
+
+- Validação crucial da nossa escolha de limiar:
+  Com o corte ingênuo de 0,50, TODOS os modelos naturais tiveram F1 = 0,0000 (devido
+  à raridade de 1,44% dos defaults). Já o limiar calculado via validação cruzada OOF
+  só no treino (sem vazar dados da validação!) recuperou o F1 e o Recall perfeitamente.
+
+
+4. ONDE ESTÁ LOCALIZADO O ALGORITMO QUE GEROU ESTE RESULTADO
+--------------------------------------------------------------------------------
+A) Código-fonte Python principal (no seu computador):
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\src\stage02.py
+   -> Funções responsáveis por este experimento:
+      - prepare_train_internal_split()     [corte cronológico 2016Q1-Q3 vs 2016Q4]
+      - reconstruct_origination_frame()    [limpeza e reconstrução das features elegíveis]
+      - build_preprocessor()               [pipeline Imputer + StandardScaler + OneHotEncoder]
+      - select_threshold_oof_train_only()  [otimização de limiar F1 só no treino via OOF]
+      - run_classical()                    [treino M0/M1/M2, enriquecimento e curvas PR/Calibração]
+
+B) Notebook executável do Google Colab:
+   - No computador:
+     c:\Users\games\OneDrive\Documentos\quantica_artigos\notebooks\02_04_classical_pilot.ipynb
+   - No GitHub:
+     https://github.com/Guibas698/QuantumCredit/blob/main/notebooks/02_04_classical_pilot.ipynb
+   - Abrir direto no Colab:
+     https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/02_04_classical_pilot.ipynb
+
+C) Cópia espelhada na estrutura científica padrão do projeto (para Codex e Antigravity):
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\results\stage02\classical\
+================================================================================

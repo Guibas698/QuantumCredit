@@ -1,0 +1,44 @@
+{
+  "tarefa": "02_03_temporal_audit",
+  "revisao_codigo": "main@732aafacb82cafbe95476cedcdd348e1226dfc76",
+  "sha256_stage02_py": "e5a03b2dcf6e62fe0ea8f22db5549a606312736b34c38df0ef37237169380654",
+  "semente_global": 202602,
+  "ambiente": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_logicos": 2,
+    "ram_total_mib": 12975.52,
+    "ram_disponivel_mib": 11655.35,
+    "disco_total_gib": 235.68,
+    "disco_livre_gib": 235.58,
+    "gpus_alocadas": [
+      {
+        "modelo": "Tesla T4",
+        "vram_total": "15360 MiB",
+        "driver": "580.82.07"
+      }
+    ],
+    "dispositivo_efetivamente_utilizado": "CPU",
+    "backend_utilizado": "Python/pandas/scikit-learn CPU",
+    "bibliotecas": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "xgboost": "3.4.1",
+      "matplotlib": "3.10.0",
+      "psutil": "5.9.5",
+      "requests": "2.32.4"
+    },
+    "dataset_doi": "10.17632/bzr2rxttvz.3",
+    "artigo_doi": "10.1016/j.dib.2024.110262",
+    "artigo_pmcid": "PMC11220865"
+  },
+  "custo_total_execucao": {
+    "segundos": 419.0132,
+    "rss_inicio_mib": 176.9,
+    "rss_pico_mib": 969.69,
+    "rss_delta_pico_mib": 792.79
+  },
+  "timestamp_utc": "2026-11-29T00:45:25Z"
+}

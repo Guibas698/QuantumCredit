@@ -1,0 +1,873 @@
+{
+  "formulacao_matematica": "x -> Imputer+StandardScaler+PCA_n (ajustados exclusivamente no treino) -> theta = 2*arctan(z / std_train(z)) -> |psi(theta)> = [CNOT_chain * tensor_i RY(theta_i)]^L |0>^{tensor n} -> phi_Q(x) = (<Z_0>..<Z_{n-1}>, <Z_0 Z_1>..<Z_{n-2} Z_{n-1}>) in [-1, 1]^{2n-1}",
+  "validacao_matematica": [
+    {
+      "qubits": 4,
+      "camadas": 1,
+      "dimensao_saida": 7,
+      "norma_estado": 1.0,
+      "identidade_zero_ok": true,
+      "identidade_cascata_pi_ok": true,
+      "reprodutibilidade_ok": true,
+      "consistencia_individual_vs_lote65_ok": true,
+      "equivalencia_referencia_numpy_ok": true,
+      "max_valor_esperado_abs": 1.0,
+      "sensibilidade_l2_perturbacao": 0.51660501,
+      "colunas_constantes_teste": 0,
+      "posto_matriz_teste": 7,
+      "variancia_explicada_pca_treino": 0.571542
+    },
+    {
+      "qubits": 4,
+      "camadas": 2,
+      "dimensao_saida": 7,
+      "norma_estado": 1.0,
+      "identidade_zero_ok": true,
+      "identidade_cascata_pi_ok": true,
+      "reprodutibilidade_ok": true,
+      "consistencia_individual_vs_lote65_ok": true,
+      "equivalencia_referencia_numpy_ok": true,
+      "max_valor_esperado_abs": 1.0,
+      "sensibilidade_l2_perturbacao": 0.88819569,
+      "colunas_constantes_teste": 0,
+      "posto_matriz_teste": 7,
+      "variancia_explicada_pca_treino": 0.571542
+    },
+    {
+      "qubits": 6,
+      "camadas": 1,
+      "dimensao_saida": 11,
+      "norma_estado": 1.0,
+      "identidade_zero_ok": true,
+      "identidade_cascata_pi_ok": true,
+      "reprodutibilidade_ok": true,
+      "consistencia_individual_vs_lote65_ok": true,
+      "equivalencia_referencia_numpy_ok": true,
+      "max_valor_esperado_abs": 1.0,
+      "sensibilidade_l2_perturbacao": 0.65994341,
+      "colunas_constantes_teste": 0,
+      "posto_matriz_teste": 11,
+      "variancia_explicada_pca_treino": 0.722945
+    },
+    {
+      "qubits": 6,
+      "camadas": 2,
+      "dimensao_saida": 11,
+      "norma_estado": 1.0,
+      "identidade_zero_ok": true,
+      "identidade_cascata_pi_ok": true,
+      "reprodutibilidade_ok": true,
+      "consistencia_individual_vs_lote65_ok": true,
+      "equivalencia_referencia_numpy_ok": true,
+      "max_valor_esperado_abs": 1.0,
+      "sensibilidade_l2_perturbacao": 1.14950258,
+      "colunas_constantes_teste": 0,
+      "posto_matriz_teste": 11,
+      "variancia_explicada_pca_treino": 0.722945
+    }
+  ],
+  "benchmark_computacional": [
+    {
+      "qubits": 4,
+      "camadas": 1,
+      "exemplos_reais": 128,
+      "portas_ry": 4,
+      "portas_cnot": 3,
+      "portas_totais": 7,
+      "profundidade_circuito": 4,
+      "observaveis_medidos": 7,
+      "dimensao_vetor_quantico": 7,
+      "tempo_total_s": 0.0134,
+      "tempo_por_exemplo_ms": 0.1047,
+      "memoria_pico_mib": 700.98,
+      "projecao_linear_10000_s": 1.05,
+      "projecao_linear_50000_s": 5.23,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 7,
+      "correlacao_abs_max_entre_observaveis": 0.6278,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 4,
+      "camadas": 1,
+      "exemplos_reais": 512,
+      "portas_ry": 4,
+      "portas_cnot": 3,
+      "portas_totais": 7,
+      "profundidade_circuito": 4,
+      "observaveis_medidos": 7,
+      "dimensao_vetor_quantico": 7,
+      "tempo_total_s": 0.0488,
+      "tempo_por_exemplo_ms": 0.0953,
+      "memoria_pico_mib": 701.06,
+      "projecao_linear_10000_s": 0.95,
+      "projecao_linear_50000_s": 4.77,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 7,
+      "correlacao_abs_max_entre_observaveis": 0.631,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 4,
+      "camadas": 1,
+      "exemplos_reais": 2048,
+      "portas_ry": 4,
+      "portas_cnot": 3,
+      "portas_totais": 7,
+      "profundidade_circuito": 4,
+      "observaveis_medidos": 7,
+      "dimensao_vetor_quantico": 7,
+      "tempo_total_s": 0.1587,
+      "tempo_por_exemplo_ms": 0.0775,
+      "memoria_pico_mib": 701.08,
+      "projecao_linear_10000_s": 0.77,
+      "projecao_linear_50000_s": 3.87,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 7,
+      "correlacao_abs_max_entre_observaveis": 0.6254,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 4,
+      "camadas": 2,
+      "exemplos_reais": 128,
+      "portas_ry": 8,
+      "portas_cnot": 6,
+      "portas_totais": 14,
+      "profundidade_circuito": 8,
+      "observaveis_medidos": 7,
+      "dimensao_vetor_quantico": 7,
+      "tempo_total_s": 0.018,
+      "tempo_por_exemplo_ms": 0.1406,
+      "memoria_pico_mib": 701.15,
+      "projecao_linear_10000_s": 1.41,
+      "projecao_linear_50000_s": 7.03,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 7,
+      "correlacao_abs_max_entre_observaveis": 0.8809,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 4,
+      "camadas": 2,
+      "exemplos_reais": 512,
+      "portas_ry": 8,
+      "portas_cnot": 6,
+      "portas_totais": 14,
+      "profundidade_circuito": 8,
+      "observaveis_medidos": 7,
+      "dimensao_vetor_quantico": 7,
+      "tempo_total_s": 0.0616,
+      "tempo_por_exemplo_ms": 0.1203,
+      "memoria_pico_mib": 701.16,
+      "projecao_linear_10000_s": 1.2,
+      "projecao_linear_50000_s": 6.02,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 7,
+      "correlacao_abs_max_entre_observaveis": 0.8609,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 4,
+      "camadas": 2,
+      "exemplos_reais": 2048,
+      "portas_ry": 8,
+      "portas_cnot": 6,
+      "portas_totais": 14,
+      "profundidade_circuito": 8,
+      "observaveis_medidos": 7,
+      "dimensao_vetor_quantico": 7,
+      "tempo_total_s": 0.2292,
+      "tempo_por_exemplo_ms": 0.1119,
+      "memoria_pico_mib": 701.16,
+      "projecao_linear_10000_s": 1.12,
+      "projecao_linear_50000_s": 5.6,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 7,
+      "correlacao_abs_max_entre_observaveis": 0.873,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 6,
+      "camadas": 1,
+      "exemplos_reais": 128,
+      "portas_ry": 6,
+      "portas_cnot": 5,
+      "portas_totais": 11,
+      "profundidade_circuito": 6,
+      "observaveis_medidos": 11,
+      "dimensao_vetor_quantico": 11,
+      "tempo_total_s": 0.0217,
+      "tempo_por_exemplo_ms": 0.1695,
+      "memoria_pico_mib": 701.16,
+      "projecao_linear_10000_s": 1.7,
+      "projecao_linear_50000_s": 8.48,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 11,
+      "correlacao_abs_max_entre_observaveis": 0.8292,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 6,
+      "camadas": 1,
+      "exemplos_reais": 512,
+      "portas_ry": 6,
+      "portas_cnot": 5,
+      "portas_totais": 11,
+      "profundidade_circuito": 6,
+      "observaveis_medidos": 11,
+      "dimensao_vetor_quantico": 11,
+      "tempo_total_s": 0.0757,
+      "tempo_por_exemplo_ms": 0.1479,
+      "memoria_pico_mib": 701.17,
+      "projecao_linear_10000_s": 1.48,
+      "projecao_linear_50000_s": 7.39,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 11,
+      "correlacao_abs_max_entre_observaveis": 0.6973,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 6,
+      "camadas": 1,
+      "exemplos_reais": 2048,
+      "portas_ry": 6,
+      "portas_cnot": 5,
+      "portas_totais": 11,
+      "profundidade_circuito": 6,
+      "observaveis_medidos": 11,
+      "dimensao_vetor_quantico": 11,
+      "tempo_total_s": 0.2553,
+      "tempo_por_exemplo_ms": 0.1247,
+      "memoria_pico_mib": 701.17,
+      "projecao_linear_10000_s": 1.25,
+      "projecao_linear_50000_s": 6.23,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 11,
+      "correlacao_abs_max_entre_observaveis": 0.6849,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 6,
+      "camadas": 2,
+      "exemplos_reais": 128,
+      "portas_ry": 12,
+      "portas_cnot": 10,
+      "portas_totais": 22,
+      "profundidade_circuito": 12,
+      "observaveis_medidos": 11,
+      "dimensao_vetor_quantico": 11,
+      "tempo_total_s": 0.0283,
+      "tempo_por_exemplo_ms": 0.2211,
+      "memoria_pico_mib": 701.2,
+      "projecao_linear_10000_s": 2.21,
+      "projecao_linear_50000_s": 11.05,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 11,
+      "correlacao_abs_max_entre_observaveis": 0.8777,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 6,
+      "camadas": 2,
+      "exemplos_reais": 512,
+      "portas_ry": 12,
+      "portas_cnot": 10,
+      "portas_totais": 22,
+      "profundidade_circuito": 12,
+      "observaveis_medidos": 11,
+      "dimensao_vetor_quantico": 11,
+      "tempo_total_s": 0.0855,
+      "tempo_por_exemplo_ms": 0.167,
+      "memoria_pico_mib": 701.2,
+      "projecao_linear_10000_s": 1.67,
+      "projecao_linear_50000_s": 8.35,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 11,
+      "correlacao_abs_max_entre_observaveis": 0.9316,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    },
+    {
+      "qubits": 6,
+      "camadas": 2,
+      "exemplos_reais": 2048,
+      "portas_ry": 12,
+      "portas_cnot": 10,
+      "portas_totais": 22,
+      "profundidade_circuito": 12,
+      "observaveis_medidos": 11,
+      "dimensao_vetor_quantico": 11,
+      "tempo_total_s": 0.3565,
+      "tempo_por_exemplo_ms": 0.1741,
+      "memoria_pico_mib": 701.2,
+      "projecao_linear_10000_s": 1.74,
+      "projecao_linear_50000_s": 8.7,
+      "nota_projecao": "Estimativa linear extrapolada (não medida diretamente)",
+      "colunas_constantes": 0,
+      "posto_matriz_centrada": 11,
+      "correlacao_abs_max_entre_observaveis": 0.9217,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)",
+      "modo_medicao": "analitico_statevector (shots=None)"
+    }
+  ],
+  "integracao_experimental": [
+    {
+      "modelo": "A_LogReg_Classico",
+      "familia": "classico_base",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 27,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.034174,
+      "roc_auc": 0.669348,
+      "brier_score": 0.014024,
+      "log_loss": 0.075532,
+      "limiar_oof_treino": 0.261831,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          2018,
+          1
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0087,
+      "tempo_inferencia_s": 0.0014,
+      "memoria_pico_treino_mib": 698.82,
+      "memoria_pico_inferencia_mib": 698.82
+    },
+    {
+      "modelo": "B_LogReg_Quantico_4q",
+      "familia": "quantico_puro",
+      "qubits": 4,
+      "camadas": 1,
+      "dim_features": 7,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.021317,
+      "roc_auc": 0.59531,
+      "brier_score": 0.013953,
+      "log_loss": 0.074015,
+      "limiar_oof_treino": 0.032143,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          2014,
+          5
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0059,
+      "tempo_inferencia_s": 0.0009,
+      "memoria_pico_treino_mib": 701.14,
+      "memoria_pico_inferencia_mib": 701.14
+    },
+    {
+      "modelo": "C_LogReg_Combinado_4q",
+      "familia": "hibrido_combinado",
+      "qubits": 4,
+      "camadas": 1,
+      "dim_features": 34,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.031603,
+      "roc_auc": 0.670971,
+      "brier_score": 0.014029,
+      "log_loss": 0.075915,
+      "limiar_oof_treino": 0.011703,
+      "precision_limiar_oof": 0.029297,
+      "recall_limiar_oof": 0.517241,
+      "f1_limiar_oof": 0.055453,
+      "matriz_confusao_limiar_oof": [
+        [
+          1522,
+          497
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0101,
+      "tempo_inferencia_s": 0.0014,
+      "memoria_pico_treino_mib": 701.14,
+      "memoria_pico_inferencia_mib": 701.14
+    },
+    {
+      "modelo": "D_Controle_trig_classico_4d",
+      "familia": "controle_classico_nao_linear",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 11,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.022319,
+      "roc_auc": 0.659271,
+      "brier_score": 0.013969,
+      "log_loss": 0.07341,
+      "limiar_oof_treino": 0.097183,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0065,
+      "tempo_inferencia_s": 0.0012,
+      "memoria_pico_treino_mib": 701.15,
+      "memoria_pico_inferencia_mib": 701.15
+    },
+    {
+      "modelo": "D_Controle_polinomial_grau2_4d",
+      "familia": "controle_classico_nao_linear",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 14,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.024222,
+      "roc_auc": 0.664412,
+      "brier_score": 0.01397,
+      "log_loss": 0.07355,
+      "limiar_oof_treino": 0.057994,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          2004,
+          15
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0078,
+      "tempo_inferencia_s": 0.0018,
+      "memoria_pico_treino_mib": 701.15,
+      "memoria_pico_inferencia_mib": 701.15
+    },
+    {
+      "modelo": "D_Controle_rbf_aleatorio_4d",
+      "familia": "controle_classico_nao_linear",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 7,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.025099,
+      "roc_auc": 0.683404,
+      "brier_score": 0.013931,
+      "log_loss": 0.072357,
+      "limiar_oof_treino": 0.011874,
+      "precision_limiar_oof": 0.028148,
+      "recall_limiar_oof": 0.655172,
+      "f1_limiar_oof": 0.053977,
+      "matriz_confusao_limiar_oof": [
+        [
+          1363,
+          656
+        ],
+        [
+          10,
+          19
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0055,
+      "tempo_inferencia_s": 0.001,
+      "memoria_pico_treino_mib": 701.15,
+      "memoria_pico_inferencia_mib": 701.15
+    },
+    {
+      "modelo": "B_LogReg_Quantico_6q",
+      "familia": "quantico_puro",
+      "qubits": 6,
+      "camadas": 1,
+      "dim_features": 11,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.017187,
+      "roc_auc": 0.587317,
+      "brier_score": 0.014052,
+      "log_loss": 0.075664,
+      "limiar_oof_treino": 0.018876,
+      "precision_limiar_oof": 0.012539,
+      "recall_limiar_oof": 0.137931,
+      "f1_limiar_oof": 0.022989,
+      "matriz_confusao_limiar_oof": [
+        [
+          1704,
+          315
+        ],
+        [
+          25,
+          4
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0064,
+      "tempo_inferencia_s": 0.0011,
+      "memoria_pico_treino_mib": 701.19,
+      "memoria_pico_inferencia_mib": 701.19
+    },
+    {
+      "modelo": "C_LogReg_Combinado_6q",
+      "familia": "hibrido_combinado",
+      "qubits": 6,
+      "camadas": 1,
+      "dim_features": 38,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.026993,
+      "roc_auc": 0.653311,
+      "brier_score": 0.014123,
+      "log_loss": 0.077641,
+      "limiar_oof_treino": 0.18015,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          2017,
+          2
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0104,
+      "tempo_inferencia_s": 0.0015,
+      "memoria_pico_treino_mib": 701.19,
+      "memoria_pico_inferencia_mib": 701.19
+    },
+    {
+      "modelo": "D_Controle_trig_classico_6d",
+      "familia": "controle_classico_nao_linear",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 17,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.024608,
+      "roc_auc": 0.657581,
+      "brier_score": 0.014028,
+      "log_loss": 0.074739,
+      "limiar_oof_treino": 0.045164,
+      "precision_limiar_oof": 0.017544,
+      "recall_limiar_oof": 0.034483,
+      "f1_limiar_oof": 0.023256,
+      "matriz_confusao_limiar_oof": [
+        [
+          1963,
+          56
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0074,
+      "tempo_inferencia_s": 0.0011,
+      "memoria_pico_treino_mib": 701.2,
+      "memoria_pico_inferencia_mib": 701.2
+    },
+    {
+      "modelo": "D_Controle_polinomial_grau2_6d",
+      "familia": "controle_classico_nao_linear",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 27,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.02786,
+      "roc_auc": 0.626719,
+      "brier_score": 0.014113,
+      "log_loss": 0.081804,
+      "limiar_oof_treino": 0.070077,
+      "precision_limiar_oof": 0.02439,
+      "recall_limiar_oof": 0.034483,
+      "f1_limiar_oof": 0.028571,
+      "matriz_confusao_limiar_oof": [
+        [
+          1979,
+          40
+        ],
+        [
+          28,
+          1
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0143,
+      "tempo_inferencia_s": 0.0013,
+      "memoria_pico_treino_mib": 701.2,
+      "memoria_pico_inferencia_mib": 701.2
+    },
+    {
+      "modelo": "D_Controle_rbf_aleatorio_6d",
+      "familia": "controle_classico_nao_linear",
+      "qubits": 0,
+      "camadas": 0,
+      "dim_features": 11,
+      "n_train": 2048,
+      "n_val": 2048,
+      "positivos_train": 25,
+      "positivos_val": 29,
+      "prevalencia_train": 0.012207,
+      "prevalencia_val": 0.01416,
+      "average_precision": 0.016752,
+      "roc_auc": 0.522877,
+      "brier_score": 0.014029,
+      "log_loss": 0.07684,
+      "limiar_oof_treino": 0.027524,
+      "precision_limiar_oof": 0.016949,
+      "recall_limiar_oof": 0.068966,
+      "f1_limiar_oof": 0.027211,
+      "matriz_confusao_limiar_oof": [
+        [
+          1903,
+          116
+        ],
+        [
+          27,
+          2
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          2019,
+          0
+        ],
+        [
+          29,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0062,
+      "tempo_inferencia_s": 0.0011,
+      "memoria_pico_treino_mib": 701.2,
+      "memoria_pico_inferencia_mib": 701.2
+    }
+  ],
+  "recomendacao_qubits_iniciais": {
+    "qubits_recomendados": 6,
+    "justificativa": "4 e 6 qubits em simulação analítica statevector CPU produzem vetores de 7 e 11 observáveis com custo baixo; 6 qubits retém maior fração da variância das covariáveis financeiras mantendo projeção tratável para 10k–50k exemplos."
+  },
+  "avisos_e_limitacoes": [
+    "Piloto de viabilidade técnica: NÃO constitui evidência de vantagem ou superioridade quântica.",
+    "Projeções para 10.000 e 50.000 exemplos são extrapolações lineares do tempo medido por lote e não tempos medidos diretamente."
+  ]
+}

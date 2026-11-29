@@ -1,0 +1,712 @@
+{
+  "particao_usada": "Exclusivamente TRAIN (OOS, OOT e OOU intactos e não consultados)",
+  "divisao_interna_train": {
+    "desenvolvimento_trimestres": [
+      "2016Q1",
+      "2016Q2",
+      "2016Q3"
+    ],
+    "validacao_trimestres": [
+      "2016Q4"
+    ],
+    "n_dev_total": 191072,
+    "n_val_total": 71957,
+    "prevalencia_natural_dev": 0.010441,
+    "prevalencia_natural_val": 0.014411
+  },
+  "atributos_numericos": [
+    "credit_score",
+    "debt_to_income",
+    "oloan_to_value",
+    "cloan_to_value",
+    "original_amount",
+    "oeir",
+    "mortgage_insurance",
+    "loan_term",
+    "number_of_units"
+  ],
+  "atributos_categoricos_originacao": [
+    "single_borrower",
+    "loan_purpose",
+    "first_time_homebuyer",
+    "occupancy_status",
+    "origination_channel",
+    "property_type"
+  ],
+  "regra_limiar": "Maximização de F1 via StratifiedKFold (3 folds) OOF exclusivamente dentro de cada amostra de treinamento",
+  "amostras_puladas": [],
+  "resultados": [
+    {
+      "modelo": "M0_Dummy",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 2000,
+      "n_val": 71957,
+      "positivos_train": 23,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0115,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.014411,
+      "roc_auc": 0.5,
+      "brier_score": 0.014212,
+      "log_loss": 0.075753,
+      "limiar_oof_treino": 0.5,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0226,
+      "tempo_inferencia_s": 0.1356,
+      "memoria_pico_treino_mib": 560.16,
+      "memoria_pico_inferencia_mib": 560.18
+    },
+    {
+      "modelo": "M1_LogisticRegression",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 2000,
+      "n_val": 71957,
+      "positivos_train": 23,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0115,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.027581,
+      "roc_auc": 0.636506,
+      "brier_score": 0.014239,
+      "log_loss": 0.077545,
+      "limiar_oof_treino": 0.073868,
+      "precision_limiar_oof": 0.053284,
+      "recall_limiar_oof": 0.041466,
+      "f1_limiar_oof": 0.046638,
+      "matriz_confusao_limiar_oof": [
+        [
+          70156,
+          764
+        ],
+        [
+          994,
+          43
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70919,
+          1
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0321,
+      "tempo_inferencia_s": 0.1988,
+      "memoria_pico_treino_mib": 543.29,
+      "memoria_pico_inferencia_mib": 560.21
+    },
+    {
+      "modelo": "M2_XGBoost",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 2000,
+      "n_val": 71957,
+      "positivos_train": 23,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0115,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.023819,
+      "roc_auc": 0.622786,
+      "brier_score": 0.014412,
+      "log_loss": 0.081447,
+      "limiar_oof_treino": 0.243724,
+      "precision_limiar_oof": 0.0625,
+      "recall_limiar_oof": 0.002893,
+      "f1_limiar_oof": 0.00553,
+      "matriz_confusao_limiar_oof": [
+        [
+          70875,
+          45
+        ],
+        [
+          1034,
+          3
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0715,
+      "tempo_inferencia_s": 0.2682,
+      "memoria_pico_treino_mib": 646.81,
+      "memoria_pico_inferencia_mib": 685.8
+    },
+    {
+      "modelo": "M0_Dummy",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 5000,
+      "n_val": 71957,
+      "positivos_train": 53,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0106,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.014411,
+      "roc_auc": 0.5,
+      "brier_score": 0.014218,
+      "log_loss": 0.07603,
+      "limiar_oof_treino": 0.5,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0425,
+      "tempo_inferencia_s": 0.2471,
+      "memoria_pico_treino_mib": 652.15,
+      "memoria_pico_inferencia_mib": 685.82
+    },
+    {
+      "modelo": "M1_LogisticRegression",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 5000,
+      "n_val": 71957,
+      "positivos_train": 53,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0106,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.027887,
+      "roc_auc": 0.658802,
+      "brier_score": 0.014193,
+      "log_loss": 0.075345,
+      "limiar_oof_treino": 0.036619,
+      "precision_limiar_oof": 0.042056,
+      "recall_limiar_oof": 0.104147,
+      "f1_limiar_oof": 0.059917,
+      "matriz_confusao_limiar_oof": [
+        [
+          68460,
+          2460
+        ],
+        [
+          929,
+          108
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70919,
+          1
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.2175,
+      "tempo_inferencia_s": 0.3095,
+      "memoria_pico_treino_mib": 652.71,
+      "memoria_pico_inferencia_mib": 670.48
+    },
+    {
+      "modelo": "M2_XGBoost",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 5000,
+      "n_val": 71957,
+      "positivos_train": 53,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0106,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.026728,
+      "roc_auc": 0.652812,
+      "brier_score": 0.014266,
+      "log_loss": 0.077923,
+      "limiar_oof_treino": 0.078421,
+      "precision_limiar_oof": 0.040453,
+      "recall_limiar_oof": 0.024108,
+      "f1_limiar_oof": 0.030211,
+      "matriz_confusao_limiar_oof": [
+        [
+          70327,
+          593
+        ],
+        [
+          1012,
+          25
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.1243,
+      "tempo_inferencia_s": 0.2773,
+      "memoria_pico_treino_mib": 656.13,
+      "memoria_pico_inferencia_mib": 689.07
+    },
+    {
+      "modelo": "M0_Dummy",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 10000,
+      "n_val": 71957,
+      "positivos_train": 95,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0095,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.014411,
+      "roc_auc": 0.5,
+      "brier_score": 0.014228,
+      "log_loss": 0.076514,
+      "limiar_oof_treino": 0.5,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0406,
+      "tempo_inferencia_s": 0.1354,
+      "memoria_pico_treino_mib": 656.82,
+      "memoria_pico_inferencia_mib": 678.0
+    },
+    {
+      "modelo": "M1_LogisticRegression",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 10000,
+      "n_val": 71957,
+      "positivos_train": 95,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0095,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.030476,
+      "roc_auc": 0.673385,
+      "brier_score": 0.01416,
+      "log_loss": 0.074799,
+      "limiar_oof_treino": 0.032192,
+      "precision_limiar_oof": 0.045266,
+      "recall_limiar_oof": 0.094503,
+      "f1_limiar_oof": 0.061212,
+      "matriz_confusao_limiar_oof": [
+        [
+          68853,
+          2067
+        ],
+        [
+          939,
+          98
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70919,
+          1
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.1159,
+      "tempo_inferencia_s": 0.201,
+      "memoria_pico_treino_mib": 662.03,
+      "memoria_pico_inferencia_mib": 679.61
+    },
+    {
+      "modelo": "M2_XGBoost",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 10000,
+      "n_val": 71957,
+      "positivos_train": 95,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.0095,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.029332,
+      "roc_auc": 0.679953,
+      "brier_score": 0.014195,
+      "log_loss": 0.075734,
+      "limiar_oof_treino": 0.1035,
+      "precision_limiar_oof": 0.052632,
+      "recall_limiar_oof": 0.008679,
+      "f1_limiar_oof": 0.014901,
+      "matriz_confusao_limiar_oof": [
+        [
+          70758,
+          162
+        ],
+        [
+          1028,
+          9
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.2252,
+      "tempo_inferencia_s": 0.2683,
+      "memoria_pico_treino_mib": 664.95,
+      "memoria_pico_inferencia_mib": 689.18
+    },
+    {
+      "modelo": "M0_Dummy",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 25000,
+      "n_val": 71957,
+      "positivos_train": 243,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.00972,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.014411,
+      "roc_auc": 0.5,
+      "brier_score": 0.014226,
+      "log_loss": 0.076403,
+      "limiar_oof_treino": 0.5,
+      "precision_limiar_oof": 0.0,
+      "recall_limiar_oof": 0.0,
+      "f1_limiar_oof": 0.0,
+      "matriz_confusao_limiar_oof": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.0867,
+      "tempo_inferencia_s": 0.1378,
+      "memoria_pico_treino_mib": 669.6,
+      "memoria_pico_inferencia_mib": 672.34
+    },
+    {
+      "modelo": "M1_LogisticRegression",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 25000,
+      "n_val": 71957,
+      "positivos_train": 243,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.00972,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.034801,
+      "roc_auc": 0.695552,
+      "brier_score": 0.014133,
+      "log_loss": 0.073259,
+      "limiar_oof_treino": 0.049265,
+      "precision_limiar_oof": 0.072848,
+      "recall_limiar_oof": 0.021215,
+      "f1_limiar_oof": 0.03286,
+      "matriz_confusao_limiar_oof": [
+        [
+          70640,
+          280
+        ],
+        [
+          1015,
+          22
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70919,
+          1
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.1902,
+      "tempo_inferencia_s": 0.2132,
+      "memoria_pico_treino_mib": 683.91,
+      "memoria_pico_inferencia_mib": 688.85
+    },
+    {
+      "modelo": "M2_XGBoost",
+      "estrategia_amostragem": "natural_sequencial_embaralhada",
+      "enriquecimento_positivos": false,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Prevalência natural preservada no treino e na validação.",
+      "n_train": 25000,
+      "n_val": 71957,
+      "positivos_train": 243,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.00972,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.03145,
+      "roc_auc": 0.678419,
+      "brier_score": 0.014143,
+      "log_loss": 0.074406,
+      "limiar_oof_treino": 0.04579,
+      "precision_limiar_oof": 0.048889,
+      "recall_limiar_oof": 0.031823,
+      "f1_limiar_oof": 0.038551,
+      "matriz_confusao_limiar_oof": [
+        [
+          70278,
+          642
+        ],
+        [
+          1004,
+          33
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70920,
+          0
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.4127,
+      "tempo_inferencia_s": 0.2378,
+      "memoria_pico_treino_mib": 689.48,
+      "memoria_pico_inferencia_mib": 707.59
+    },
+    {
+      "modelo": "M1_LogisticRegression_enriquecido5pct",
+      "estrategia_amostragem": "enriquecimento_estratificado_treino_5pct_positivos",
+      "enriquecimento_positivos": true,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Probabilidades sob prevalência artificial (5% vs natural) NÃO estão calibradas sem correção de prior (Brier/LogLoss refletem desvio de prior).",
+      "n_train": 5000,
+      "n_val": 71957,
+      "positivos_train": 250,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.05,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.03605,
+      "roc_auc": 0.701153,
+      "brier_score": 0.01596,
+      "log_loss": 0.086769,
+      "limiar_oof_treino": 0.088407,
+      "precision_limiar_oof": 0.040399,
+      "recall_limiar_oof": 0.31244,
+      "f1_limiar_oof": 0.071547,
+      "matriz_confusao_limiar_oof": [
+        [
+          63224,
+          7696
+        ],
+        [
+          713,
+          324
+        ]
+      ],
+      "precision_limiar_050": 0.208333,
+      "recall_limiar_050": 0.004822,
+      "f1_limiar_050": 0.009425,
+      "matriz_confusao_limiar_050": [
+        [
+          70901,
+          19
+        ],
+        [
+          1032,
+          5
+        ]
+      ],
+      "tempo_treino_s": 0.0803,
+      "tempo_inferencia_s": 0.1946,
+      "memoria_pico_treino_mib": 668.49,
+      "memoria_pico_inferencia_mib": 681.0
+    },
+    {
+      "modelo": "M2_XGBoost_enriquecido5pct",
+      "estrategia_amostragem": "enriquecimento_estratificado_treino_5pct_positivos",
+      "enriquecimento_positivos": true,
+      "prevalencia_original_dev": 0.010441,
+      "aviso_calibracao": "Probabilidades sob prevalência artificial (5% vs natural) NÃO estão calibradas sem correção de prior (Brier/LogLoss refletem desvio de prior).",
+      "n_train": 5000,
+      "n_val": 71957,
+      "positivos_train": 250,
+      "positivos_val": 1037,
+      "prevalencia_train": 0.05,
+      "prevalencia_val": 0.014411,
+      "average_precision": 0.032927,
+      "roc_auc": 0.68506,
+      "brier_score": 0.016058,
+      "log_loss": 0.086953,
+      "limiar_oof_treino": 0.057695,
+      "precision_limiar_oof": 0.029469,
+      "recall_limiar_oof": 0.466731,
+      "f1_limiar_oof": 0.055438,
+      "matriz_confusao_limiar_oof": [
+        [
+          54980,
+          15940
+        ],
+        [
+          553,
+          484
+        ]
+      ],
+      "precision_limiar_050": 0.0,
+      "recall_limiar_050": 0.0,
+      "f1_limiar_050": 0.0,
+      "matriz_confusao_limiar_050": [
+        [
+          70916,
+          4
+        ],
+        [
+          1037,
+          0
+        ]
+      ],
+      "tempo_treino_s": 0.1742,
+      "tempo_inferencia_s": 0.2494,
+      "memoria_pico_treino_mib": 667.96,
+      "memoria_pico_inferencia_mib": 697.48
+    }
+  ]
+}

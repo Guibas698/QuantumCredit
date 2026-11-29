@@ -1,0 +1,89 @@
+================================================================================
+QUANTUMCREDIT — EXPLICAÇÃO DO EXPERIMENTO E LOCALIZAÇÃO DO ALGORITMO
+================================================================================
+
+1. NOME E IDENTIFICAÇÃO DO EXPERIMENTO
+--------------------------------------------------------------------------------
+- Etapa / Tarefa: Etapa 02 — Tarefa 02.1 (Aquisição Seletiva e Inspeção do Dataset)
+- Arquivo ZIP acima: 01_resultado_aquisicao_dados_fm12_red.zip
+- Data/Hora da execução no Google Colab: 29/11/2026 às 00:08:46 UTC (28/11/2026 21:08 BRT)
+- Revisão exata do código executado: branch main @ commit 732aafacb82cafbe95476cedcdd348e1226dfc76
+- Semente aleatória registrada: 202602
+
+
+2. O QUE É ESTE EXPERIMENTO (EM LINGUAGEM DIRETA)
+--------------------------------------------------------------------------------
+Este experimento valida na prática o acesso e o preparo inicial da base real de
+financiamentos imobiliários da Freddie Mac (FM DataV2, versão 3 no Mendeley Data,
+DOI: 10.17632/bzr2rxttvz.3), focando no segmento "FM12 Red" (tomadores com Credit
+Score menor que 730 e acompanhamento de inadimplência nos primeiros 12 meses).
+
+O que o algoritmo fez lá no Google Colab:
+  a) Em vez de baixar os arquivos ZIP gigantes inteiros (> 1,12 GB com vários
+     horizontes desnecessários), usou requisições parciais HTTP 206 Range para
+     extrair APENAS as 4 partições necessárias do segmento FM12 Red (total de
+     40,89 MiB compactados -> 193,50 MiB em disco, economizando 96,2% de rede).
+  b) Verificou matematicamente a integridade de cada arquivo baixado por CRC32
+     e gerou a assinatura criptográfica SHA-256 oficial de cada partição.
+  c) Converteu seletivamente as 30/31 colunas principais disponíveis no ato da
+     concessão do crédito (de um total de 1.468 a 1.517 colunas do arquivo SAS)
+     para o formato colunar rápido Parquet (Zstd), reduzindo o tamanho para
+     apenas ~18,6 MiB somados e acelerando a leitura futura em até 720 vezes!
+
+
+3. PRINCIPAIS RESULTADOS OBTIDOS NESTA EXECUÇÃO (GOOGLE COLAB)
+--------------------------------------------------------------------------------
+- Ambiente detectado na sua conta Colab:
+  * GPU disponível identificada: NVIDIA Tesla T4 (15.360 MiB VRAM, driver 580.82.07)
+  * Execução desta etapa (I/O e conversão tabular): CPU (2 núcleos lógicos, 12,67 GiB RAM)
+  * Tempo total: 453,21 segundos (~7,5 min) | Pico de memória RAM: 889,3 MiB
+
+- Partições validadas (1.473.200 contratos no total):
+  * TRAIN (Treino, safra 2016):
+    263.029 linhas | Download: 2,51 s | Conversão SAS->Parquet: 82,10 s | Leitura Parquet: 0,25 s
+    SHA-256 SAS: 71bd77a7301e1ad3ffb83099dba5fd1f82d004953f0a47bf253e4f092844a05c
+  * OOS (Teste Out-of-Sample, safra 2016):
+    263.513 linhas | Download: 2,79 s | Conversão SAS->Parquet: 76,38 s | Leitura Parquet: 0,13 s
+    SHA-256 SAS: 9774206c8be70650377c5da0c531d78edc597a8beb0008e858ac92344f95a88f
+  * OOT (Teste Out-of-Time futuro, safra 2018):
+    420.137 linhas | Download: 12,31 s | Conversão SAS->Parquet: 116,46 s | Leitura Parquet: 0,25 s
+    SHA-256 SAS: d15e50f178455b0f6dce0a58bf622008be0722d251f1e6bde87d7ca79d4923b4
+  * OOU (Teste Out-of-Universe / choque COVID-19, safra 2019):
+    526.521 linhas | Download: 3,45 s | Conversão SAS->Parquet: 155,55 s | Leitura Parquet: 0,22 s
+    SHA-256 SAS: f29fc1b19e0b1a6bfa17c2104442350ddf5640a868717eaa6a4a284ec0ed97dc
+
+
+4. ONDE ESTÁ LOCALIZADO O ALGORITMO QUE GEROU ESTE RESULTADO
+--------------------------------------------------------------------------------
+A) Código-fonte Python principal (no seu computador):
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\src\stage02.py
+   -> Funções responsáveis por este experimento:
+      - acquire_partition()   [download seletivo HTTP 206 + descompressão + CRC32/SHA-256]
+      - build_core_parquet()  [conversão em blocos SAS -> Parquet Zstd + benchmark]
+      - run_acquisition()     [consolidação de resumo_aquisicao.csv e arquivos_adquiridos.json]
+      - execute_task()        [orquestrador, medição de RAM/tempo e empacotamento ZIP]
+
+B) Arquivo de configuração dos endereços e offsets exatos dos dados:
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\configs\fm12_red_v3.json
+
+C) Notebook executável do Google Colab:
+   - No computador:
+     c:\Users\games\OneDrive\Documentos\quantica_artigos\notebooks\02_01_dataset_acquisition.ipynb
+   - No GitHub:
+     https://github.com/Guibas698/QuantumCredit/blob/main/notebooks/02_01_dataset_acquisition.ipynb
+   - Abrir direto no Colab:
+     https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/02_01_dataset_acquisition.ipynb
+
+D) Cópia dos relatórios extraídos para uso automático pelos agentes (Codex / Antigravity):
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\results\stage02\dataset\
+
+
+5. OBSERVAÇÃO SOBRE OS DEMAIS EXPERIMENTOS DA ETAPA 02
+--------------------------------------------------------------------------------
+Este arquivo ZIP corresponde especificamente à Tarefa 02.1 (porque na Célula 7 do
+notebook a opção RUN_ALL_STAGE02_IN_SAME_SESSION estava como False, que é o padrão
+individual). Se a aba desse notebook ainda estiver aberta e conectada no Colab,
+os dados já estão salvos em cache lá dentro: basta mudar para True na Célula 7 e
+executar apenas a Célula 7 para gerar de uma vez os resultados das Tarefas 02.2
+(Auditoria), 02.3 (Temporal), 02.4 (Piloto Clássico) e 02.5 (Piloto Quântico)!
+================================================================================

@@ -1,0 +1,36 @@
+{
+  "cenario_classificado": "B",
+  "rotulo_cenario": "Cenário B — Avaliação temporal viável, adaptação supervisionada limitada no recorte publicado",
+  "anos_observados_por_particao": {
+    "TRAIN": [
+      2016
+    ],
+    "OOS": [
+      2016
+    ],
+    "OOT": [
+      2018
+    ],
+    "OOU": [
+      2019
+    ]
+  },
+  "coluna_orgination_year_oou": {
+    "OOU": {
+      "2019.0": 526521
+    }
+  },
+  "concordancia_com_artigo_pmc11220865": true,
+  "separacao_estrita_train_2016_vs_oot_2018": true,
+  "ausencia_coorte_2017_no_fmdatav2": true,
+  "analise_adaptacao_causal": {
+    "entre_train_2016_e_oot_2018": "Inviável para recalibração supervisionada intermediária usando apenas FM12 Red, pois a safra 2017 foi omitida pelos autores para evitar sobreposição entre a janela de desempenho de 2016 (até 2017Q4) e a concessão de 2018.",
+    "entre_oot_2018_e_oou_2019": "Apenas adaptação parcial tardia seria causalmente possível caso OOT fosse subdividido: contratos de 2018Q1 encerram 12 meses em 2019-03-31 (disponíveis para 2019Q2 sem lag ou 2019Q3 com 1T de lag), e 2018Q2 matura em 2019-06-30 (antes de 2019Q3/Q4). Contudo, consumir OOT na atualização altera seu papel de conjunto puro de teste.",
+    "adaptacao_nao_supervisionada_covariate_shift": "Causalmente viável em qualquer janela, desde que utilize apenas covariáveis de concessão X_t disponíveis no ato da decisão, sem consultar rótulos futuros DFlag.",
+    "alternativa_institucional_freddiemac": "A base institucional Freddie Mac SFLLD (ou arquivo bruto Zenodo 10.5281/zenodo.8401978 citado no artigo) contém a safra 2017Q1–2017Q4; ainda assim, pelo horizonte de 12 meses, apenas 2017Q1 maturaria até 2018-03-31 (antes de 2018Q2–Q4)."
+  },
+  "incertezas_registradas": [
+    "O arquivo estático fornece apenas DFlag agregado em 12 meses, sem o mês exato do 3º atraso nem data de liquidação antecipada (pré-pagamento/censura).",
+    "A defasagem administrativa entre o encerramento do 12º mês e a consolidação no sistema do credor não consta nos arquivos; adotou-se análise em dupla fronteira (0 trimestres e +1 trimestre de lag)."
+  ]
+}
