@@ -1,0 +1,125 @@
+{
+  "protocol_id": "quantumcredit-stage03-protocol-v1",
+  "status": "aguardando_homologacao_conversa_principal",
+  "stage02_audited_commit": "732aafacb82cafbe95476cedcdd348e1226dfc76",
+  "dataset": {
+    "name": "Freddie Mac FM DataV2 — FM12 Red",
+    "doi": "10.17632/bzr2rxttvz.3",
+    "paper_doi": "10.1016/j.dib.2024.110262",
+    "pmcid": "PMC11220865",
+    "total_contracts": 1473200,
+    "total_defaults": 37905,
+    "eligible_origination_columns": 28,
+    "prior_exposure_disclosure": "Estatísticas descritivas agregadas (contagens, prevalências trimestrais e quantis marginais) de OOS, OOT e OOU foram inspecionadas na auditoria da Etapa 02; nenhum rótulo individual de OOS, OOT ou OOU foi ou será usado para seleção de variáveis, arquiteturas ou hiperparâmetros."
+  },
+  "seeds": {
+    "primary_seed": 202603,
+    "stability_seeds": [202603, 202613, 202623, 202633, 202643],
+    "bootstrap_seed": 202699,
+    "bootstrap_replicates": 2000
+  },
+  "sampling": {
+    "primary_train_sizes": [25000, 50000],
+    "evaluate_full_train_dev_if_within_budget_s": 180.0,
+    "preserve_natural_prevalence_in_eval": true,
+    "artificial_positive_cap": null,
+    "auxiliary_enrichment": {
+      "enabled_as_ablation": true,
+      "target_positive_rate": 0.05,
+      "mandatory_prior_correction": "bayes_elkan_analytical",
+      "calibration_split": "particao_interna_independente_de_TRAIN"
+    }
+  },
+  "adaptive_encoding": {
+    "primary_mode": "E2_causal_historical_damped_clipped",
+    "candidates": ["E0_static", "E1_causal_full", "E2_causal_damped_clipped", "E3_transductive_batch_sensitivity"],
+    "shrinkage_alpha_grid": [0.25, 0.5, 0.75],
+    "mean_shift_clip_sigma": 1.5,
+    "std_ratio_clip": 1.5,
+    "angle_mapping": "2 * arctan(z / scale)",
+    "default_scale": 1.0
+  },
+  "quantum_architectures": {
+    "backend": "PennyLane default.qubit analytical statevector (CPU)",
+    "shots": null,
+    "primary_qubits": [4, 6],
+    "exploratory_scale_check_qubits": [8],
+    "max_single_pass_50k_budget_s": 60.0,
+    "candidates": {
+      "QFM_1L_Legacy": {
+        "layers": 1,
+        "gates": ["RY(theta_i)", "CNOT_linear_cascade"],
+        "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
+        "classical_exact_equivalent": "E[Z_i] = prod_{j<=i} cos(theta_j); E[Z_i Z_{i+1}] = cos(theta_{i+1})",
+        "role": "ablacao_equivalencia_classica_exata"
+      },
+      "QFM_NC_2L": {
+        "layers": 2,
+        "gates": [
+          "RY(theta_i + pi/4)",
+          "CNOT_ring(i -> (i+1)%n)",
+          "RZ(theta_{(i+1)%n})",
+          "RX(theta_i)",
+          "CNOT_staggered_ring((i+1)%n -> (i+2)%n)"
+        ],
+        "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
+        "output_dim_formula": "2*n - 1",
+        "role": "arquitetura_quantica_principal"
+      },
+      "QFM_NC_Prod": {
+        "layers": 2,
+        "gates": ["RY(theta_i + pi/4)", "RZ(theta_{(i+1)%n})", "RX(theta_i)"],
+        "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
+        "role": "ablacao_sem_emaranhamento"
+      }
+    }
+  },
+  "factorial_models": {
+    "M1_Classical_Static": "Atributos de concessão + pré-processamento estático (TRAIN) + classificador regularizado",
+    "M2_Classical_Adaptive": "Atributos de concessão + alinhamento causal suavizado E2 + classificador regularizado",
+    "M3_Hybrid_Static": "Atributos de concessão estáticos concatenados com QFM_NC_2L sob codificação estática E0",
+    "M4_Hybrid_Adaptive": "Atributos de concessão concatenados com QFM_NC_2L sob codificação angular adaptativa causal E2"
+  },
+  "controls_and_baselines": [
+    "R0_Dummy_Prior",
+    "R1_XGBoost_Static_and_Adaptive",
+    "R2_PCA_Linear_NoCircuit",
+    "R3_Quantum_Isolated_QFM_NC",
+    "R4_Classical_Plus_RBF_IsoDim",
+    "R5_Classical_Plus_PolyTrig_IsoDim",
+    "R6_Classical_Exact_1L_CosineProd_Control",
+    "R7_Hybrid_QFM_NC_NoEntanglement"
+  ],
+  "temporal_protocol": {
+    "train_cohort": "TRAIN (2016Q1–2016Q4)",
+    "train_labels_available_zero_lag": "2018-01-01",
+    "train_labels_available_conservative_1q_lag": "2018-04-01",
+    "retrospective_contemporary_eval": "OOS (2016Q1–2016Q4)",
+    "prospective_conservative_primary_oot": "OOT (2018Q2–2018Q4)",
+    "oot_zero_lag_sensitivity": "OOT (2018Q1)",
+    "shock_regime_eval": "OOU (2019Q1–2019Q4, desfechos até 2020)",
+    "causal_unsupervised_history_rule": "Para avaliar um trimestre t, estimar estatísticas de adaptação apenas em trimestres <= t - 1 (nunca usar o futuro; separar explicitamente variante transdutiva em lote).",
+    "complementary_lagged_supervised_update": {
+      "update_cohort": "OOT 2018Q1 (desfechos 12m maduros em 2019-04-01 sem lag / 2019-07-01 com lag conservador de 1T)",
+      "eligible_eval_cohorts": ["OOU 2019Q3", "OOU 2019Q4"],
+      "caveat": "Não dispõe de desfechos ocorridos durante o choque de 2020; avalia apenas recalibração pré-choque."
+    }
+  },
+  "metrics": {
+    "primary": ["average_precision", "brier_score"],
+    "secondary": [
+      "roc_auc",
+      "log_loss",
+      "calibration_intercept",
+      "calibration_slope",
+      "brier_skill_score",
+      "precision_at_train_threshold",
+      "recall_at_train_threshold",
+      "psi_max",
+      "wasserstein_mean",
+      "wall_time_s",
+      "peak_rss_mib",
+      "quantum_resources"
+    ]
+  }
+}

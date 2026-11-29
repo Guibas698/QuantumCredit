@@ -4,13 +4,14 @@ Todo experimento computacionalmente relevante do **QuantumCredit** deve possuir 
 
 ---
 
-## 1. Notebooks Existentes (Etapa 02)
+## 1. Notebooks Existentes (Etapas 02 e 03)
 
-1. `02_01_dataset_acquisition.ipynb` — Aquisição seletiva HTTP 206 (`FM12 Red`), verificação de integridade CRC32/SHA-256, recursos da VM e cache seletivo Parquet *(inclui modo opcional de sessão única na Célula 7 para executar `02.1`–`02.5` sem repetir downloads)*.
-2. `02_02_dataset_audit.ipynb` — Auditoria completa em *chunks* das 1.468/1.517 colunas, dicionário de dados, sentinelas Freddie Mac, sobreposição de IDs e relatório de vazamentos/proxies.
-3. `02_03_temporal_audit.ipynb` — Extração cronológica de `Loanref`, linha do tempo de concessão/maturação de 12 meses e enquadramento nos Cenários A/B/C.
-4. `02_04_classical_pilot.ipynb` — Piloto clássico (`Dummy`, `LogisticRegression`, `XGBoost`) exclusivamente em `TRAIN` (`2k`, `5k`, `10k`, `25k` + diagnóstico enriquecido) com limiares OOF sem vazamento.
-5. `02_05_quantum_feasibility.ipynb` — Piloto de Quantum Feature Maps em PennyLane (`4` e `6` qubits, `1` e `2` camadas), bateria de 8 testes matemáticos, benchmark em `128`/`512`/`2.048` exemplos reais, projeções para `10k`/`50k` e controles clássicos não lineares.
+1. `02_01_dataset_acquisition.ipynb` — Aquisição seletiva HTTP 206 (`FM12 Red`), verificação de integridade CRC32/SHA-256, recursos da VM e cache seletivo Parquet *(validado no Colab)*.
+2. `02_02_dataset_audit.ipynb` — Auditoria completa em *chunks* das 1.468/1.517 colunas, dicionário de dados, sentinelas Freddie Mac, sobreposição de IDs e relatório de vazamentos/proxies *(validado no Colab)*.
+3. `02_03_temporal_audit.ipynb` — Extração cronológica de `Loanref`, linha do tempo de concessão/maturação de 12 meses e enquadramento nos Cenários A/B/C *(validado no Colab)*.
+4. `02_04_classical_pilot.ipynb` — Piloto clássico (`Dummy`, `LogisticRegression`, `XGBoost`) exclusivamente em `TRAIN` com limiares OOF sem vazamento *(validado no Colab)*.
+5. `02_05_quantum_feasibility.ipynb` — Piloto de Quantum Feature Maps em PennyLane (`4` e `6` qubits, `1` e `2` camadas) e controles clássicos não lineares *(validado no Colab)*.
+6. `03_protocol_validation.ipynb` — Verificação matemática da equivalência exata 1L, visibilidade de fase em `QFM_NC_2L` (`4q`, `6q`, `8q`) e benchmark real de escala em `25.000` e `50.000` contratos de `TRAIN` sem consultar `OOS`/`OOT`/`OOU` *(validado localmente em `pytest`; pendente de execução no Colab)*.
 
 ---
 

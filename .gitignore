@@ -59,10 +59,15 @@ wasm/
 !configs/**
 !tests/fixtures/**
 !results/stage02/**
+!results/stage03/**
 results/stage02/**/*.parquet
 results/stage02/**/*.sas7bdat
 results/stage02/**/*.npz
 results/stage02/**/*.zip
+results/stage03/**/*.parquet
+results/stage03/**/*.sas7bdat
+results/stage03/**/*.npz
+results/stage03/**/*.zip
 resultados_experimentos_colab/**/03_arquivos_extraidos/
 
 # Jupyter / Google Colab

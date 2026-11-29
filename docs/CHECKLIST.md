@@ -1,50 +1,61 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Controle oficial de planejamento, tarefas numeradas e estados de execução.
+Controle oficial de planejamento, tarefas numeradas e estados de execução (progresso homologado atual: **2/10 etapas**).
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
 > **Regras críticas:**
 > - Toda mudança de estado exige evidência objetiva.
 > - **Nunca marcar experimentos do Colab como `Testada` ou `Homologada` antes da execução real no Google Colab e inspeção dos artefatos gerados.**
-> - **Somente a conversa principal de planejamento científico pode homologar etapas completas (`Homologada`) e autorizar o avanço para a Etapa 03.**
+> - **Somente a conversa principal de planejamento científico pode homologar etapas completas (`Homologada`) e autorizar o avanço para a Etapa 04.**
 
 ---
 
 ## Etapa 01 — Governança Multiagente, Estrutura do Repositório e Adaptação ao Google Colab
 
-**Estado geral da Etapa 01:** `Aguardando homologação` *(documentação operacional produzida e revisada; inconsistências residuais registradas na Seção 2 de `docs/reports/STAGE_02_REPORT.md` sem presumir homologação tácita).*
+**Estado geral da Etapa 01:** `Homologada` *(conclusão reportada e aceita pela conversa principal na abertura da Etapa 03 — progresso 2/10).*
 
 | Tarefa | Descrição | Estado | Evidência / Critério de Aceite |
 |---|---|---|---|
-| **01.1** | Inicializar repositório Git local (`main`) e preservar fonte normativa integral | `Testada` | `.git` na branch `main`; [docs/DIRETRIZES.md](DIRETRIZES.md) íntegro |
-| **01.2** | Estruturar diretórios do projeto e regras de proteção no Git | `Testada` | `docs/`, `notebooks/`, `src/`, `tests/`, `configs/`, `results/stage02/` e [.gitignore](../.gitignore) validados |
-| **01.3** | Criar instruções permanentes e protocolos de colaboração entre agentes | `Aguardando homologação` | [AGENTS.md](../AGENTS.md) consolidado (incluindo diretriz de GPU `DEC-009`) |
-| **01.4** | Especificar padrão de notebooks Colab e integração GitHub/Colab no README | `Aguardando homologação` | [notebooks/README.md](../notebooks/README.md) e [README.md](../README.md) atualizados |
-| **01.5** | Adaptar o planejamento experimental ao Google Colab da conta do usuário e consolidar governança | `Aguardando homologação` | [docs/CONTEXT.md](CONTEXT.md), [docs/DECISIONS.md](DECISIONS.md) e [docs/HANDOFF.md](HANDOFF.md) |
-| **01.6** | Reconciliar especificações científicas do dataset e pilotos recebidas na Etapa 02 | `Implementada` | Especificações de `FM DataV2` (`FM12 Red`) reconciliadas em `CONTEXT.md` e `STAGE_02_REPORT.md` |
-| **01.7** | Homologar formalmente a Etapa 01 | `Pendente` | Aprovação exclusiva pela conversa principal de planejamento científico |
+| **01.1–01.7** | Repositório local/remoto, proteção `.gitignore`, `AGENTS.md`, padrão de notebooks Colab e documentos permanentes de governança | `Homologada` | Repositório [`Guibas698/QuantumCredit`](https://github.com/Guibas698/QuantumCredit) ativo, `QuantumAML` intocado e governança auditada |
 
 ---
 
 ## Etapa 02 — Auditoria do Dataset e Pilotos de Viabilidade Clássica e Quântica
 
-**Estado geral da Etapa 02:** `Aguardando homologação` *(todos os 5 notebooks foram executados e validados no Google Colab em `main@732aafa`; todos os 5 Gates `G1`–`G5` atendidos; relatório consolidado concluído para deliberação da conversa principal).*
+**Estado geral da Etapa 02:** `Homologada` *(homologada pela conversa principal com ressalvas metodológicas incorporadas integralmente na Etapa 03; resultados de `commit 732aafa` / `ae89db8` preservados sem alterações).*
 
-| Tarefa | Descrição | Estado | Evidência Atual / Critério Pendente para Promoção |
+| Tarefa | Descrição | Estado | Evidência Consolidada |
 |---|---|---|---|
-| **02.1** | Aquisição seletiva (`HTTP 206 Range`), cache de sessão e conversão Parquet (`FM12 Red`) | `Testada` | **Validada no Google Colab** (`2026-11-29T00:08:46Z`, commit `732aafa`, GPU `Tesla T4 15360 MiB` identificada, execução em CPU `453,21 s`, RSS pico `889,3 MiB`); artefatos reais salvos em [resumo_aquisicao.csv](../results/stage02/dataset/resumo_aquisicao.csv) e [arquivos_adquiridos.json](../results/stage02/dataset/arquivos_adquiridos.json). |
-| **02.2** | Auditoria em blocos das 1.517 colunas, rótulos `DFlag`, sentinelas, proxies e vazamentos | `Testada` | **Validada no Google Colab** (`2026-11-29T00:20:19Z`, commit `732aafa`, 8 vCPUs, 51 GiB RAM + `Tesla T4 15360 MiB`, `345,00 s`, RSS pico `904,9 MiB`); 0 duplicatas, 0 sobreposições entre partições, 28 colunas elegíveis confirmadas e artefatos salvos em `results/stage02/dataset/`. |
-| **02.3** | Auditoria temporal das coortes e viabilidade causal da adaptação (`Cenário A/B/C`) | `Testada` | **Validada no Google Colab** (`2026-11-29T00:45:25Z`, commit `732aafa`, `419,01 s`, RSS pico `969,7 MiB`); contagens trimestrais exatas medidas em [coortes_linha_do_tempo.csv](../results/stage02/temporal/coortes_linha_do_tempo.csv) e **Cenário B** confirmado em [TEMPORAL_AUDIT.md](TEMPORAL_AUDIT.md). |
-| **02.4** | Piloto de Machine Learning clássico (`M0` Dummy, `M1` LogReg, `M2` XGBoost) só em `TRAIN` | `Testada` | **Validada no Google Colab** (`2026-11-29T01:02:39Z`, commit `732aafa`, `97,28 s`, RSS pico `910,8 MiB`); ganho consistente sobre Dummy (`ROC-AUC` até `0,7012`, `AP` até `2,50x` Dummy) registrado em [metricas_classicas.csv](../results/stage02/classical/metricas_classicas.csv) e [curvas_pr_calibracao.png](../results/stage02/classical/curvas_pr_calibracao.png). |
-| **02.5** | Piloto de Quantum ML em PennyLane (`4` e `6` qubits, `1` e `2` camadas) + controles clássicos | `Testada` | **Validada no Google Colab** (`2026-11-29T01:05:31Z`, commit `732aafa`, PennyLane `0.45.1`, `89,12 s`, RSS pico `1.096,5 MiB`); `2.048` contratos transformados em `0,16–0,36 s` (projeção `50k < 9 s`), validação matemática `8/8` aprovada e integração documentada em [benchmark_quantico.csv](../results/stage02/quantum/benchmark_quantico.csv) e [integracao_piloto.csv](../results/stage02/quantum/integracao_piloto.csv). |
-| **02.6** | Incorporar artefatos reais do Colab em `results/stage02/`, finalizar Gates `G1`–`G5` em `STAGE_02_REPORT.md` e submeter à homologação | `Aguardando homologação` | Artefatos das 5 tarefas incorporados em `results/stage02/` e `resultados_experimentos_colab/`; relatório empírico completo publicado em [docs/reports/STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md) com parecer **`VIÁVEL COM RESSALVAS`**. |
-| **02.7** | Homologar formalmente a Etapa 02 | `Pendente` | Revisão dos resultados empíricos reais e aprovação exclusiva pela conversa principal de planejamento científico. |
+| **02.1** | Aquisição seletiva (`HTTP 206 Range`), cache de sessão e conversão Parquet (`FM12 Red`) | `Homologada` | `1.473.200` contratos, `~18,60 MiB` em Parquet, hashes `SHA-256` registrados em `results/stage02/dataset/` |
+| **02.2** | Auditoria em blocos das 1.517 colunas, rótulos `DFlag`, sentinelas, proxies e vazamentos | `Homologada` | `37.905` inadimplentes totais, `0` sobreposições de `Loanref`, `28` atributos elegíveis e exclusão de `servicer_*`/geografia |
+| **02.3** | Auditoria temporal das coortes e viabilidade causal da adaptação (**Cenário B**) | `Homologada` | `TRAIN/OOS` (2016), `OOT` (2018), `OOU` (2019→2020) auditados em [TEMPORAL_AUDIT.md](TEMPORAL_AUDIT.md) |
+| **02.4** | Piloto de Machine Learning clássico exclusivamente em `TRAIN` | `Homologada` | `LogReg 25k` (`AP=0,034801`, `AUC=0,695552`) e `enriquecido 5k` (`AP=0,036050`, `AUC=0,701153`, menor calibração) |
+| **02.5** | Piloto de Quantum ML em PennyLane (`4q`/`6q`, `1L`/`2L`) + controles não lineares | `Homologada` | `2.048` exemplos em `0,159–0,357 s`; controle `RBF` superior em amostra pequena (`25` pos.), sem alegação de vantagem quântica |
+| **02.6–02.7** | Relatório consolidado e homologação com ressalvas pela conversa principal | `Homologada` | [STAGE_02_REPORT.md](reports/STAGE_02_REPORT.md) e [PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md](reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md) |
 
 ---
 
-## Etapas Posteriores *(Não Iniciadas — Vedado Iniciar Automaticamente)*
+## Etapa 03 — Consolidação do Protocolo Científico e Experimental
+
+**Estado geral da Etapa 03:** `Em andamento` *(formulação matemática, revisão bibliográfica, código modular sem vazamento, `24/24` testes locais `pytest`, configuração JSON e protocolo completo concluídos; **aguardando execução real de `notebooks/03_protocol_validation.ipynb` no Google Colab para medir os tempos reais em `25k` e `50k` contratos antes da homologação**).*
+
+| Tarefa | Descrição | Estado | Evidência Atual / Critério Pendente |
+|---|---|---|---|
+| **03.1** | Refinamento da contribuição científica e codificação angular adaptativa (`E0`, `E1`, `E2`, `E3`) | `Testada` | `AdaptiveAngularEncoder` em [src/stage03.py](../src/stage03.py) + análise de saturação e perda de nível financeiro validada em `pytest` |
+| **03.2** | Demonstração da equivalência clássica exata do circuito 1L e arquitetura não comutativa `QFM_NC_2L` sem fases `RZ` invisíveis | `Testada` | Prova algébrica em [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) + teste numérico ($\varepsilon < 10^{-15}$) e sensibilidade por componente aprovados em `tests/test_stage03_protocol.py` |
+| **03.3** | Matriz fatorial $2 \times 2$ (`M1`–`M4`) e baselines/controles justificados (`R0`–`R7`) | `Implementada` | Especificada na Seção 6 de [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) e implementada em `build_leakfree_feature_pipeline` |
+| **03.4** | Estratégia de amostragem (`25k`/`50k` naturais), correção de *prior* e pipeline CV sem vazamento | `Testada` | Isolamento intra-fold comprovado por perturbação adversarial em `test_fold_wise_pipeline_zero_cv_leakage` (`pytest`) |
+| **03.5** | Protocolo temporal explícito (`OOS` retrospectivo, `OOT 2018Q2–Q4` prospectivo conservador, `2018Q1` sensibilidade, `OOU` e atualização defasada `2018Q1 → 2019Q3–Q4`) | `Implementada` | Cronologia, janelas $\mathcal{H}_{<t}$ e divulgação de exposição descritiva consolidadas nas Seções 8 e 9 de [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) |
+| **03.6** | Métricas co-primárias (`AP`, `Brier`), calibração (`Intercept`, `Slope`, `BSS`) e bootstrap pareado estratificado/blocos | `Testada` | Funções estatísticas implementadas em [src/stage03.py](../src/stage03.py) e validadas em `test_prior_correction_calibration_and_bootstrap` |
+| **03.7** | Verificação de escala no Google Colab (`25k` e `50k` reais de `TRAIN`, sem consultar `OOS`/`OOT`/`OOU`) | `Implementada` | Notebook [03_protocol_validation.ipynb](../notebooks/03_protocol_validation.ipynb) criado, validado estruturalmente (`pytest`) e listado no `README.md`. **Pendente:** executar no Google Colab e incorporar `benchmark_escala_25k_50k.csv`. |
+| **03.8** | Consolidação documental e configuração versionável do protocolo | `Aguardando homologação` | [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), [RESEARCH.md](RESEARCH.md), [stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), `DECISIONS.md` e `HANDOFF.md` atualizados |
+| **03.9** | Homologar e congelar formalmente o protocolo experimental da Etapa 03 | `Pendente` | Aprovação exclusiva pela conversa principal após recebimento do benchmark real `03.7` no Colab |
+
+---
+
+## Etapas 04 a 10 *(Não Iniciadas — Vedado Iniciar Automaticamente)*
 
 | Etapa | Escopo Previsto | Estado | Pré-requisito de Desbloqueio |
 |---|---|---|---|
-| **Etapa 03 e seguintes** | Consolidação metodológica definitiva, experimentos completos em `OOS`/`OOT`/`OOU` e arquitetura adaptativa | `Pendente` | Execução no Colab e homologação formal da Etapa 02 + autorização expressa da conversa principal |
+| **Etapa 04 e seguintes** | Execução dos experimentos congelados, ablações, análises estatísticas definitivas e síntese científica | `Pendente` | Execução de `03.7` no Colab + homologação formal e congelamento do protocolo pela conversa principal |
