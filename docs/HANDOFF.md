@@ -4,7 +4,7 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
 
 - **1. Data da última atualização:** 2026-11-28 (22:12 BRT / UTC-3)
 - **2. Agente responsável pela última execução:** Google Antigravity
-- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Último commit publicado: `732aafa` (`732aafacb82cafbe95476cedcdd348e1226dfc76`, usado na execução dos 5 notebooks no Colab). Repositório `Guibas698/QuantumAML` preservado intacto.
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Commit de consolidação empírica da Etapa 02: `ae89db8` (notebooks executados no Colab sobre `732aafa`). Repositório `Guibas698/QuantumAML` preservado intacto.
 - **4. Etapa e tarefa atuais:** **Etapa 02 concluída e em `Aguardando homologação`** — Tarefas **`02.1` a `02.5` `Testada` (todas as 5 validadas no Google Colab; Gates `G1`–`G5` = `Atendido`)**; Tarefa `02.6` **`Aguardando homologação`**; Tarefa `02.7` `Pendente` de aprovação pela conversa principal. **Etapa 03 não iniciada.**
 - **5. Objetivo da tarefa:** Executar todas as atividades locais autorizadas e viáveis da Etapa 02 (auditoria de acessibilidade, esquema, vazamentos e cronologia temporal do `FM DataV2` / `FM12 Red`, código modular, testes matemáticos/unitários leves e os 5 notebooks executáveis no Google Colab) sem baixar grandes datasets localmente nem inventar resultados empíricos.
 - **6. Atividades concluídas:**
@@ -51,4 +51,4 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
 - **17. Critérios de aceite ainda pendentes:**
   - Homologação formal das Etapas 01 e 02 pela conversa principal de planejamento científico.
 - **18. Alterações locais não commitadas:**
-  - Resultados reais das Tarefas `02.1`–`02.5` em `results/stage02/` e `resultados_experimentos_colab/` (lembrando que `.zip` e `.npz` são ignorados pelo `.gitignore` para manter o Git leve) e atualizações finais em `README.md`, `docs/CHECKLIST.md`, `docs/TEMPORAL_AUDIT.md`, `docs/reports/STAGE_02_REPORT.md` e `docs/HANDOFF.md`, prontos para commit caso autorizado pelo usuário.
+  - Nenhuma alteração rastreável pendente: árvore de trabalho local limpa e 100% sincronizada com `origin/main` (`https://github.com/Guibas698/QuantumCredit`). *(Os arquivos `.zip` e `.npz` permanecem preservados localmente e ignorados pelo `.gitignore`.)*
