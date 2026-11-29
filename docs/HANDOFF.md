@@ -2,10 +2,10 @@
 
 Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Google Antigravity** e demais agentes.
 
-- **1. Data da última atualização:** 2026-11-28 (22:55 BRT / UTC-3)
+- **1. Data da última atualização:** 2026-11-28 (23:25 BRT / UTC-3)
 - **2. Agente responsável pela última execução:** Google Antigravity
-- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Commit publicado da Etapa 03: `01fc2cd` (seguido por este sync de handoff). Repositório `Guibas698/QuantumAML` preservado intacto.
-- **4. Etapa e tarefa atuais:** **Etapa 03 (`Consolidação do protocolo científico e experimental`)** — Tarefas `03.1` a `03.6` e `03.8` implementadas e testadas localmente (`24/24` testes aprovados em `pytest`); Tarefa **`03.7` (`notebooks/03_protocol_validation.ipynb`) `Implementada` localmente e aguardando execução real de escala (`25k` e `50k` de `TRAIN`) no Google Colab**. **Etapa 04 não iniciada.** *(Etapas 01 e 02 homologadas pela conversa principal — progresso 2/10).*
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Notebook `03_protocol_validation.ipynb` executado no Colab sobre `70f5e6a` (`70f5e6a553c4962f51f6113a46ce097a52a8fdeb`), com resultados incorporados e sincronizados em `origin/main`. Repositório `Guibas698/QuantumAML` preservado intacto.
+- **4. Etapa e tarefa atuais:** **Etapa 03 concluída e em `Aguardando homologação`** — Tarefas **`03.1` a `03.8` concluídas (incluindo `03.7` validada no Google Colab sobre `25k`, `50k` e `191.072` contratos reais de `TRAIN`)**; Tarefa `03.9` `Pendente` de homologação/congelamento pela conversa principal. **Etapa 04 não iniciada.** *(Etapas 01 e 02 homologadas — progresso reportado 2/10).*
 - **5. Objetivo da tarefa:** Consolidar o protocolo científico e experimental definitivo do `QuantumCredit` (codificação angular adaptativa causal suavizada, demonstração algébrica/numérica da equivalência clássica do circuito de 1 camada, proposição da arquitetura não comutativa `QFM_NC_2L` sem fases invisíveis, matriz fatorial `M1`–`M4` + controles `R0`–`R7`, correção do pipeline CV, protocolo temporal conservador, métricas/inferência pareada e notebook `03_protocol_validation.ipynb` para benchmark de escala em `25k` e `50k` contratos de `TRAIN`).
 - **6. Atividades concluídas:**
   - Protocolo de início de sessão executado e verificação de integridade dos artefatos da Etapa 02 (mantidos 100% inalterados).
@@ -16,7 +16,7 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
   - Criação da configuração versionável [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), do protocolo completo de 16 seções [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), do notebook [notebooks/03_protocol_validation.ipynb](../notebooks/03_protocol_validation.ipynb) e da suíte [tests/test_stage03_protocol.py](../tests/test_stage03_protocol.py) (`24/24` testes aprovados).
   - Atualização de `README.md` (com botão `Open in Colab` para `03_protocol_validation.ipynb`), `notebooks/README.md`, `docs/DECISIONS.md` (`DEC-015`–`DEC-019`), `docs/CHECKLIST.md` e deste `HANDOFF.md`.
 - **7. Atividades parcialmente concluídas:**
-  - Tarefa `03.7` (`Verificação de escala no Colab`): o notebook `notebooks/03_protocol_validation.ipynb` está pronto, autocontido e verificado por `SHA-256`, restando executá-lo na conta Google Colab do usuário para obter os tempos e memória efetivamente medidos em `25.000` e `50.000` exemplos reais de `TRAIN`.
+  - Nenhuma pendência técnica ou experimental na Etapa 03 (`03.7` executada no Colab e incorporada). Resta apenas a homologação e congelamento formal do protocolo pela conversa principal (`03.9`).
 - **8. Arquivos criados ou modificados:**
   - *Inalterados (preservação estrita da Etapa 02):* `src/stage02.py`, `configs/fm12_red_v3.json`, `notebooks/02_01_*.ipynb` .. `02_05_*.ipynb`, `results/stage02/**`, `docs/TEMPORAL_AUDIT.md`, `docs/reports/STAGE_02_REPORT.md`, `docs/reports/PARECER_CIENTIFICO_ORIENTADOR_ETAPA_02.md`.
   - *Criados na Etapa 03:* `src/stage03.py`, `configs/stage03_experimental_protocol.json`, `notebooks/03_protocol_validation.ipynb`, `tests/test_stage03_protocol.py`, `docs/RESEARCH.md`, `docs/EXPERIMENTAL_PROTOCOL.md`, `results/stage03/protocol_validation/.gitkeep`.
@@ -29,22 +29,23 @@ Registro obrigatório para continuidade auditável entre **OpenAI Codex**, **Goo
 - **10. Testes realizados:**
   - `24/24` testes automatizados aprovados em `pytest` (`5` em `test_notebooks_structure.py`, `10` em `test_stage02_unit.py` e `9` em `test_stage03_protocol.py`), cobrindo equivalência exata 1L (`4q`/`6q`), sensibilidade de componentes e visibilidade de fase `RZ` (`4q`/`6q`/`8q`), limites de `AdaptiveAngularEncoder`, ausência de vazamento entre folds de CV, correção de *prior* Bayes/Elkan, calibração, bootstrap pareado e isolamento de `03_protocol_validation.ipynb`.
 - **11. Resultados efetivamente obtidos:**
-  - Equivalência numérica exata do circuito 1L confirmada localmente ($\max|\Delta| = 5,55 \times 10^{-16}$ em `4q` e $6,66 \times 10^{-16}$ em `6q`).
-  - Sensibilidade não nula de todas as camadas de `QFM_NC_2L` confirmada localmente (`6q`: posto `11/11`, correlação máx. `0,573`, sensibilidade de sinal `0,976`, impacto de `RZ = 0,645`, impacto de emaranhamento `CNOT = 1,297`).
-  - **Tempos reais em `25.000` e `50.000` contratos de `TRAIN` ainda NÃO medidos (aguardam execução de `notebooks/03_protocol_validation.ipynb` no Google Colab).**
+  - **Equivalência clássica exata do circuito 1L validada no Google Colab (`1.024` contratos reais de `TRAIN`, PennyLane `0.45.1`):** erro absoluto máximo $\max|\Delta| = 6,66 \times 10^{-16}$ em `4q` e `6q`.
+  - **Sensibilidade de `QFM_NC_2L` validada no Google Colab em dados reais:** equivalência PennyLane vs NumPy $\le 2,22 \times 10^{-16}$; em `6q` (11 saídas, `72,46%` da variância PCA), correlação máxima entre observáveis caiu para **`0,4865`** (contra `0,922` na Etapa 02), com visibilidade comprovada de `RZ` (`0,6880`), `CNOT` (`1,7071`) e sinal (`1,0078`).
+  - **Benchmark REAL de escala medido diretamente no Google Colab (`2026-11-29T02:09:45Z`, `main@70f5e6a`, exclusivo em `TRAIN`):**
+    - `QFM_NC_2L` `4q`: `25k` = **`1,0048 s`** | `50k` = **`1,8559 s`**
+    - `QFM_NC_2L` `6q` *(principal)*: `25k` = **`1,8503 s`** | `50k` = **`3,7108 s`** | **`191.072` (dev completo) = `14,1952 s`** (RSS pico `940,2 MiB`)
+    - `QFM_NC_2L` `8q`: `25k` = **`5,1408 s`** | `50k` = **`10,1741 s`** (descartado da grade principal por custo `2,74x` maior, maior correlação `0,6706` e menor variância média `0,0479`).
 - **12. Localização dos artefatos:**
   - Protocolo e pesquisa: [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), [docs/RESEARCH.md](RESEARCH.md), [configs/stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json).
-  - Código e testes: [src/stage03.py](../src/stage03.py), [tests/test_stage03_protocol.py](../tests/test_stage03_protocol.py).
-  - Notebook Colab: [notebooks/03_protocol_validation.ipynb](../notebooks/03_protocol_validation.ipynb).
-  - Destino dos resultados de escala retornados do Colab: `results/stage03/protocol_validation/`.
+  - Resultados de escala da Etapa 03: `results/stage03/protocol_validation/` e pasta amigável `resultados_experimentos_colab/03_07_validacao_escala_protocolo_25k_50k/`.
 - **13. Experimentos pendentes no Colab:**
-  1. `notebooks/03_protocol_validation.ipynb` *(benchmark limitado de escala em `25.000` e `50.000` contratos reais de `TRAIN`, sem tocar em `OOS`, `OOT` ou `OOU`).*
+  - **Nenhum** na Etapa 03 (`6/6` notebooks existentes no repositório já foram executados e validados no Google Colab).
 - **14. Erros conhecidos:**
   - Nenhum erro conhecido.
 - **15. Bloqueadores:**
-  - **B-01 (Medição de escala no Colab — `03.7`):** Aguardando execução pelo usuário de `notebooks/03_protocol_validation.ipynb` no Google Colab (botão `Open in Colab` já ativo em `Guibas698/QuantumCredit`) e retorno de `quantumcredit_stage03_protocol_validation.zip`.
+  - Nenhum bloqueador técnico. A Etapa 04 aguarda apenas a homologação e congelamento formal do protocolo pela conversa principal.
 - **16. Próxima ação autorizada:**
-  - Receber o arquivo `quantumcredit_stage03_protocol_validation.zip` gerado no Colab, extrair em `results/stage03/protocol_validation/` (e em `resultados_experimentos_colab/`), promover `03.7` para `Testada` com os tempos reais medidos de `25k`/`50k` e aguardar homologação formal da conversa principal antes de iniciar a Etapa 04.
+  - Submeter o fechamento empírico da Etapa 03 e [docs/EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) à conversa principal para homologação (3/10) e autorização de início da Etapa 04.
 - **17. Critérios de aceite ainda pendentes:**
   - Execução no Google Colab de `notebooks/03_protocol_validation.ipynb` com registro dos tempos reais medidos em `25k` e `50k` contratos de `TRAIN`.
   - Homologação e congelamento formal do protocolo pela conversa principal de planejamento científico.

@@ -1,0 +1,329 @@
+{
+  "etapa_tarefa": "03_07_protocol_scale_validation",
+  "revisao_codigo": "main@70f5e6a553c4962f51f6113a46ce097a52a8fdeb",
+  "sha256_stage03_py": "21389c572f5179312c93697f5f9a29d7435b6f54e77eb5db7fefb936e0a80623",
+  "semente_global": 202603,
+  "particoes_acessadas": [
+    "TRAIN (exclusivamente; OOS, OOT e OOU não carregados nem avaliados)"
+  ],
+  "experimentos_preditivos_definitivos_executados": false,
+  "ambiente": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_logicos": 8,
+    "ram_total_mib": 52214.04,
+    "ram_disponivel_mib": 50470.88,
+    "disco_total_gib": 235.68,
+    "disco_livre_gib": 235.3,
+    "gpus_alocadas": [
+      {
+        "modelo": "Tesla T4",
+        "vram_total": "15360 MiB",
+        "driver": "580.82.07"
+      }
+    ],
+    "dispositivo_efetivamente_utilizado": "CPU",
+    "backend_utilizado": "PennyLane default.qubit analytical statevector (CPU)",
+    "bibliotecas": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "xgboost": "3.4.1",
+      "pennylane": "0.45.1",
+      "matplotlib": "3.10.0",
+      "psutil": "5.9.5",
+      "requests": "2.32.4"
+    },
+    "dataset_doi": "10.17632/bzr2rxttvz.3",
+    "artigo_doi": "10.1016/j.dib.2024.110262",
+    "artigo_pmcid": "PMC11220865"
+  },
+  "custo_total_execucao": {
+    "segundos": 123.9737,
+    "rss_inicio_mib": 432.96,
+    "rss_pico_mib": 1096.64,
+    "rss_delta_pico_mib": 663.68
+  },
+  "equivalencia_classica_1L": [
+    {
+      "qubits": 4,
+      "amostras_verificadas": 1024,
+      "erro_absoluto_maximo_circuito_vs_formula": 6.661338147750939e-16,
+      "simetria_par_cega_a_sinal_max_diff": 0.0,
+      "equivalencia_exata_confirmada": true,
+      "backend_testado": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "qubits": 6,
+      "amostras_verificadas": 1024,
+      "erro_absoluto_maximo_circuito_vs_formula": 6.661338147750939e-16,
+      "simetria_par_cega_a_sinal_max_diff": 0.0,
+      "equivalencia_exata_confirmada": true,
+      "backend_testado": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    }
+  ],
+  "sensibilidade_qfm_nc": [
+    {
+      "qubits": 4,
+      "dimensao_saida": 7,
+      "posto_centrado": 7,
+      "correlacao_abs_max": 0.559886,
+      "variancia_media_observaveis": 0.083134,
+      "erro_max_pennylane_vs_numpy": 1.1102230246251565e-16,
+      "sensibilidade_sinal_theta_vs_menos_theta_l2": 1.018916,
+      "impacto_emaranhamento_cnot_l2": 1.34391,
+      "impacto_bias_pi4_l2": 0.76849,
+      "impacto_fase_rz_l2": 0.644886,
+      "impacto_misturador_rx_l2": 1.377277,
+      "pca_explained_variance_ratio": 0.571061
+    },
+    {
+      "qubits": 6,
+      "dimensao_saida": 11,
+      "posto_centrado": 11,
+      "correlacao_abs_max": 0.486478,
+      "variancia_media_observaveis": 0.056799,
+      "erro_max_pennylane_vs_numpy": 2.220446049250313e-16,
+      "sensibilidade_sinal_theta_vs_menos_theta_l2": 1.007841,
+      "impacto_emaranhamento_cnot_l2": 1.707137,
+      "impacto_bias_pi4_l2": 0.854609,
+      "impacto_fase_rz_l2": 0.688047,
+      "impacto_misturador_rx_l2": 1.34893,
+      "pca_explained_variance_ratio": 0.724593
+    },
+    {
+      "qubits": 8,
+      "dimensao_saida": 15,
+      "posto_centrado": 15,
+      "correlacao_abs_max": 0.6706,
+      "variancia_media_observaveis": 0.04873,
+      "erro_max_pennylane_vs_numpy": 1.1102230246251565e-16,
+      "sensibilidade_sinal_theta_vs_menos_theta_l2": 1.116024,
+      "impacto_emaranhamento_cnot_l2": 2.006155,
+      "impacto_bias_pi4_l2": 1.015554,
+      "impacto_fase_rz_l2": 0.813184,
+      "impacto_misturador_rx_l2": 1.417295,
+      "pca_explained_variance_ratio": 0.814328
+    }
+  ],
+  "diagnostico_saturacao": [
+    {
+      "qubits": 4,
+      "modo": "static",
+      "alpha": 0.0,
+      "deslocamento_medio_observaveis_l2_vs_estatico": 0.0,
+      "frac_abs_theta_gt_2rad": 0.103892,
+      "frac_abs_z_gt_2sigma": 0.041375,
+      "gradiente_angular_medio": 1.337579,
+      "theta_abs_p95": 2.174282
+    },
+    {
+      "qubits": 4,
+      "modo": "causal_damped",
+      "alpha": 0.5,
+      "deslocamento_medio_observaveis_l2_vs_estatico": 0.189309,
+      "frac_abs_theta_gt_2rad": 0.105879,
+      "frac_abs_z_gt_2sigma": 0.040371,
+      "gradiente_angular_medio": 1.335617,
+      "theta_abs_p95": 2.171364
+    },
+    {
+      "qubits": 4,
+      "modo": "causal_full",
+      "alpha": 1.0,
+      "deslocamento_medio_observaveis_l2_vs_estatico": 0.37268,
+      "frac_abs_theta_gt_2rad": 0.110462,
+      "frac_abs_z_gt_2sigma": 0.040795,
+      "gradiente_angular_medio": 1.329245,
+      "theta_abs_p95": 2.173339
+    },
+    {
+      "qubits": 6,
+      "modo": "static",
+      "alpha": 0.0,
+      "deslocamento_medio_observaveis_l2_vs_estatico": 0.0,
+      "frac_abs_theta_gt_2rad": 0.097174,
+      "frac_abs_z_gt_2sigma": 0.038674,
+      "gradiente_angular_medio": 1.360643,
+      "theta_abs_p95": 2.159074
+    },
+    {
+      "qubits": 6,
+      "modo": "causal_damped",
+      "alpha": 0.5,
+      "deslocamento_medio_observaveis_l2_vs_estatico": 0.17301,
+      "frac_abs_theta_gt_2rad": 0.099914,
+      "frac_abs_z_gt_2sigma": 0.038414,
+      "gradiente_angular_medio": 1.356428,
+      "theta_abs_p95": 2.159635
+    },
+    {
+      "qubits": 6,
+      "modo": "causal_full",
+      "alpha": 1.0,
+      "deslocamento_medio_observaveis_l2_vs_estatico": 0.341031,
+      "frac_abs_theta_gt_2rad": 0.104389,
+      "frac_abs_z_gt_2sigma": 0.039241,
+      "gradiente_angular_medio": 1.349116,
+      "theta_abs_p95": 2.164857
+    }
+  ],
+  "benchmark_escala": [
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 4,
+      "exemplos_reais_train_medidos": 25000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 7,
+      "portas_totais": 20,
+      "tempo_total_s": 1.0048,
+      "tempo_por_1000_exemplos_s": 0.0402,
+      "rss_pico_mib": 905.75,
+      "variancia_media_observaveis": 0.08283,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 4,
+      "exemplos_reais_train_medidos": 50000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 7,
+      "portas_totais": 20,
+      "tempo_total_s": 1.8559,
+      "tempo_por_1000_exemplos_s": 0.0371,
+      "rss_pico_mib": 911.22,
+      "variancia_media_observaveis": 0.082557,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_1L_Legacy",
+      "qubits": 4,
+      "exemplos_reais_train_medidos": 25000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 7,
+      "portas_totais": 7,
+      "tempo_total_s": 0.5862,
+      "tempo_por_1000_exemplos_s": 0.0234,
+      "rss_pico_mib": 911.3,
+      "variancia_media_observaveis": 0.19329,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_1L_Legacy",
+      "qubits": 4,
+      "exemplos_reais_train_medidos": 50000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 7,
+      "portas_totais": 7,
+      "tempo_total_s": 1.1568,
+      "tempo_por_1000_exemplos_s": 0.0231,
+      "rss_pico_mib": 911.34,
+      "variancia_media_observaveis": 0.192851,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 6,
+      "exemplos_reais_train_medidos": 25000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 11,
+      "portas_totais": 30,
+      "tempo_total_s": 1.8503,
+      "tempo_por_1000_exemplos_s": 0.074,
+      "rss_pico_mib": 911.55,
+      "variancia_media_observaveis": 0.055399,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 6,
+      "exemplos_reais_train_medidos": 50000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 11,
+      "portas_totais": 30,
+      "tempo_total_s": 3.7108,
+      "tempo_por_1000_exemplos_s": 0.0742,
+      "rss_pico_mib": 911.69,
+      "variancia_media_observaveis": 0.055278,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 6,
+      "exemplos_reais_train_medidos": 191072,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB_DEV_COMPLETO",
+      "dimensao_saida": 11,
+      "portas_totais": 30,
+      "tempo_total_s": 14.1952,
+      "tempo_por_1000_exemplos_s": 0.0743,
+      "rss_pico_mib": 940.16,
+      "variancia_media_observaveis": 0.055642,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_1L_Legacy",
+      "qubits": 6,
+      "exemplos_reais_train_medidos": 25000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 11,
+      "portas_totais": 11,
+      "tempo_total_s": 1.1846,
+      "tempo_por_1000_exemplos_s": 0.0474,
+      "rss_pico_mib": 956.21,
+      "variancia_media_observaveis": 0.172248,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_1L_Legacy",
+      "qubits": 6,
+      "exemplos_reais_train_medidos": 50000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 11,
+      "portas_totais": 11,
+      "tempo_total_s": 2.3058,
+      "tempo_por_1000_exemplos_s": 0.0461,
+      "rss_pico_mib": 956.21,
+      "variancia_media_observaveis": 0.17187,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 8,
+      "exemplos_reais_train_medidos": 25000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 15,
+      "portas_totais": 40,
+      "tempo_total_s": 5.1408,
+      "tempo_por_1000_exemplos_s": 0.2056,
+      "rss_pico_mib": 956.32,
+      "variancia_media_observaveis": 0.047986,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    },
+    {
+      "arquitetura": "QFM_NC_2L",
+      "qubits": 8,
+      "exemplos_reais_train_medidos": 50000,
+      "tipo_medida": "MEDIDO_DIRETAMENTE_NO_COLAB",
+      "dimensao_saida": 15,
+      "portas_totais": 40,
+      "tempo_total_s": 10.1741,
+      "tempo_por_1000_exemplos_s": 0.2035,
+      "rss_pico_mib": 956.49,
+      "variancia_media_observaveis": 0.047926,
+      "colunas_constantes": 0,
+      "backend": "PennyLane 0.45.1 (default.qubit CPU statevector analítico)"
+    }
+  ],
+  "timestamp_utc": "2026-11-29T02:09:45Z"
+}

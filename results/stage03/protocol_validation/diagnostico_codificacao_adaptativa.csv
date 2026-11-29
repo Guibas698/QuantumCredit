@@ -1,0 +1,7 @@
+qubits,modo,alpha,deslocamento_medio_observaveis_l2_vs_estatico,frac_abs_theta_gt_2rad,frac_abs_z_gt_2sigma,gradiente_angular_medio,theta_abs_p95
+4,static,0.0,0.0,0.103892,0.041375,1.337579,2.174282
+4,causal_damped,0.5,0.189309,0.105879,0.040371,1.335617,2.171364
+4,causal_full,1.0,0.37268,0.110462,0.040795,1.329245,2.173339
+6,static,0.0,0.0,0.097174,0.038674,1.360643,2.159074
+6,causal_damped,0.5,0.17301,0.099914,0.038414,1.356428,2.159635
+6,causal_full,1.0,0.341031,0.104389,0.039241,1.349116,2.164857

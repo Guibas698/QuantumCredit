@@ -80,7 +80,7 @@ Projetada para superar as duas falhas estruturais do circuito de 1 camada (cegue
 5. **2º Anel Deslocado de Emaranhamento:** $\prod_{i=0}^{n-1} \text{CNOT}_{(i+1)\bmod n,\, (i+2)\bmod n}$.
 6. **Observáveis Comutativos ($2n - 1$):** $\phi_{\text{NC}}(\theta) = (\langle Z_0\rangle, \dots, \langle Z_{n-1}\rangle, \langle Z_0 Z_1\rangle, \dots, \langle Z_{n-2} Z_{n-1}\rangle) \in [-1, 1]^{2n-1}$.
 
-- **Prioridade de largura:** `4 qubits` (7 observáveis, 20 portas) e **`6 qubits` (11 observáveis, 30 portas — recomendada como principal por reter ~72,3% da variância PCA com correlação máxima reduzida para `0,573`)**. `8 qubits` (15 observáveis, 40 portas) é testado exclusivamente no benchmark `03.7` e só será incluído se mantiver custo em 50k `< 30 s` e ausência de concentração de variância.
+- **Prioridade de largura (validada empiricamente em `03.7`):** **`6 qubits` (11 observáveis, 30 portas — arquitetura principal: retém `72,46%` da variância PCA, atinge a menor correlação máxima entre observáveis em dados reais `0,4865` e transforma `50.000` contratos em `3,71 s`)** e **`4 qubits` (7 observáveis, 20 portas — ablação compacta: `1,86 s` para `50.000` contratos)**. A arquitetura de **`8 qubits`** (15 observáveis, 40 portas), testada no benchmark `03.7`, não será expandida na matriz fatorial principal porque elevou o tempo em `2,74×` (`10,17 s` em `50k`), aumentou a colinearidade máxima entre observáveis (`0,6706` vs. `0,4865` em `6q`) e reduziu a variância média dos observáveis (`0,0479` vs. `0,0553` em `6q` e `0,0826` em `4q`, sinalizando início de concentração no espaço de Hilbert).
 
 ---
 
@@ -214,8 +214,22 @@ Resultados nulos ou negativos são previstos e serão reportados integralmente s
 
 ---
 
-## 16. Orçamento Computacional no Google Colab
+## 16. Orçamento Computacional e Benchmark Real de Escala no Google Colab (`03.7`)
 
-- **Armazenamento:** `~193,5 MiB` (`.sas7bdat` brutos em cache temporário) + `~18,6 MiB` (`.parquet` core das 4 partições).
-- **Memória RAM:** Pico esperado `< 1,5 GiB` (compatível com qualquer instância gratuita de `12,7 GiB` da conta Colab do usuário).
-- **Tempo estimado da validação de escala (`03.7` — `notebooks/03_protocol_validation.ipynb`):** `< 3 minutos` no total (aquisição seletiva apenas de `TRAIN` `7,7 MiB` + benchmark real em `25.000` e `50.000` contratos nas arquiteturas `4q`, `6q` e `8q`).
+Executado e validado no Google Colab da conta do usuário em `2026-11-29T02:09:45Z` (`main@70f5e6a`, PennyLane `0.45.1` CPU statevector analítico, semente `202603`, exclusivamente sobre `TRAIN` — ver [benchmark_escala_25k_50k.csv](../results/stage03/protocol_validation/benchmark_escala_25k_50k.csv) e [benchmark_escala_stage03.png](../results/stage03/protocol_validation/benchmark_escala_stage03.png)):
+
+| Arquitetura | Qubits | Portas | Saídas | Contratos Reais Medidos (`TRAIN`) | Tempo Medido (s) | Custo / 1.000 Ex. (s) | RSS Pico (MiB) | Variância Média Observáveis | Colunas Constantes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `QFM_1L_Legacy` | 4 | 7 | 7 | 25.000 | 0,5862 | 0,0234 | 911,3 | 0,1933 | 0 |
+| `QFM_1L_Legacy` | 4 | 7 | 7 | 50.000 | 1,1568 | 0,0231 | 911,3 | 0,1929 | 0 |
+| `QFM_NC_2L` | **4** | 20 | 7 | **25.000** | **1,0048** | 0,0402 | 905,8 | 0,0828 | 0 |
+| `QFM_NC_2L` | **4** | 20 | 7 | **50.000** | **1,8559** | 0,0371 | 911,2 | 0,0826 | 0 |
+| `QFM_1L_Legacy` | 6 | 11 | 11 | 25.000 | 1,1846 | 0,0474 | 956,2 | 0,1722 | 0 |
+| `QFM_1L_Legacy` | 6 | 11 | 11 | 50.000 | 2,3058 | 0,0461 | 956,2 | 0,1719 | 0 |
+| `QFM_NC_2L` | **6** | 30 | 11 | **25.000** | **1,8503** | 0,0740 | 911,6 | 0,0554 | 0 |
+| `QFM_NC_2L` | **6** | 30 | 11 | **50.000** | **3,7108** | 0,0742 | 911,7 | 0,0553 | 0 |
+| `QFM_NC_2L` | **6** | 30 | 11 | **191.072 *(dev completo)*** | **14,1952** | 0,0743 | **940,2** | 0,0556 | 0 |
+| `QFM_NC_2L` | 8 | 40 | 15 | 25.000 | 5,1408 | 0,2056 | 956,3 | 0,0480 | 0 |
+| `QFM_NC_2L` | 8 | 40 | 15 | 50.000 | 10,1741 | 0,2035 | 956,5 | 0,0479 | 0 |
+
+- **Conclusão operacional para a Etapa 04:** Como a transformação de todos os `191.072` contratos de desenvolvimento de `TRAIN` em `6 qubits` levou apenas **`14,20 segundos`** com pico de RAM inferior a **`1 GiB`**, o protocolo definitivo poderá avaliar tanto as curvas de `25.000` e `50.000` contratos quanto o **conjunto `TRAIN` integral (`263.029` contratos)** sem risco de timeout no Google Colab.

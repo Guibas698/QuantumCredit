@@ -11,7 +11,7 @@ Todo experimento computacionalmente relevante do **QuantumCredit** deve possuir 
 3. `02_03_temporal_audit.ipynb` — Extração cronológica de `Loanref`, linha do tempo de concessão/maturação de 12 meses e enquadramento nos Cenários A/B/C *(validado no Colab)*.
 4. `02_04_classical_pilot.ipynb` — Piloto clássico (`Dummy`, `LogisticRegression`, `XGBoost`) exclusivamente em `TRAIN` com limiares OOF sem vazamento *(validado no Colab)*.
 5. `02_05_quantum_feasibility.ipynb` — Piloto de Quantum Feature Maps em PennyLane (`4` e `6` qubits, `1` e `2` camadas) e controles clássicos não lineares *(validado no Colab)*.
-6. `03_protocol_validation.ipynb` — Verificação matemática da equivalência exata 1L, visibilidade de fase em `QFM_NC_2L` (`4q`, `6q`, `8q`) e benchmark real de escala em `25.000` e `50.000` contratos de `TRAIN` sem consultar `OOS`/`OOT`/`OOU` *(validado localmente em `pytest`; pendente de execução no Colab)*.
+6. `03_protocol_validation.ipynb` — Verificação matemática da equivalência exata 1L, visibilidade de fase em `QFM_NC_2L` (`4q`, `6q`, `8q`) e benchmark real de escala em `25.000`, `50.000` e `191.072` contratos de `TRAIN` sem consultar `OOS`/`OOT`/`OOU` *(validado no Colab em `70f5e6a`)*.
 
 ---
 

@@ -38,7 +38,7 @@ Controle oficial de planejamento, tarefas numeradas e estados de execução (pro
 
 ## Etapa 03 — Consolidação do Protocolo Científico e Experimental
 
-**Estado geral da Etapa 03:** `Em andamento` *(formulação matemática, revisão bibliográfica, código modular sem vazamento, `24/24` testes locais `pytest`, configuração JSON e protocolo completo concluídos; **aguardando execução real de `notebooks/03_protocol_validation.ipynb` no Google Colab para medir os tempos reais em `25k` e `50k` contratos antes da homologação**).*
+**Estado geral da Etapa 03:** `Aguardando homologação` *(todas as tarefas `03.1` a `03.8` implementadas e testadas, incluindo medição empírica real de escala em `25k`, `50k` e `191.072` contratos no Google Colab em `main@70f5e6a`; protocolo completo pronto para congelamento formal pela conversa principal).*
 
 | Tarefa | Descrição | Estado | Evidência Atual / Critério Pendente |
 |---|---|---|---|
@@ -48,9 +48,9 @@ Controle oficial de planejamento, tarefas numeradas e estados de execução (pro
 | **03.4** | Estratégia de amostragem (`25k`/`50k` naturais), correção de *prior* e pipeline CV sem vazamento | `Testada` | Isolamento intra-fold comprovado por perturbação adversarial em `test_fold_wise_pipeline_zero_cv_leakage` (`pytest`) |
 | **03.5** | Protocolo temporal explícito (`OOS` retrospectivo, `OOT 2018Q2–Q4` prospectivo conservador, `2018Q1` sensibilidade, `OOU` e atualização defasada `2018Q1 → 2019Q3–Q4`) | `Implementada` | Cronologia, janelas $\mathcal{H}_{<t}$ e divulgação de exposição descritiva consolidadas nas Seções 8 e 9 de [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md) |
 | **03.6** | Métricas co-primárias (`AP`, `Brier`), calibração (`Intercept`, `Slope`, `BSS`) e bootstrap pareado estratificado/blocos | `Testada` | Funções estatísticas implementadas em [src/stage03.py](../src/stage03.py) e validadas em `test_prior_correction_calibration_and_bootstrap` |
-| **03.7** | Verificação de escala no Google Colab (`25k` e `50k` reais de `TRAIN`, sem consultar `OOS`/`OOT`/`OOU`) | `Implementada` | Notebook [03_protocol_validation.ipynb](../notebooks/03_protocol_validation.ipynb) criado, validado estruturalmente (`pytest`) e listado no `README.md`. **Pendente:** executar no Google Colab e incorporar `benchmark_escala_25k_50k.csv`. |
-| **03.8** | Consolidação documental e configuração versionável do protocolo | `Aguardando homologação` | [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), [RESEARCH.md](RESEARCH.md), [stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), `DECISIONS.md` e `HANDOFF.md` atualizados |
-| **03.9** | Homologar e congelar formalmente o protocolo experimental da Etapa 03 | `Pendente` | Aprovação exclusiva pela conversa principal após recebimento do benchmark real `03.7` no Colab |
+| **03.7** | Verificação de escala no Google Colab (`25k` e `50k` reais de `TRAIN`, sem consultar `OOS`/`OOT`/`OOU`) | `Testada` | **Validada no Google Colab** (`2026-11-29T02:09:45Z`, commit `70f5e6a`, PennyLane `0.45.1`, `123,97 s` totais, RSS pico `1.096,6 MiB`): `QFM_NC_2L` `6q` mediu `1,85 s` (`25k`), `3,71 s` (`50k`) e **`14,20 s` (`191.072` dev completo)** em [benchmark_escala_25k_50k.csv](../results/stage03/protocol_validation/benchmark_escala_25k_50k.csv). |
+| **03.8** | Consolidação documental e configuração versionável do protocolo | `Aguardando homologação` | [EXPERIMENTAL_PROTOCOL.md](EXPERIMENTAL_PROTOCOL.md), [RESEARCH.md](RESEARCH.md), [stage03_experimental_protocol.json](../configs/stage03_experimental_protocol.json), `DECISIONS.md` e `HANDOFF.md` consolidados com os dados reais de escala |
+| **03.9** | Homologar e congelar formalmente o protocolo experimental da Etapa 03 | `Pendente` | Revisão final e aprovação exclusiva pela conversa principal de planejamento científico |
 
 ---
 

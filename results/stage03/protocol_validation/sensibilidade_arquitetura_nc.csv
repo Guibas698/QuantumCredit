@@ -1,0 +1,4 @@
+qubits,dimensao_saida,posto_centrado,correlacao_abs_max,variancia_media_observaveis,erro_max_pennylane_vs_numpy,sensibilidade_sinal_theta_vs_menos_theta_l2,impacto_emaranhamento_cnot_l2,impacto_bias_pi4_l2,impacto_fase_rz_l2,impacto_misturador_rx_l2,pca_explained_variance_ratio
+4,7,7,0.559886,0.083134,1.1102230246251565e-16,1.018916,1.34391,0.76849,0.644886,1.377277,0.571061
+6,11,11,0.486478,0.056799,2.220446049250313e-16,1.007841,1.707137,0.854609,0.688047,1.34893,0.724593
+8,15,15,0.6706,0.04873,1.1102230246251565e-16,1.116024,2.006155,1.015554,0.813184,1.417295,0.814328

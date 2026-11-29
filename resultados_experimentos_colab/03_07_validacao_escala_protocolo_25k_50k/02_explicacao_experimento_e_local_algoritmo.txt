@@ -1,0 +1,86 @@
+================================================================================
+QUANTUMCREDIT — EXPLICAÇÃO DO EXPERIMENTO E LOCALIZAÇÃO DO ALGORITMO
+================================================================================
+
+1. NOME E IDENTIFICAÇÃO DO EXPERIMENTO
+--------------------------------------------------------------------------------
+- Etapa / Tarefa: Etapa 03 — Tarefa 03.7 (Verificação de Escala 25k/50k e Validação
+  Matemática do Protocolo Experimental)
+- Arquivo ZIP acima: 01_resultado_validacao_escala_etapa03.zip
+- Data/Hora da execução no Google Colab: 29/11/2026 às 02:09:45 UTC (28/11/2026 23:09 BRT)
+- Revisão exata do código executado: branch main @ commit 70f5e6a553c4962f51f6113a46ce097a52a8fdeb
+- Biblioteca quântica executada: PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+- Semente aleatória registrada: 202603
+
+
+2. O QUE É ESTE EXPERIMENTO (EM LINGUAGEM DIRETA)
+--------------------------------------------------------------------------------
+Este experimento fecha a Etapa 03 validando diretamente no Google Colab (usando
+APENAS a partição TRAIN, sem tocar em OOS, OOT ou OOU) três pilares do protocolo:
+  a) Prova numérica em dados reais de que o circuito antigo de 1 camada da Etapa 02
+     é 100% equivalente à fórmula clássica de produtos de cossenos (e cego ao sinal);
+  b) Comprovação de que a nova arquitetura quântica não comutativa "QFM_NC_2L"
+     (com portas RY(θ+π/4), anéis CNOT, fase cruzada RZ e misturador RX) tem todas
+     as portas — especialmente as fases RZ — visíveis e ativas nas medições;
+  c) Medição REAL (não mais projeção!) do tempo de execução e memória RAM para
+     transformar 25.000, 50.000 e até todos os 191.072 contratos de desenvolvimento
+     de TRAIN em 4, 6 e 8 qubits.
+
+
+3. PRINCIPAIS RESULTADOS REAIS MEDIDOS NO SEU COLAB
+--------------------------------------------------------------------------------
+- Ambiente: VM High-RAM (8 CPUs, 51,0 GiB RAM + GPU Tesla T4) | Tempo total: 123,97 s
+  Pico global de memória RAM: apenas 1.096,6 MiB (~1,07 GiB)
+
+- 1) Equivalência clássica exata do circuito 1L (1.024 contratos reais de TRAIN):
+  * 4 qubits e 6 qubits: erro absoluto máximo entre PennyLane e fórmula clássica
+    de cossenos = 6,66 x 10^-16 (precisão exata de máquina!).
+
+- 2) Qualidade e visibilidade da nova arquitetura "QFM_NC_2L" em dados reais:
+  * Equivalência PennyLane vs simulador NumPy: erro <= 2,22 x 10^-16!
+  * 4 qubits (7 saídas):  posto 7/7  | corr máx = 0,560 | impacto RZ = 0,645 | PCA = 57,1%
+  * 6 qubits (11 saídas): posto 11/11 | corr máx = 0,486 | impacto RZ = 0,688 | PCA = 72,5%
+  * 8 qubits (15 saídas): posto 15/15 | corr máx = 0,671 | impacto RZ = 0,813 | PCA = 81,4%
+  (Note como 6 qubits alcançou a MENOR redundância entre observáveis: corr = 0,486,
+   contra 0,922 do circuito antigo de 2 camadas da Etapa 02!)
+
+- 3) Benchmark REAL medido em escala (sem extrapolações!):
+  * QFM_NC_2L (4 qubits, 20 portas):
+    - 25.000 contratos reais:  1,0048 s
+    - 50.000 contratos reais:  1,8559 s
+  * QFM_NC_2L (6 qubits, 30 portas — ARQUITETURA PRINCIPAL):
+    - 25.000 contratos reais:   1,8503 s
+    - 50.000 contratos reais:   3,7108 s
+    - 191.072 contratos reais (TRAIN dev COMPLETO!): 14,1952 s (RAM pico: 940 MiB!)
+  * QFM_NC_2L (8 qubits, 40 portas — teste exploratório):
+    - 25.000 contratos reais:  5,1408 s
+    - 50.000 contratos reais: 10,1741 s (custo 2,74x maior que 6q e menor variância média
+      dos observáveis: 0,0479 vs 0,0553 em 6q e 0,0826 em 4q)
+
+-> Conclusão prática decisiva: na Etapa 04 poderemos rodar não apenas 25k e 50k, mas
+   inclusive o conjunto TRAIN COMPLETO sem gargalo computacional no Colab!
+
+
+4. ONDE ESTÁ LOCALIZADO O ALGORITMO QUE GEROU ESTE RESULTADO
+--------------------------------------------------------------------------------
+A) Código-fonte Python principal (no seu computador):
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\src\stage03.py
+   -> Funções responsáveis por este experimento:
+      - AdaptiveAngularEncoder                  [codificação E0, E1, E2 e diagnóstico]
+      - exact_one_layer_classical_trig()        [controle trigonométrico exato 1L]
+      - build_stage03_quantum_circuit()         [circuito PennyLane QFM_NC_2L]
+      - verify_architecture_sensitivity()       [teste de visibilidade RZ/CNOT/sinal]
+      - run_stage03_scale_validation()          [benchmark real 25k/50k/191k em TRAIN]
+
+B) Configuração versionável do protocolo experimental:
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\configs\stage03_experimental_protocol.json
+
+C) Notebook executável do Google Colab:
+   - No computador:
+     c:\Users\games\OneDrive\Documentos\quantica_artigos\notebooks\03_protocol_validation.ipynb
+   - No GitHub / Colab:
+     https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/03_protocol_validation.ipynb
+
+D) Cópia espelhada na estrutura científica padrão do projeto (para Codex e Antigravity):
+   c:\Users\games\OneDrive\Documentos\quantica_artigos\results\stage03\protocol_validation\
+================================================================================

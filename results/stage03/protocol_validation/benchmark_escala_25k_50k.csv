@@ -1,0 +1,12 @@
+arquitetura,qubits,exemplos_reais_train_medidos,tipo_medida,dimensao_saida,portas_totais,tempo_total_s,tempo_por_1000_exemplos_s,rss_pico_mib,variancia_media_observaveis,colunas_constantes,backend
+QFM_NC_2L,4,25000,MEDIDO_DIRETAMENTE_NO_COLAB,7,20,1.0048,0.0402,905.75,0.08283,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_NC_2L,4,50000,MEDIDO_DIRETAMENTE_NO_COLAB,7,20,1.8559,0.0371,911.22,0.082557,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_1L_Legacy,4,25000,MEDIDO_DIRETAMENTE_NO_COLAB,7,7,0.5862,0.0234,911.3,0.19329,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_1L_Legacy,4,50000,MEDIDO_DIRETAMENTE_NO_COLAB,7,7,1.1568,0.0231,911.34,0.192851,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_NC_2L,6,25000,MEDIDO_DIRETAMENTE_NO_COLAB,11,30,1.8503,0.074,911.55,0.055399,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_NC_2L,6,50000,MEDIDO_DIRETAMENTE_NO_COLAB,11,30,3.7108,0.0742,911.69,0.055278,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_NC_2L,6,191072,MEDIDO_DIRETAMENTE_NO_COLAB_DEV_COMPLETO,11,30,14.1952,0.0743,940.16,0.055642,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_1L_Legacy,6,25000,MEDIDO_DIRETAMENTE_NO_COLAB,11,11,1.1846,0.0474,956.21,0.172248,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_1L_Legacy,6,50000,MEDIDO_DIRETAMENTE_NO_COLAB,11,11,2.3058,0.0461,956.21,0.17187,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_NC_2L,8,25000,MEDIDO_DIRETAMENTE_NO_COLAB,15,40,5.1408,0.2056,956.32,0.047986,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
+QFM_NC_2L,8,50000,MEDIDO_DIRETAMENTE_NO_COLAB,15,40,10.1741,0.2035,956.49,0.047926,0,PennyLane 0.45.1 (default.qubit CPU statevector analítico)
