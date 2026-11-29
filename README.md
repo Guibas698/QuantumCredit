@@ -35,7 +35,7 @@ quantica_artigos/
 │   └── stage03_protocol_freeze_manifest.json # Hashes SHA-256 dos artefatos congelados na Tarefa 03.9
 ├── docs/
 │   ├── CONTEXT.md                   # Contexto científico e arquitetura experimental consolidada
-│   ├── CHECKLIST.md                 # Checklist numerado e estados oficiais (progresso 3/10 homologadas)
+│   ├── CHECKLIST.md                 # Checklist numerado e estados oficiais (4/10 homologadas)
 │   ├── DECISIONS.md                 # Histórico imutável de decisões (DEC-001 a DEC-023)
 │   ├── DIRETRIZES.md                # Diretrizes permanentes
 │   ├── EXPERIMENTAL_PROTOCOL.md     # Protocolo científico e experimental congelado (v1.1)
@@ -102,7 +102,7 @@ Execute em ordem. As três buscas podem usar sessões independentes. Guarde cada
 | 05.04 | Calibração | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_04_calibration.ipynb) |
 | 05.05 | Consolidação | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_05_consolidation.ipynb) |
 
-[Plano de busca e separação temporal](docs/STAGE_05_SEARCH_AMENDMENT.md)
+[Plano de busca e separação temporal](docs/STAGE_05_SEARCH_AMENDMENT.md) · [Emenda estatística v1.2 para homologação](docs/STATISTICAL_AMENDMENT_V1_2.md) · [Manifesto v1.2](configs/statistical_amendment_v1_2_manifest.json)
 
 ### Registro de Reprodutibilidade — Experimentos Definitivos
 

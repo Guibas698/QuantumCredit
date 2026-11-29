@@ -1,6 +1,6 @@
 # QuantumCredit — Etapa 04 · Preparação dos dados
 
-Em 29/11/2026 a conversa principal confirmou a homologação da Etapa 03. O progresso oficial é **3/10**. A preparação está implementada. A execução integral no Colab foi conferida. A etapa aguarda homologação científica.
+Em 29/11/2026 a conversa principal confirmou a homologação da Etapa 03. O registro da tarefa 05.1 confirmou a homologação da Etapa 04 após conferência do Colab. Progresso oficial **4/10**.
 
 ## O que foi verificado
 
@@ -49,4 +49,4 @@ A conferência do ZIP confirmou os hashes do pacote incorporado no notebook publ
 
 SHA-256 do ZIP recebido: `c3a5e0ba23fdd7f368d17f27e4c7d6874611fbfd5c8d1c506113df827e05fa18`.
 
- A decisão sobre a proposta inferencial cabe à conversa principal antes de qualquer avaliação externa. A homologação da Etapa 04 permanece pendente. O progresso passa a 4/10 somente após homologação.
+ A conversa principal aprovou a correção inferencial e homologou a Etapa 04. A [redação candidata da emenda v1.2](../STATISTICAL_AMENDMENT_V1_2.md) aguarda homologação documental.

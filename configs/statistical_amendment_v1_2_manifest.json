@@ -1,0 +1,33 @@
+{
+  "id": "quantumcredit-inference-v1.2",
+  "status": "aguardando_homologacao_documental",
+  "source_receipt_sha256": "04403c623702bdd2bfb3b961ac6ed485f77be1b8028fe10453beb6ec613fe93e",
+  "prior_revision": "472f3a5ad3d612171087d6b77b945037993ea5de",
+  "hash_convention": "Git blob content, LF",
+  "files": {
+    "docs/records/QuantumCredit_v1.2_registro_da_aprovacao.md": {
+      "bytes": 3329,
+      "sha256": "04403c623702bdd2bfb3b961ac6ed485f77be1b8028fe10453beb6ec613fe93e"
+    },
+    "docs/STATISTICAL_AMENDMENT_V1_2.md": {
+      "bytes": 5085,
+      "sha256": "cd07381db32d4b071fa2092110e49f7e215c9a25b10ea52fb452ee2ab81eba1a"
+    },
+    "src/inference_v1_2.py": {
+      "bytes": 7993,
+      "sha256": "f4cfa606c8a2d012120a42ceb3895c077e4ebc2a8d36039262562468a6b2aeda"
+    },
+    "tests/test_inference_v1_2.py": {
+      "bytes": 3805,
+      "sha256": "585917efce456f6233845083e55042c713b95c62e291a9551d2b74b5b0cc0186"
+    },
+    "configs/statistical_amendment_v1_2.json": {
+      "bytes": 415,
+      "sha256": "5e29da9f46053fe67281ee6d7c4f788b6f2f70538c9a9a5b16c26ac52c26dddd"
+    },
+    "configs/stage03_protocol_freeze_manifest.json": {
+      "bytes": 1301,
+      "sha256": "8fbb17bce6c0bb4f70151c46ae4f3a7868fd9d37eb23a137fef427421d8408ab"
+    }
+  }
+}

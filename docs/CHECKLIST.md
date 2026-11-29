@@ -1,6 +1,6 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Progresso oficial em 29/11/2026: **3/10 etapas homologadas**. A Etapa 04 aguarda homologação.
+Progresso oficial em 29/11/2026: **4/10 etapas homologadas**. A conversa principal confirmou a homologação da Etapa 04 no registro da tarefa 05.1.
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
@@ -59,14 +59,15 @@ Progresso oficial em 29/11/2026: **3/10 etapas homologadas**. A Etapa 04 aguarda
 |---|---|---|
 | 04.1–04.3 · Dados, características e divisões | Testada | Manifesto integral conferido com as 16 coortes da Etapa 02 |
 | 04.4 · Integridade e prevenção de vazamento | Testada | 15 casos aprovados localmente e no Colab |
-| 04.5 · Preparação integral no Colab | Aguardando homologação | ZIP do Colab conferido, dez amostras e 71.957 × 27 na validação |
+| 04.5 · Preparação integral no Colab | Homologada | ZIP do Colab conferido, dez amostras e 71.957 × 27 na validação |
 
-A homologação cabe à conversa principal após revisão das evidências.
+Etapa 04 homologada pela conversa principal em 29/11/2026.
 
 ## Etapa 05 — Baselines clássicos em TRAIN
 
 | Tarefa | Estado | Evidência pendente no Colab |
 |---|---|---|
+| 05.1 · Emenda estatística v1.2 | Aguardando homologação documental | Método aprovado. Redação, código, testes e manifesto entregues |
 | 05.01 Dummy | Implementada | Prior e ZIP de referência |
 | 05.02 Regressão logística | Implementada | Grade de 48 configurações e estabilidade |
 | 05.03 XGBoost | Implementada | Benchmark da GPU alocada e busca limitada pelo custo medido |
