@@ -74,6 +74,10 @@ Etapa 04 homologada pela conversa principal em 29/11/2026.
 | 05.04 Calibração | Testada | Três modelos fixados, 14.448 contratos para calibração e 14.234 para avaliação interna. [Manifesto](../results/stage05/05_04_calibration/manifest.json) |
 | 05.05 Consolidação | Testada | Quatro ZIPs de origem verificados e tabelas reconciliadas. [Relatório consolidado](../results/stage05/05_05_consolidation/resumo.md) |
 
-Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. Pendência para homologação integral da Etapa 05: executar 05.06 e arquivar as margens confirmatórias de Q4. Etapas 06–10 pendentes.
+Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. 05.06 testada no Colab. Registro de margens integral conferido e arquivado. **Etapa 05 aguardando homologação.**
+
+## Etapa 06 — Representações estáticas
+
+06.01–06.08 implementadas para execução independente em TRAIN. 06.09 consolida os oito ZIPs. Validação local em pequena escala; execuções reais pendentes no Colab. Etapas 07–10 pendentes.
 
 [Relatório da Etapa 04](reports/STAGE_04_REPORT.md)

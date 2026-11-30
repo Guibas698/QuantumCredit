@@ -1,0 +1,40 @@
+{
+  "stage": "06",
+  "batch": 256,
+  "adaptation": "static",
+  "backend": "NumPy analytical statevector CPU",
+  "representations": {
+    "quantum_only": [
+      "quantum_only",
+      6
+    ],
+    "hybrid_static": [
+      "hybrid_qfm_nc",
+      6
+    ],
+    "rbf_control": [
+      "hybrid_rbf",
+      6
+    ],
+    "polynomial_control": [
+      "hybrid_poly",
+      6
+    ],
+    "exact_classical_control": [
+      "hybrid_exact_1l",
+      6
+    ],
+    "no_entanglement": [
+      "hybrid_qfm_noent",
+      6
+    ],
+    "pca_control": [
+      "pca_linear",
+      6
+    ],
+    "qubit_ablation": [
+      "hybrid_qfm_nc",
+      4
+    ]
+  }
+}

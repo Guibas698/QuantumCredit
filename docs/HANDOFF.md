@@ -1,23 +1,23 @@
 # Transferência entre agentes — QuantumCredit
 
 1. Data — 30/11/2026.
-2. Agente — OpenAI Codex.
-3. Revisões — baselines em 4103934, notebooks em 472f3a5, v1.2 em 1eabf75.
-4. Estado — Etapa 05 em fechamento. Progresso oficial 4/10.
-5. Objetivo — arquivar margens antes da preparação da Etapa 06.
-6. Concluído — aprovação documental da v1.2, conferência dos cinco ZIPs, relatório consolidado.
-7. Pendente — executar o fechamento em TRAIN e conferir seu ZIP.
-8. Arquivos — docs/reports/STAGE_05_REPORT.md e configs/stage05_closure_inputs.json.
-9. Verificações — hashes SHA-256 internos e externos, proveniência, divisões, seleção e vínculos entre relatórios.
-10. Testes — integridade dos arquivos, alinhamento do Q4 e rejeição de divisões incompatíveis.
-11. Resultados — logística calibrada na reserva interna com AP 0,035183 e Brier 0,014628. Quatro combinações inválidas por convergência.
-12. Artefatos — ZIPs originais em resultados_experimentos_colab/05_*, relatórios em results/stage05/.
-13. Colab — executar 05.06 em CPU para exportar QuantumCredit_05_confirmatory_margins.zip.
-14. Limite — os cinco pacotes existentes contêm agregados e não fornecem a AP conjunta de Q4.
-15. Dependência — registro de margens finitas e positivas em 71.957 contratos.
-16. Próxima ação — conferir as margens, submeter o fechamento e preparar a infraestrutura quântica.
-17. Aceite — homologação integral pela conversa principal, após incorporação do registro.
-18. Git — pacote de fechamento preserva a v1.1, a v1.2 e os resultados clássicos.
+2. Responsável — OpenAI Codex.
+3. Revisões — baselines 4103934, v1.2 em 1eabf75, fechamento 1a2646b.
+4. Estado — Etapa 05 pronta para homologação, Etapa 06 preparada. Progresso oficial 4/10.
+5. Objetivo — comparar representações e controles estáticos na mesma reserva de TRAIN.
+6. Concluído — seis ZIPs clássicos incorporados, margens conferidas e nove notebooks da Etapa 06 preparados.
+7. Pendente — homologação da Etapa 05 e execução real dos experimentos 06 no Colab.
+8. Arquivos — src/stage06.py, configs/stage06_static.json, notebooks/06_*, tests/test_stage06.py.
+9. Verificações — hashes das entradas, dimensões dos controles, caches e alinhamento.
+10. Testes — suíte local sobre exemplos pequenos; consolidação sem treinar modelos.
+11. Resultados — margens AP 0,002163780754 e Brier 0,000010832102 em 71.957 contratos.
+12. Artefatos — ZIP 05.06 em resultados_experimentos_colab/05_06_confirmatory_margins e registro agregado em results/stage05/05_06_confirmatory_margins/.
+13. Colab — 06.01 a 06.08 independentes, 06.09 importa os oito ZIPs. Cache e checkpoints persistentes opcionais no Drive.
+14. Limitações — as medidas da Etapa 06 ainda dependem de execução real. Simulação de estado analítica em CPU.
+15. Dependências — cinco baselines e registro de margens identificados por hashes no repositório.
+16. Próxima ação — conferir os ZIPs da Etapa 06 conforme retornarem.
+17. Aceite — homologação científica pela conversa principal.
+18. Git — notebooks apontam para revisão imutável do código; resultados clássicos preservados.
 
 ## Histórico preservado da transição anterior
 

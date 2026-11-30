@@ -1,0 +1,1 @@
+Registro interno de margens v1.2 calculado em todo o TRAIN 2016Q4.

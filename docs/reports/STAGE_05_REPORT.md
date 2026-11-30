@@ -1,6 +1,6 @@
 # Etapa 05 — Baselines clássicos e fechamento para homologação
 
-A conversa principal aprovou a redação da emenda estatística v1.2. Os cinco notebooks de baselines foram executados no Colab. O aceite integral da etapa requer o arquivamento das margens calculadas sobre todo o TRAIN 2016Q4. Progresso oficial 4/10.
+A conversa principal aprovou a redação da emenda estatística v1.2. Os cinco notebooks de baselines foram executados no Colab. As margens foram arquivadas e conferidas. O pacote está pronto para homologação pela conversa principal. Progresso oficial 4/10.
 
 ## Evidências incorporadas
 
@@ -35,8 +35,15 @@ Todos os casos abaixo usaram SAGA, semente 202603, nenhuma ponderação de class
 
 O fechamento usa exclusivamente as probabilidades originais de M1 e R0 pré-fixados. O ajuste usa Q1–Q3. As predições dos três grupos de Q4 são recompostas por Loanref na ordem dos 71.957 contratos auditados. O notebook confere, adicionalmente, AP e Brier de seleção e avaliação contra os relatórios existentes. As margens operacionais são 10% dos ganhos de M1 sobre R0, na direção de melhora de cada métrica, com sensibilidades descritivas de 5% e 15%. A tolerância expressa uma fração do ganho interno de discriminação ou acurácia probabilística. Uma interpretação econômica precisaria de custos de decisão.
 
-Os ZIPs históricos contêm agregados. AP não pode ser recomposta por média das APs de grupos, e a tolerância da busca em seleção tem outro escopo. Os valores confirmatórios e o SHA-256 do registro dependem do retorno de `QuantumCredit_05_confirmatory_margins.zip` da execução de fechamento. O arquivo resultante guarda métricas, margens, justificativa, revisão, sementes e hashes das predições e divisões. As probabilidades individuais ficam na sessão privada.
+O Colab produziu o registro em 30/11/2026 às 22h38 UTC. As chaves e a ordem dos 71.957 contratos coincidiram com a auditoria. As diferenças de AP e Brier na reprodução dos grupos de seleção e avaliação foram zero para os dois modelos.
+
+| Métrica em TRAIN Q4 integral | M1 | R0 | Margem primária (10%) | Sensibilidade 5% | Sensibilidade 15% |
+|---|---:|---:|---:|---:|---:|
+| AP | 0,0360491921 | 0,0144113846 | 0,002163780754 | 0,001081890377 | 0,003245671130 |
+| Brier | 0,0141111388 | 0,0142194598 | 0,000010832102 | 0,000005416051 | 0,000016248153 |
+
+A conferência reproduziu os cálculos com precisão integral a partir das quatro métricas registradas. SHA-256 do ZIP: `0c01903d7d893a94af6ec89816fc32082ce508bddbc4d501ef6c05a55df386ef`. [Registro de margens](../../results/stage05/05_06_confirmatory_margins/margin_record.json).
 
 ## Continuidade
 
-Após a conferência das margens, submeter a Etapa 05 para homologação e preparar os nove notebooks da Etapa 06 sob os mesmos contratos, divisões, orçamento e calibração. Os resultados quânticos terão diretório próprio. A redação aprovada da v1.2 e os manifestos históricos são preservados.
+Etapa 05 submetida para homologação. A infraestrutura estática da Etapa 06 usa as mesmas divisões verificadas e armazena seus resultados em diretório separado.
