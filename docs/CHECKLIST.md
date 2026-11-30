@@ -1,6 +1,6 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Progresso oficial em 29/11/2026: **4/10 etapas homologadas**. A conversa principal confirmou a homologação da Etapa 04 no registro da tarefa 05.1.
+Progresso oficial em 30/11/2026: **5/10 etapas homologadas**. A conversa principal homologou a Etapa 05 após conferir o relatório publicado no GitHub.
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
@@ -74,9 +74,11 @@ Etapa 04 homologada pela conversa principal em 29/11/2026.
 | 05.04 Calibração | Testada | Três modelos fixados, 14.448 contratos para calibração e 14.234 para avaliação interna. [Manifesto](../results/stage05/05_04_calibration/manifest.json) |
 | 05.05 Consolidação | Testada | Quatro ZIPs de origem verificados e tabelas reconciliadas. [Relatório consolidado](../results/stage05/05_05_consolidation/resumo.md) |
 
-Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. 05.06 testada no Colab. Registro de margens integral conferido e arquivado. **Etapa 05 aguardando homologação.**
+Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. 05.06 testada no Colab. Registro de margens integral conferido e arquivado. **Etapa 05 homologada**, incluindo as margens confirmatórias da v1.2 em sua precisão original.
 
 ## Etapa 06 — Representações estáticas
+
+**Estado geral da Etapa 06** — `Em andamento`. Execução autorizada no Colab exclusivamente em TRAIN.
 
 06.01–06.08 implementadas para execução independente em TRAIN. 06.09 consolida os oito ZIPs. Validação local em pequena escala; execuções reais pendentes no Colab. Etapas 07–10 pendentes.
 

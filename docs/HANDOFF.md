@@ -3,19 +3,19 @@
 1. Data — 30/11/2026.
 2. Responsável — OpenAI Codex.
 3. Revisões — baselines 4103934, v1.2 em 1eabf75, fechamento 1a2646b.
-4. Estado — Etapa 05 pronta para homologação, Etapa 06 preparada. Progresso oficial 4/10.
+4. Estado — Etapa 05 homologada; execução da Etapa 06 autorizada. Progresso oficial 5/10.
 5. Objetivo — comparar representações e controles estáticos na mesma reserva de TRAIN.
 6. Concluído — seis ZIPs clássicos incorporados, margens conferidas e nove notebooks da Etapa 06 preparados.
-7. Pendente — homologação da Etapa 05 e execução real dos experimentos 06 no Colab.
+7. Pendente — execução dos experimentos 06 no Colab e conferência dos ZIPs.
 8. Arquivos — src/stage06.py, configs/stage06_static.json, notebooks/06_*, tests/test_stage06.py.
 9. Verificações — hashes das entradas, dimensões dos controles, caches e alinhamento.
 10. Testes — suíte local sobre exemplos pequenos; consolidação sem treinar modelos.
-11. Resultados — margens AP 0,002163780754 e Brier 0,000010832102 em 71.957 contratos.
+11. Resultados — margens aprovadas em 71.957 contratos: AP `0.0021637807535738363` e Brier `0.0000108321018820131`. Fonte integral em results/stage05/05_06_confirmatory_margins/margin_record.json.
 12. Artefatos — ZIP 05.06 em resultados_experimentos_colab/05_06_confirmatory_margins e registro agregado em results/stage05/05_06_confirmatory_margins/.
 13. Colab — 06.01 a 06.08 independentes, 06.09 importa os oito ZIPs. Cache e checkpoints persistentes opcionais no Drive.
 14. Limitações — as medidas da Etapa 06 ainda dependem de execução real. Simulação de estado analítica em CPU.
 15. Dependências — cinco baselines e registro de margens identificados por hashes no repositório.
-16. Próxima ação — conferir os ZIPs da Etapa 06 conforme retornarem.
+16. Próxima ação — executar 06.01–06.08 em TRAIN no Colab e consolidar na 06.09. Manter grade, cache por fold, checkpoints e calibração compartilhados com os baselines, conforme o protocolo. A Etapa 07 requer autorização própria.
 17. Aceite — homologação científica pela conversa principal.
 18. Git — notebooks apontam para revisão imutável do código; resultados clássicos preservados.
 
