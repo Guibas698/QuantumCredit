@@ -1,0 +1,12 @@
+kind,phase,params,seed,train_scale,device,state,error,segundos,rss_inicio_mib,rss_pico_mib,rss_delta_pico_mib,AP,Brier,n_fit,fold
+dummy,search,"{""strategy"": ""prior""}",202603,full,cpu,complete,,0.0177,592.38,592.38,0.0,0.014303870595031774,0.014114190952874616,191072,selection
+dummy,stability,"{""strategy"": ""prior""}",202603,25000,cpu,complete,,0.0147,599.39,599.39,0.0,0.014303870595031774,0.014108383108333959,18077,selection
+dummy,stability,"{""strategy"": ""prior""}",202613,25000,cpu,complete,,0.0149,611.27,611.27,0.0,0.014303870595031774,0.014106105037215568,18136,selection
+dummy,stability,"{""strategy"": ""prior""}",202623,25000,cpu,complete,,0.0171,612.27,612.27,0.0,0.014303870595031774,0.014117120441964465,18256,selection
+dummy,stability,"{""strategy"": ""prior""}",202633,25000,cpu,complete,,0.0149,614.25,614.25,0.0,0.014303870595031774,0.014105476620264235,18201,selection
+dummy,stability,"{""strategy"": ""prior""}",202643,25000,cpu,complete,,0.0144,614.25,614.25,0.0,0.014303870595031774,0.014104881994386368,18182,selection
+dummy,stability,"{""strategy"": ""prior""}",202603,50000,cpu,complete,,0.0146,616.89,616.89,0.0,0.014303870595031774,0.014112678365995814,36271,selection
+dummy,stability,"{""strategy"": ""prior""}",202613,50000,cpu,complete,,0.0153,619.86,619.86,0.0,0.014303870595031774,0.01411258663875246,36416,selection
+dummy,stability,"{""strategy"": ""prior""}",202623,50000,cpu,complete,,0.0156,621.72,621.72,0.0,0.014303870595031774,0.01411414135464759,36468,selection
+dummy,stability,"{""strategy"": ""prior""}",202633,50000,cpu,complete,,0.0147,621.72,621.72,0.0,0.014303870595031774,0.014107699601521822,36402,selection
+dummy,stability,"{""strategy"": ""prior""}",202643,50000,cpu,complete,,0.0149,621.79,621.79,0.0,0.014303870595031774,0.014108840646904056,36217,selection

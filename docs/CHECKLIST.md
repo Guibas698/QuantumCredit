@@ -67,13 +67,13 @@ Etapa 04 homologada pela conversa principal em 29/11/2026.
 
 | Tarefa | Estado | Evidência pendente no Colab |
 |---|---|---|
-| 05.1 · Emenda estatística v1.2 | Aguardando homologação documental | Método aprovado. Redação, código, testes e manifesto entregues |
-| 05.01 Dummy | Implementada | Prior e ZIP de referência |
-| 05.02 Regressão logística | Implementada | Grade de 48 configurações e estabilidade |
-| 05.03 XGBoost | Implementada | Benchmark da GPU alocada e busca limitada pelo custo medido |
-| 05.04 Calibração | Implementada | Comparação em reserva interna com três modelos fixados |
-| 05.05 Consolidação | Implementada | Conferência dos quatro ZIPs e relatório final |
+| 05.1 · Emenda estatística v1.2 | Homologada (redação documental) | Redação aprovada pela conversa principal em 30/11/2026; código e manifesto preservados |
+| 05.01 Dummy | Testada | ZIP do Colab conferido em 30/11/2026. Onze ajustes em CPU. Na seleção interna, AP 0,014304 e Brier 0,014114 no ajuste principal. [Manifesto](../results/stage05/05_01_dummy/manifest.json) |
+| 05.02 Regressão logística | Testada | 44/48 convergiram e 10/10 ajustes de estabilidade concluídos. [Manifesto](../results/stage05/05_02_logistic/manifest.json) |
+| 05.03 XGBoost | Testada | NVIDIA L4 via CUDA, 160/160 configurações e 14/14 ajustes de estabilidade. [Manifesto](../results/stage05/05_03_xgboost/manifest.json) |
+| 05.04 Calibração | Testada | Três modelos fixados, 14.448 contratos para calibração e 14.234 para avaliação interna. [Manifesto](../results/stage05/05_04_calibration/manifest.json) |
+| 05.05 Consolidação | Testada | Quatro ZIPs de origem verificados e tabelas reconciliadas. [Relatório consolidado](../results/stage05/05_05_consolidation/resumo.md) |
 
-Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. Experimentos reais da Etapa 05 pendentes. Etapas 06–10 pendentes.
+Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e integração em base pequena. Pendência para homologação integral da Etapa 05: executar 05.06 e arquivar as margens confirmatórias de Q4. Etapas 06–10 pendentes.
 
 [Relatório da Etapa 04](reports/STAGE_04_REPORT.md)

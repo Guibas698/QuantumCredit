@@ -1,0 +1,50 @@
+{
+  "provenance": {
+    "commit": "41039347a65d72fc749751fa4b2c2c2be7d0ed6e",
+    "config_sha": "b033506cb6d256be13aa46cd8b7cb961d515b6ce9606a1ae192a0ed1c7982634",
+    "preparation_sha": "dbd0baa4ba7165c2834348ef9bd338132fe7a9c2bab7cfec457e96687c8e11b1",
+    "protocol": "quantumcredit-stage03-protocol-v1.1",
+    "source_sha": "8e35981abca0e471a3cddd07908700a339be6b6138c718eae938034de51d5453",
+    "train_sha": "71bd77a7301e1ad3ffb83099dba5fd1f82d004953f0a47bf253e4f092844a05c"
+  },
+  "splits": {
+    "assessment": {
+      "n": 14234,
+      "ordered_sha256": "a512dc87d29086bd22d6260da14767feae9c4e797220be22928065d6c2d0a075"
+    },
+    "calibration": {
+      "n": 14448,
+      "ordered_sha256": "365ab5565db2c03a15fc53dba0a25ef7a7f8c6f569c9ad313eaba57efdde5801"
+    },
+    "dev": {
+      "n": 191072,
+      "ordered_sha256": "ae5048cdfe344d5000a4174620eeba4edb83716ce89ad36d6c67487cf62bcffc"
+    },
+    "selection": {
+      "n": 43275,
+      "ordered_sha256": "df83db8780156e827b69b003a6c6956a847ddbb8d46d09ad982ec1450963205b"
+    }
+  },
+  "archives": {
+    "dummy": {
+      "path": "resultados_experimentos_colab/05_01_dummy_classifier/QuantumCredit_05_dummy.zip",
+      "sha256": "028afae9a8ca6e1718a25786d48ad6bdcb3adf4ae429c4104e4400f3dfffdfde"
+    },
+    "logistic": {
+      "path": "resultados_experimentos_colab/05_02_logistic_regression/QuantumCredit_05_logistic.zip",
+      "sha256": "7dceaeecaaa3ee61b2fdc5690fd1dda3ea0de376b06f1370f3266f8576b82167"
+    },
+    "xgboost": {
+      "path": "resultados_experimentos_colab/05_03_xgboost/QuantumCredit_05_xgboost.zip",
+      "sha256": "cdac72ff23a787da2851c5ddd827b22b6245ca0de98e2310caadfd74cbf319f6"
+    },
+    "calibration": {
+      "path": "resultados_experimentos_colab/05_04_calibration/QuantumCredit_05_calibration.zip",
+      "sha256": "ef4ea769067e11d8b977e71f1f66ab9c1128fd3c9f38419f707bb666ef06f98c"
+    },
+    "consolidation": {
+      "path": "resultados_experimentos_colab/05_05_consolidation/QuantumCredit_05_consolidation.zip",
+      "sha256": "3fccb191baec5c5579b7842b24c003e2e181876ea833e2bc5ab2733a1a441fda"
+    }
+  }
+}

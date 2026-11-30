@@ -1,31 +1,23 @@
 # Transferência entre agentes — QuantumCredit
 
-1. **Data** — 29/11/2026.
-2. **Agente** — OpenAI Codex.
-3. Revisão — notebooks publicados em `472f3a5`, motor experimental fixado em `4103934`.
-4. **Estado** — Etapa 03 homologada. Etapa 04 homologada. Progresso oficial 4/10.
-5. Objetivo — formalizar a emenda v1.2 e executar os baselines em TRAIN.
-6. Concluído — Etapa 04 homologada. Cinco notebooks de baselines publicados e pacote estatístico preparado para homologação.
-7. Parcial — baselines reais e margens confirmatórias aguardam execução interna e registro.
-8. Arquivos — ver docs/STATISTICAL_AMENDMENT_V1_2.md, configs/statistical_amendment_v1_2_manifest.json e docs/STAGE_05_SEARCH_AMENDMENT.md.
-9. **Comandos** — `python -m pytest -q`, verificação de hashes e estrutura do notebook, `git status --short`.
-10. Testes — suíte local de regressão, testes dos baselines e dos critérios v1.2 executados sobre exemplos pequenos.
-11. **Resultados** — Os seis arquivos congelados conferem. A suíte verifica projeção, ordem, separação, amostragem, janelas e equivalência angular.
-12. **Artefatos** — Relatório em `docs/reports/`. Manifesto, testes e resumo do ZIP recebido em `results/stage04/data_preparation/`.
-13. Pendente no Colab — executar 05.01–05.05 e devolver os ZIPs.
-14. Questões conhecidas — justificar e arquivar margens operacionais finitas e positivas antes da avaliação externa.
-15. Bloqueadores — homologação documental v1.2 para uso confirmatório; resultados internos para definir margens.
-16. **Próxima ação autorizada** — Submeter a versão documental v1.2 à conversa principal.
-17. **Aceite pendente** — Homologação documental da emenda v1.2.
-18. Git — publicação dos notebooks e das evidências da Etapa 04 concluída. O pacote v1.2 segue como candidato documental.
-
-## Atualização da Etapa 05 — 29/11/2026
-
-O usuário autorizou ampliar as buscas em TRAIN, organizar cinco notebooks e publicar os arquivos. A conta Colab é paga e oferece mais de um modelo de GPU. Revisão do código fixada no bootstrap de cada notebook. O registro recebido na tarefa 05.1 confirmou a homologação da Etapa 04 e o progresso de 4/10.
-
-O módulo stage05 e a interface stage05_colab implementam a emenda operacional em docs/STAGE_05_SEARCH_AMENDMENT.md. O manifesto congelado permanece intacto. O registro textual de aprovação foi incorporado em docs/records/. Redação candidata, módulo inferencial, testes e novo manifesto estão identificados em docs/STATISTICAL_AMENDMENT_V1_2.md. A conversa principal homologará a entrega documental.
-
-A suíte local cobre o fluxo completo com uma base pequena. As execuções reais, a GPU vencedora, as métricas e a escolha de hiperparâmetros aguardam o Colab. Executar 05.01, 05.02, 05.03, 05.04 e 05.05. Cada execução entrega um ZIP. A calibração usa os três primeiros, e a consolidação usa os quatro anteriores. O relatório final usa apenas artefatos agregados. A próxima etapa depende de autorização.
+1. Data — 30/11/2026.
+2. Agente — OpenAI Codex.
+3. Revisões — baselines em 4103934, notebooks em 472f3a5, v1.2 em 1eabf75.
+4. Estado — Etapa 05 em fechamento. Progresso oficial 4/10.
+5. Objetivo — arquivar margens antes da preparação da Etapa 06.
+6. Concluído — aprovação documental da v1.2, conferência dos cinco ZIPs, relatório consolidado.
+7. Pendente — executar o fechamento em TRAIN e conferir seu ZIP.
+8. Arquivos — docs/reports/STAGE_05_REPORT.md e configs/stage05_closure_inputs.json.
+9. Verificações — hashes SHA-256 internos e externos, proveniência, divisões, seleção e vínculos entre relatórios.
+10. Testes — integridade dos arquivos, alinhamento do Q4 e rejeição de divisões incompatíveis.
+11. Resultados — logística calibrada na reserva interna com AP 0,035183 e Brier 0,014628. Quatro combinações inválidas por convergência.
+12. Artefatos — ZIPs originais em resultados_experimentos_colab/05_*, relatórios em results/stage05/.
+13. Colab — executar 05.06 em CPU para exportar QuantumCredit_05_confirmatory_margins.zip.
+14. Limite — os cinco pacotes existentes contêm agregados e não fornecem a AP conjunta de Q4.
+15. Dependência — registro de margens finitas e positivas em 71.957 contratos.
+16. Próxima ação — conferir as margens, submeter o fechamento e preparar a infraestrutura quântica.
+17. Aceite — homologação integral pela conversa principal, após incorporação do registro.
+18. Git — pacote de fechamento preserva a v1.1, a v1.2 e os resultados clássicos.
 
 ## Histórico preservado da transição anterior
 
