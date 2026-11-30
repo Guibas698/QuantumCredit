@@ -104,6 +104,12 @@ Execute em ordem. As três buscas podem usar sessões independentes. Guarde cada
 
 [Plano de busca e separação temporal](docs/STAGE_05_SEARCH_AMENDMENT.md) · [Emenda estatística v1.2 para homologação](docs/STATISTICAL_AMENDMENT_V1_2.md) · [Manifesto v1.2](configs/statistical_amendment_v1_2_manifest.json)
 
+### Fechamento 05.06 — Margens confirmatórias
+
+Executar em CPU após a consolidação dos cinco ZIPs. O notebook calcula as margens da v1.2 em TRAIN Q4 inteiro.
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_06_confirmatory_margins.ipynb) · [Relatório da Etapa 05](docs/reports/STAGE_05_REPORT.md)
+
 ### Registro de Reprodutibilidade — Experimentos Definitivos
 
 | Experimento | Commit Hash | Configuração | Versão dos Dados | Dependências Principais | Relatório / Artefatos |
