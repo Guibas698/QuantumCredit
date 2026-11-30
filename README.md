@@ -110,6 +110,24 @@ Executar em CPU após a consolidação dos cinco ZIPs. O notebook calcula as mar
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/05_06_confirmatory_margins.ipynb) · [Relatório da Etapa 05](docs/reports/STAGE_05_REPORT.md)
 
+### Etapa 06 — Representações estáticas e controles
+
+Os oito experimentos usam o mesmo TRAIN e a mesma grade de 48 combinações. Guarde cada ZIP. Abra a consolidação depois dos oito experimentos. Para retomar em outra sessão, habilite o Drive no início.
+
+| Ordem | Experimento | Acesso |
+|---|---|---|
+| 06.01 | Mapa quântico isolado · R3s | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_01_quantum_only.ipynb) |
+| 06.02 | Híbrido estático · M3 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_02_hybrid_static.ipynb) |
+| 06.03 | Controle RBF · R4s | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_03_rbf_control.ipynb) |
+| 06.04 | Controle polinomial · R5s | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_04_polynomial_control.ipynb) |
+| 06.05 | Controle exato clássico · R6s | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_05_exact_classical_control.ipynb) |
+| 06.06 | Circuito sem emaranhamento · R7s | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_06_no_entanglement.ipynb) |
+| 06.07 | Controle PCA · R2 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_07_pca_control.ipynb) |
+| 06.08 | Ablação de quatro qubits · M3 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_08_qubit_ablation.ipynb) |
+| 06.09 | Consolidação | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/06_09_consolidation.ipynb) |
+
+[Protocolo de execução e métricas](docs/reports/STAGE_06_REPORT.md) · [Margens confirmatórias arquivadas](results/stage05/05_06_confirmatory_margins/margin_record.json)
+
 ### Registro de Reprodutibilidade — Experimentos Definitivos
 
 | Experimento | Commit Hash | Configuração | Versão dos Dados | Dependências Principais | Relatório / Artefatos |
