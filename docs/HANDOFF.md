@@ -2,23 +2,22 @@
 
 1. Data — 01/12/2026.
 2. Responsável — OpenAI Codex.
-3. Revisões — baselines 4103934, v1.2 em 1eabf75, fechamento 1a2646b.
-4. Estado — Etapa 06 aguardando homologação. Progresso oficial 5/10.
-5. Objetivo — comparar representações e controles estáticos na mesma reserva de TRAIN.
-6. Concluído — oito representações e controles, consolidação e conferência dos ZIPs.
-7. Pendente — homologação da Etapa 06 pela conversa principal.
-8. Arquivos — src/stage06.py, configs/stage06_static.json, notebooks/06_*, tests/test_stage06.py.
-9. Verificações — hashes das entradas, dimensões dos controles, caches e alinhamento.
-10. Testes — suíte local sobre exemplos pequenos; consolidação sem treinar modelos.
-11. Resultados — margens aprovadas em 71.957 contratos: AP `0.0021637807535738363` e Brier `0.0000108321018820131`. Fonte integral em results/stage05/05_06_confirmatory_margins/margin_record.json.
-12. Artefatos — ZIPs originais em resultados_experimentos_colab/06_* e relatório em docs/reports/STAGE_06_REPORT.md.
-13. Colab — 06.01 a 06.08 independentes, 06.09 importa os oito ZIPs. Cache e checkpoints persistentes opcionais no Drive.
-14. Limite — comparações descritivas na reserva interna de TRAIN.
-15. Dependências — cinco baselines e registro de margens identificados por hashes no repositório.
-16. Próxima ação — aguardar homologação. Etapa 07 depende de autorização própria.
-17. Aceite — homologação científica pela conversa principal.
-18. Git — notebooks apontam para revisão imutável do código; resultados clássicos preservados.
-
+3. Referência — resultados da Etapa 06 em 4c0d685.
+4. Estado — Etapa 06 homologada com ressalvas documentais. Etapa 07 em andamento, progresso 6/10.
+5. Objetivo — investigar a adaptação causal no desenvolvimento e nas três reservas de TRAIN.
+6. Concluído — auditoria de nove ZIPs, emenda, implementação dos onze notebooks.
+7. Pendente — execução pelo usuário no Colab, conferência dos onze novos ZIPs e homologação.
+8. Arquivos — src/stage07.py, src/stage07_colab.py, notebooks/07_*, tests/test_stage07.py e relatórios 06 e 07.
+9. Verificações — hashes, causalidade, chave de cache, modos congelados e comparações orientadas.
+10. Testes — suíte local com fixtures pequenas e referências agregadas arquivadas.
+11. Resultados — as margens v1.2 permanecem no registro original. M3 selecionou L1. Resultados empíricos da Etapa 07 pendentes.
+12. Artefatos — resultados_experimentos_colab/06_* e results/stage06.
+13. Colab — 07.01 a 07.10 independentes, 07.11 importa os dez ZIPs. Drive opcional.
+14. Limite — apenas TRAIN e fixture controlada de maturidade. Conclusões descritivas.
+15. Dependências — ZIPs e hashes das Etapas 05 e 06, protocolo congelado e motor adaptativo da Etapa 03.
+16. Próxima ação — executar os notebooks e inspecionar os resultados da consolidação.
+17. Aceite — homologação científica pela conversa principal após os resultados.
+18. Git — código experimental fixado por revisão nos notebooks publicados.
 
 ## Histórico preservado da transição anterior
 

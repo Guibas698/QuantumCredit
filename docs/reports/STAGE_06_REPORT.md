@@ -1,6 +1,6 @@
 # Etapa 06 — Protocolo de execução e consolidação
 
-Os oito experimentos e a consolidação 06.09 foram executados no Colab. Os hashes dos oito relatórios, as referências clássicas e as tabelas foram conferidos: 22 combinações de modelo e calibração e 104 registros de escala e semente. A etapa aguarda homologação científica.
+Os oito experimentos e a consolidação 06.09 foram executados no Colab. Os hashes dos oito relatórios, as referências clássicas e as tabelas foram conferidos: 22 combinações de modelo e calibração e 104 registros de escala e semente. A conversa principal homologou a etapa com ressalvas documentais em 01/12/2026.
 
 | Notebook | Representação | Dimensão depois do mapa |
 |---|---|---|
@@ -20,7 +20,7 @@ Usar a revisão fixada nos notebooks. Cada representação testa as mesmas 48 co
 
 Os cache privados comparam hashes de código, configuração, dependências e contratos ordenados, por representação, semente e fold. Os checkpoints retomam tentativas concluídas e guardam erros. Para retomar depois de perder a VM, ativar o Drive no início. Para a análise de escala, usar a configuração selecionada nas dez amostras naturais da Etapa 05. Na escala integral, repetir apenas quando o mapa RBF ou o estimador selecionado tiver componente aleatório. O limiar de F1 usa predições fora da amostra em três folds internos ao desenvolvimento, cada um com pré-processamento e representação próprios. A avaliação reporta também AUC, log loss, calibração, Brier skill, lift, precisão, recall e indicadores de distribuição.
 
-Os ZIPs contêm agregados, custos, hashes e tentativas. O relatório final e as tabelas de comparação e estabilidade são gerados no ZIP da 06.09. Nenhum resultado externo foi consultado. A Etapa 07 depende de autorização própria.
+Os ZIPs contêm agregados, custos, hashes e tentativas. O relatório final e as tabelas de comparação e estabilidade são gerados no ZIP da 06.09. Nenhum resultado externo foi consultado. A conversa principal autorizou a Etapa 07.
 
 ## Resultado interno da 06.01
 
@@ -59,3 +59,20 @@ A ablação com quatro qubits e o híbrido de seis qubits selecionaram L1 com C=
 Na reserva de TRAIN com 14.234 contratos e 213 positivos, o híbrido de seis qubits obteve a maior AP (0,035728) e o menor Brier calibrado (0,01462286) entre os 11 modelos comparados. Contra a logística clássica, a diferença em AP foi +0,000544 e em Brier calibrado foi −0,00000554. A ablação de quatro qubits ficou próxima (AP 0,035637). As diferenças são descritivas nesta reserva; nenhum teste confirmatório externo foi executado.
 
 [Tabela comparativa](../../results/stage06/06_09_consolidation/comparacao.csv) · [Estabilidade](../../results/stage06/06_09_consolidation/estabilidade.csv) · [Manifesto](../../results/stage06/06_09_consolidation/manifest.json)
+
+## Auditoria da homologação
+
+Os oito ZIPs individuais passaram pela conferência dos três hashes de cada manifesto. Os cinco hashes da consolidação também conferem. Custos medidos em CPU, com simulação analítica NumPy nos circuitos.
+
+| Experimento | Válidas | Inválidas | C | Fração L1 | Tempo total (s) | Pico RSS (MiB) |
+|---|---:|---:|---:|---:|---:|---:|
+| quantum_only | 30 | 18 | 0.001 | 0 | 2293.65 | 828.33 |
+| hybrid_static | 44 | 4 | 0.1 | 1 | 3440.25 | 912.09 |
+| rbf_control | 44 | 4 | 0.01 | 0.75 | 4135.39 | 905.80 |
+| polynomial_control | 44 | 4 | 0.1 | 0 | 3057.48 | 945.70 |
+| exact_classical_control | 44 | 4 | 1 | 0 | 3369.48 | 856.19 |
+| no_entanglement | 44 | 4 | 0.1 | 1 | 3467.03 | 895.41 |
+| pca_control | 48 | 0 | 100 | 0 | 59.43 | 754.80 |
+| qubit_ablation | 44 | 4 | 0.1 | 1 | 3186.79 | 894.89 |
+
+Nenhuma configuração selecionada aplicou pesos de classe. M3 selecionou L1 na busca ampliada, enquanto o protocolo originalmente especificava L2. O ganho relativo de aproximadamente 1,55% em AP sobre M1 é descritivo. A tabela da 06.09 contém AP e Brier para todos os modelos. Os três baselines clássicos têm campos complementares ausentes nessa exportação. As rotinas 07.01, 07.08 e 07.11 recompõem e reconciliam essas medidas na mesma reserva. [Emenda operacional](../STAGE_07_ADAPTATION_AMENDMENT.md).

@@ -1,6 +1,6 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Progresso oficial em 30/11/2026: **5/10 etapas homologadas**. A conversa principal homologou a Etapa 05 após conferir o relatório publicado no GitHub.
+Progresso oficial em 01/12/2026 — **6/10 etapas homologadas**.
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
@@ -78,8 +78,12 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 
 ## Etapa 06 — Representações estáticas
 
-**Estado geral da Etapa 06** — `Aguardando homologação`. Nove execuções concluídas e conferidas exclusivamente em TRAIN.
+**Estado geral da Etapa 06** — `Homologada`. Nove execuções concluídas e conferidas exclusivamente em TRAIN.
 
-06.01–06.08 implementadas para execução independente em TRAIN. 06.09 consolida os oito ZIPs. Validação local em pequena escala; 06.01 testada no Colab (30/48 ajustes de busca válidos, 10/10 ajustes de estabilidade). 06.02 testada no Colab (44/48 ajustes de busca válidos e 14/14 ajustes de estabilidade). 06.04 testada no Colab (44/48 ajustes válidos, 10/10 de estabilidade). 06.06 testada no Colab (44/48 ajustes válidos, 14/14 de estabilidade). 06.03 testada no Colab (44/48 ajustes válidos, 14/14 de estabilidade). 06.07 testada no Colab (48/48 ajustes válidos, 10/10 de estabilidade). 06.05 testada no Colab (44/48 ajustes válidos, 10/10 de estabilidade). 06.08 testada no Colab (44/48 configurações válidas, 14/14 ajustes de estabilidade). Oito ZIPs conferidos. 06.09 testada no Colab e consolidação conferida. Etapas 07–10 pendentes.
+06.01–06.08 implementadas para execução independente em TRAIN. 06.09 consolida os oito ZIPs. Validação local em pequena escala; 06.01 testada no Colab (30/48 ajustes de busca válidos, 10/10 ajustes de estabilidade). 06.02 testada no Colab (44/48 ajustes de busca válidos e 14/14 ajustes de estabilidade). 06.04 testada no Colab (44/48 ajustes válidos, 10/10 de estabilidade). 06.06 testada no Colab (44/48 ajustes válidos, 14/14 de estabilidade). 06.03 testada no Colab (44/48 ajustes válidos, 14/14 de estabilidade). 06.07 testada no Colab (48/48 ajustes válidos, 10/10 de estabilidade). 06.05 testada no Colab (44/48 ajustes válidos, 10/10 de estabilidade). 06.08 testada no Colab (44/48 configurações válidas, 14/14 ajustes de estabilidade). Oito ZIPs conferidos. 06.09 testada no Colab e consolidação conferida. Homologação com ressalvas documentais registrada em 01/12/2026.
 
 [Relatório da Etapa 04](reports/STAGE_04_REPORT.md)
+
+## Etapa 07 — Adaptação temporal
+
+**Em andamento**. 07.01–07.11 implementadas. A execução científica no Colab e a homologação estão pendentes. [Relatório](reports/STAGE_07_REPORT.md).
