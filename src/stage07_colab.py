@@ -204,7 +204,11 @@ def colab(kind,persistent=False):
                     paths[r["kind"]].write_bytes(v)
             report = consolidation(paths.values(),context)
         else:
-            data = base.TrainData(cache)
+            from stage07_train_cache import load_train
+            directories = [Path("/content/quantumcredit/data/fm12_v3"), Path("/content")]
+            if persistent:
+                directories.extend([root/"data/fm12_v3", root])
+            data = load_train(cache,directories)
             closure.verify_splits(data,spec)
             scope = dict(context=context,libs=env["bibliotecas"],gpu=env["gpus_alocadas"])
             exp = Experiment(data,cache/"stage07_private"/kind,scope)
