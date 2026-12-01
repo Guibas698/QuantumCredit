@@ -78,8 +78,8 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 
 ## Etapa 06 — Representações estáticas
 
-**Estado geral da Etapa 06** — `Em andamento`. Execução autorizada no Colab exclusivamente em TRAIN.
+**Estado geral da Etapa 06** — `Aguardando homologação`. Nove execuções concluídas e conferidas exclusivamente em TRAIN.
 
-06.01–06.08 implementadas para execução independente em TRAIN. 06.09 consolida os oito ZIPs. Validação local em pequena escala; execuções reais pendentes no Colab. Etapas 07–10 pendentes.
+06.01–06.08 implementadas para execução independente em TRAIN. 06.09 consolida os oito ZIPs. Validação local em pequena escala; 06.01 testada no Colab (30/48 ajustes de busca válidos, 10/10 ajustes de estabilidade). 06.02 testada no Colab (44/48 ajustes de busca válidos e 14/14 ajustes de estabilidade). 06.04 testada no Colab (44/48 ajustes válidos, 10/10 de estabilidade). 06.06 testada no Colab (44/48 ajustes válidos, 14/14 de estabilidade). 06.03 testada no Colab (44/48 ajustes válidos, 14/14 de estabilidade). 06.07 testada no Colab (48/48 ajustes válidos, 10/10 de estabilidade). 06.05 testada no Colab (44/48 ajustes válidos, 10/10 de estabilidade). 06.08 testada no Colab (44/48 configurações válidas, 14/14 ajustes de estabilidade). Oito ZIPs conferidos. 06.09 testada no Colab e consolidação conferida. Etapas 07–10 pendentes.
 
 [Relatório da Etapa 04](reports/STAGE_04_REPORT.md)
