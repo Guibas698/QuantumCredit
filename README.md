@@ -133,3 +133,21 @@ Os oito experimentos usam o mesmo TRAIN e a mesma grade de 48 combinações. Gua
 | Experimento | Commit Hash | Configuração | Versão dos Dados | Dependências Principais | Relatório / Artefatos |
 |---|---|---|---|---|---|
 | *A preencher nas etapas definitivas (Etapa 02 constitui estudo piloto de viabilidade)* | — | — | `10.17632/bzr2rxttvz.3` | — | — |
+
+### Etapa 07 — Adaptação temporal
+
+Progresso homologado **6/10**. Execute 07.01–07.10 em qualquer ordem. A 07.11 recebe os dez ZIPs completos. Para retomar em outra sessão, ative a opção de Drive antes da execução.
+
+| Tarefa | Experimento | Colab |
+|---|---|---|
+| 07.01 | [M2 · Clássico adaptativo](notebooks/07_01_classical_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_01_classical_adaptive.ipynb) |
+| 07.02 | [M4 · Híbrido adaptativo](notebooks/07_02_hybrid_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_02_hybrid_adaptive.ipynb) |
+| 07.03 | [R4a · Controle RBF](notebooks/07_03_rbf_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_03_rbf_adaptive.ipynb) |
+| 07.04 | [R5a · Controle polinomial](notebooks/07_04_polynomial_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_04_polynomial_adaptive.ipynb) |
+| 07.05 | [R6a · Equivalente clássico](notebooks/07_05_exact_classical_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_05_exact_classical_adaptive.ipynb) |
+| 07.06 | [R7a · Sem emaranhamento](notebooks/07_06_no_entanglement_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_06_no_entanglement_adaptive.ipynb) |
+| 07.07 | [R3a · Quântico isolado](notebooks/07_07_quantum_only_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_07_quantum_only_adaptive.ipynb) |
+| 07.08 | [R1a · XGBoost adaptativo](notebooks/07_08_xgboost_adaptive.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_08_xgboost_adaptive.ipynb) |
+| 07.09 | [Ablação da adaptação](notebooks/07_09_adaptation_ablation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_09_adaptation_ablation.ipynb) |
+| 07.10 | [Atualização supervisionada defasada](notebooks/07_10_delayed_supervised_update.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_10_delayed_supervised_update.ipynb) |
+| 07.11 | [Consolidação](notebooks/07_11_consolidation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_11_consolidation.ipynb) |

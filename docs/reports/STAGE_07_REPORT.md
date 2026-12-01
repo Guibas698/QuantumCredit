@@ -18,3 +18,5 @@ Cada notebook exporta um ZIP com manifesto SHA-256, relatório e resumo. Nos exp
 A consolidação exporta métricas originais e calibradas, seis contrastes e a interação fatorial nos desenhos otimizado e controlado. Valores positivos de diferença orientada favorecem o primeiro termo para AP e Brier. A 07.11 reconcilia AP e Brier dos três baselines antes de incorporar as métricas complementares. A configuração fixa do contraste controlado e as regras completas constam na [emenda operacional](../STAGE_07_ADAPTATION_AMENDMENT.md).
 
 **Resultados medidos no Colab** — pendentes. Para homologação, conferir os dez manifestos individuais e a consolidação, cobertura da grade, custos, estabilidade, falhas e diagnósticos. Encaminhar à conversa principal para decisão.
+
+Validação local da revisão a2788c4 — 90 testes aprovados. Os onze notebooks passaram pela validação de estrutura e compilação das células. Um ensaio pequeno percorreu seleção de alpha, calibração, avaliação, exportação do ZIP e releitura com verificação de hashes.
