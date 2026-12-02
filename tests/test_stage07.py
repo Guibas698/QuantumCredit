@@ -65,3 +65,13 @@ def test_references_and_incomplete():
     assert len(ctx["stage06"])==9
     with pytest.raises(ValueError):
         runner.consolidation([],ctx)
+
+
+def test_consolidation_accepts_only_published_inputs_and_equal_evidence():
+    current = dict(provenance=dict(commit="reader",train_sha="a"),splits={"dev":"b"})
+    for commit in runner.INPUT_REVISIONS:
+        actual = dict(current,provenance=dict(current["provenance"],commit=commit))
+        assert runner.compatible_input(actual,current)
+        assert not runner.compatible_input(dict(actual,splits={}),current)
+        assert not runner.compatible_input(dict(actual,provenance=dict(actual["provenance"],train_sha="z")),current)
+    assert not runner.compatible_input(current,current)

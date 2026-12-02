@@ -115,12 +115,24 @@ def validate_search(kind, report, refs):
         raise ValueError("Avaliação incompleta")
 
 
+# Revisões fixadas nos notebooks 07.01–07.10 antes e depois da correção do cache.
+INPUT_REVISIONS = {"a2788c49330743412d0a238b7230f1b6542264bc",
+                   "b08c7be06236c2a60aac62267a52bb6ffabe5238"}
+
+
+def compatible_input(actual, expected):
+    revision = actual.get("provenance", {}).get("commit")
+    if revision not in INPUT_REVISIONS:
+        return False
+    return actual == dict(expected, provenance=dict(expected["provenance"], commit=revision))
+
+
 def consolidation(paths, context):
     reports = {}
     for p in paths:
         r = base.read_bundle(p)
         k = r["kind"]
-        if k in reports or k not in KINDS or r["context"]!=context or r["status"]!="complete":
+        if k in reports or k not in KINDS or not compatible_input(r["context"],context) or r["status"]!="complete":
             raise ValueError("Entrada incompatível: "+k)
         reports[k] = r
     if set(reports)!=set(KINDS):
@@ -158,6 +170,7 @@ def consolidation(paths, context):
             metrics.append(dict(design="baseline_reproduced",model=family,variant=v,
                                 **{k:x for k,x in new[v].items() if np.isscalar(x)}))
     return dict(status="complete",contrasts=rows,metrics=metrics,
+                input_revisions={k:r["context"]["provenance"]["commit"] for k,r in reports.items()},
                 inputs={k:base.signature(r) for k,r in reports.items()})
 
 
@@ -199,7 +212,7 @@ def colab(kind,persistent=False):
                 print("Importe os ZIPs completos:",sorted(missing))
                 for v in files.upload().values():
                     r = base.read_bundle(BytesIO(v))
-                    if r["kind"] not in missing or r["context"]!=context or r["status"]!="complete":
+                    if r["kind"] not in missing or not compatible_input(r["context"],context) or r["status"]!="complete":
                         raise ValueError("ZIP incompatível")
                     paths[r["kind"]].write_bytes(v)
             report = consolidation(paths.values(),context)
