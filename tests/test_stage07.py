@@ -75,3 +75,18 @@ def test_consolidation_accepts_only_published_inputs_and_equal_evidence():
         assert not runner.compatible_input(dict(actual,splits={}),current)
         assert not runner.compatible_input(dict(actual,provenance=dict(actual["provenance"],train_sha="z")),current)
     assert not runner.compatible_input(current,current)
+
+
+def test_export_consolidation_with_archived_colab_inputs(tmp_path):
+    paths = sorted(runner.ARCHIVES.glob("07*/*.zip"))
+    inputs = [p for p in paths if p.stem.removeprefix("QuantumCredit_07_") in runner.KINDS]
+    if len(inputs) != len(runner.KINDS):
+        pytest.skip("Requer os dez ZIPs individuais arquivados")
+    _, _, ctx = runner.references()
+    report = runner.consolidation(inputs, ctx)
+    report.update(kind="consolidation", summary="Teste de exportação")
+    exported = runner.base.read_bundle(runner.bundle(tmp_path, report))
+    keys = {(row["design"], row["model"], row["variant"]) for row in exported["metrics"]}
+    assert len(keys) == len(exported["metrics"]) == 44
+    assert ("optimized", "M1", "raw") in keys and ("optimized", "M3", "sigmoid") in keys
+    assert len(exported["contrasts"]) == 28

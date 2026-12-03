@@ -142,7 +142,7 @@ def consolidation(paths, context):
         validate_search(k,reports[k],refs)
     static_table = pd.read_csv(next(REPORTS.glob("*consolidation/comparacao.csv")))
     def archived(model):
-        return static_table.loc[static_table.model.eq(model)].set_index("variant").to_dict("index")
+        return static_table.loc[static_table.model.eq(model)].drop(columns="model").set_index("variant").to_dict("index")
     rows,metrics = [],[]
     for design in ("optimized","matched"):
         models = {}
