@@ -51,3 +51,5 @@ O usuário dispõe de Colab pago com seleção entre modelos de GPU. A T4 de 15.
 Da Etapa 05 em diante, organizar um notebook por modelo ou grupo experimental, com botão no README, código compartilhado em src/, checkpoint verificável e ZIP agregado por execução. Aplicar a mesma organização às futuras etapas quânticas e adaptativas. Manter orçamento comparável, seleção, calibração e avaliação separadas e registrar tentativas malsucedidas.
 
 Para retomar a 07.5, consultar o [plano](docs/reports/STAGE_07_5_REPORT.md), a [pesquisa](docs/research/STAGE_07_5_OPTIMIZATION_RESEARCH.md) e o catálogo do README. Registrar cada ZIP recebido e suas assinaturas no checklist. A 13 gera a versão medida do relatório. As hipóteses e margens confirmatórias anteriores continuam congeladas.
+
+A revisão de execução dos 13 notebooks da 07.5 é 0c930a3. O estado de cada entrega deve distinguir validação local em fixture, execução real no Colab e homologação da conversa principal.

@@ -32,3 +32,7 @@ Os estudos Optuna usam SQLite local e exportam um snapshot consistente após cad
 Cada ZIP público contém somente agregados, proveniência, versões, sementes, resumo e manifesto. Resultados de busca incluem configuração, métricas por fold, custo, erros, estabilidade e fronteira. A 12 registra o diagnóstico e a decisão do ensemble. A 13 exporta tabelas CSV, figura e a versão preenchida de STAGE_07_5_REPORT.md. Arquivar os arquivos após validação dos hashes e registrar resultados negativos e custos. A Etapa 08 exige homologação e autorização específicas.
 
 [Plano executável](../../configs/stage075_design.json) · [Pesquisa direcionada](../research/STAGE_07_5_OPTIMIZATION_RESEARCH.md)
+
+## Validação de entrega · 05/12/2026
+
+Motor experimental em 0c930a327b10f8c1810b516e28296dadc2ee5c80. A suíte local concluiu 119 testes, incluindo 21 da 07.5. Os 13 notebooks passaram pela validação de esquema, compilação das células e conferência da revisão. A entrada 01 exportou um ZIP verificável em uma fixture pequena. A suíte emitiu avisos de bibliotecas, incluindo a opção de exibição iprint do otimizador. Alertas de convergência dos classificadores são tratados como falhas. As métricas científicas e os custos no Colab ainda dependem dos ZIPs reais.

@@ -2,7 +2,7 @@
 
 Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
 
-**Histórico da Etapa 03:** Etapa 03 — Consolidação do Protocolo Científico e Experimental  
+**Histórico da Etapa 03:** Etapa 03 — Consolidação do Protocolo Científico e Experimental
 **Objetivo:** Fundamentar teoricamente a codificação angular adaptativa sob mudança distribucional, os controles matemáticos clássicos para circuitos quânticos parametrizados e o protocolo estatístico/temporal em risco de crédito, sem afirmar originalidade absoluta nem presumir vantagem quântica.
 
 ---

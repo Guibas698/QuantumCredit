@@ -44,3 +44,5 @@ O projeto **QuantumCredit** investiga a aplicação científica e estritamente r
 ## Retomada da etapa complementar
 
 No FM12 Red, a reserva Q4 já foi descrita na Etapa 07. A 07.5 usa validação temporal Q1 → Q2 e Q1–Q2 → Q3. O arquivo de fixação dos candidatos precede o acesso preditivo a Q4. As metas de AP e ROC-AUC são aspiracionais. [Desenho, critérios e orçamento](reports/STAGE_07_5_REPORT.md).
+
+Entrega de 05/12/2026: 13 notebooks independentes por tarefa vinculados ao motor 0c930a3. Os dez ZIPs e o consolidado da Etapa 07 continuam disponíveis como evidência da homologação em 7/10.

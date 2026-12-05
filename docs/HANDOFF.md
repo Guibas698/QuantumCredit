@@ -2,14 +2,14 @@
 
 1. Atualização de entrega em 05/12/2026.
 2. Codex.
-3. Arquivos auditados em 3a0825d; consolidador 274d771.
+3. Arquivos auditados em 3a0825d; consolidador 274d771. Os 13 notebooks da 07.5 usam o motor 0c930a3.
 4. Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
 5. Otimizar AP com controle de Brier e calibração em validação temporal.
 6. Dez execuções da Etapa 07 no Colab, consolidação local e auditoria homologada. Pesquisa e implementação da 07.5 concluídas.
 7. Executar 07.5.01 a 07.5.11 no Colab, depois 12 e 13. Registrar os treze ZIPs e o relatório medido.
 8. Motor em src/stage075_*.py, plano e manifesto em configs/stage075_*. Referências históricas em resultados_experimentos_colab/07_etapa_adaptativa.
 9. 1.032 configurações, 906 válidas, 126 inválidas.
-10. Testes leves em tests/test_stage075.py cobrem NumPy/PennyLane, gradientes, folds, modelos, retomada e consolidação em fixtures pequenas.
+10. Suíte local: 119 testes aprovados em 05/12/2026. Os testes em tests/test_stage075.py cobrem NumPy/PennyLane, gradientes, folds, modelos, retomada e consolidação em fixtures pequenas.
 11. M4: C=0,1, fração L1=0,25, alpha=0,5. AP reservada 0,03601028.
 12. Fontes primárias: ZIPs da etapa e STAGE_07_REPORT.md.
 13. Colab pago, Drive opcional. ZIPs públicos contêm agregados.

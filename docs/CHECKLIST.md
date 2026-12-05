@@ -92,3 +92,5 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 ## Etapa complementar 07.5 — Otimização exploratória
 
 **Implementada para execução no Colab**. Tarefas 01–11 independentes; 12 importa as onze saídas; 13 importa as doze e gera o relatório consolidado. Pendências: execuções reais, conferência dos manifestos, resultados, custos e decisão científica. Progresso oficial 7/10. [Plano de execução](reports/STAGE_07_5_REPORT.md).
+
+Entrega de 05/12/2026: 119 testes locais aprovados, 13 notebooks com revisão fixada e manifestos conferidos. Aguardar os ZIPs do Colab.
