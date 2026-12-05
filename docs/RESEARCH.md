@@ -1,6 +1,8 @@
 # Revisão Bibliográfica e Posicionamento Teórico (`RESEARCH.md`)
 
-**Etapa:** Etapa 03 — Consolidação do Protocolo Científico e Experimental  
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+
+**Histórico da Etapa 03:** Etapa 03 — Consolidação do Protocolo Científico e Experimental  
 **Objetivo:** Fundamentar teoricamente a codificação angular adaptativa sob mudança distribucional, os controles matemáticos clássicos para circuitos quânticos parametrizados e o protocolo estatístico/temporal em risco de crédito, sem afirmar originalidade absoluta nem presumir vantagem quântica.
 
 ---
@@ -70,3 +72,7 @@ Estudos recentes aplicaram circuitos variacionais e kernels quânticos a *credit
 - Pouca atenção é dada à equivalência analítica exata entre circuitos rasos comutativos e polinômios trigonométricos clássicos, bem como à saturação da codificação $\arctan$ sob deslocamento macroeconômico de covariáveis.
 
 > **Posicionamento cauteloso (sem alegação de originalidade absoluta, vantagem quântica ou melhora garantida):** O `QuantumCredit` não reivindica vantagem quântica computacional ou preditiva nem assume que a adaptação melhore necessariamente o desempenho. Sua contribuição metodológica reside em formular e testar rigorosamente — com controles clássicos exatos e não lineares estáticos e adaptativos de igual orçamento dimensional sobre `1,47 milhão` de contratos hipotecários reais — os efeitos principais e a interação fatorial entre uma **codificação angular adaptativa suavizada e causalmente restrita (`E2`)** e uma arquitetura não comutativa (`QFM_NC_2L`) sob deslocamento temporal entre safras.
+
+## Etapa 07.5
+
+A investigação liga as decisões sobre seleção de entradas, escala angular, modelos tabulares e calibração às fontes primárias. [Pesquisa direcionada e referências](research/STAGE_07_5_OPTIMIZATION_RESEARCH.md).

@@ -1,11 +1,12 @@
 # Contexto Científico e Arquitetura Experimental — `QuantumCredit`
 
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+
 ## 1. Visão Geral e Fronteira de Escopo
 
 O projeto **QuantumCredit** investiga a aplicação científica e estritamente reproduzível de **Machine Learning clássico**, **Quantum Feature Maps**, **circuitos quânticos simulados**, **modelos híbridos clássico-quânticos** e **adaptação temporal** à avaliação de risco de inadimplência em concessão de crédito.
 
 - **Independência em relação ao `QuantumAML`:** O projeto `QuantumAML` permanece completamente isolado e intocado.
-- **Estado atual (Etapa 03 — `03.9`):** Protocolo científico e experimental **`v1.1` congelado** (condicionado à confirmação final da conversa principal; progresso **3/10 etapas**), após conclusão e homologação das Etapas 01 e 02 sobre o dataset **Freddie Mac — FM DataV2 (`FM12 Red`)** no **Google Colab da conta do usuário** (sem contratar serviços pagos adicionais). Não assumimos superioridade ou vantagem quântica, não alegamos *concept drift* comprovado apenas por mudanças marginais ou de prevalência e não atribuímos causalidade pandêmica às variações observadas em `OOU`.
 
 ---
 
@@ -39,3 +40,7 @@ O projeto **QuantumCredit** investiga a aplicação científica e estritamente r
 2. Mushava, J. (2023). *Credit scoring with class imbalance data: An out-of-sample and out-of-time perspective* (Version 3). **Mendeley Data**. https://doi.org/10.17632/bzr2rxttvz.3
 3. Freddie Mac (2023). *Single-Family Loan-Level Dataset General User Guide*. https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset
 4. Levantamento exploratório inicial sobre QML em crédito (registrado na Etapa 01): [Quantum Machine Learning for Credit Scoring](https://www.mdpi.com/2227-7390/12/9/1391) · [Empowering Credit Scoring Systems with Quantum-Enhanced Machine Learning](https://arxiv.org/abs/2404.00015)
+
+## Retomada da etapa complementar
+
+No FM12 Red, a reserva Q4 já foi descrita na Etapa 07. A 07.5 usa validação temporal Q1 → Q2 e Q1–Q2 → Q3. O arquivo de fixação dos candidatos precede o acesso preditivo a Q4. As metas de AP e ROC-AUC são aspiracionais. [Desenho, critérios e orçamento](reports/STAGE_07_5_REPORT.md).

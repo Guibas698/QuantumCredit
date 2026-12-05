@@ -1,0 +1,37 @@
+{
+  "stage": "07.5",
+  "files": {
+    "configs/stage075_design.json": {
+      "sha256": "59c846d399b31d8a0b9af3a7be5af5fca75a5bfee79020c9ea2a9ae009bc9767",
+      "bytes": 1074
+    },
+    "configs/stage075_requirements.txt": {
+      "sha256": "f9957ab3e3a03a3d3793658f00ebb8394580dd5fb3860d37b180eb646fa087e7",
+      "bytes": 217
+    },
+    "docs/research/STAGE_07_5_OPTIMIZATION_RESEARCH.md": {
+      "sha256": "a6d35d693d45de732297c99fe719e4ddca073e4b02db2d7e90c405f68d6e05c5",
+      "bytes": 6562
+    },
+    "src/stage075_colab.py": {
+      "sha256": "b38f61109efdf87017aa32498d723f51eb67a23ed510e50fd6b24d8ec5003928",
+      "bytes": 17379
+    },
+    "src/stage075_features.py": {
+      "sha256": "44a011bededcdf72739f7ead56c75969fde17febf20e64122f2912df28d6b970",
+      "bytes": 7933
+    },
+    "src/stage075_launcher.py": {
+      "sha256": "1dd68cb8f963d770da7b571615e9a3750965c72bb39936636a06d333af053943",
+      "bytes": 1713
+    },
+    "src/stage075_models.py": {
+      "sha256": "cd266d14bbdd966fc7c7a862d671621cab5658ac711eb15960e409e6aba60022",
+      "bytes": 11858
+    },
+    "src/stage075_search.py": {
+      "sha256": "df34ba94152edef7b25e58c06b3d0575c0a82a1773db40a5c73092095dbb0c9a",
+      "bytes": 11004
+    }
+  }
+}

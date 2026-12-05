@@ -1,5 +1,7 @@
 # QuantumCredit
 
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+
 Repositório científico compartilhado para desenvolvimento colaborativo entre **OpenAI Codex**, **Google Antigravity** e demais agentes autorizados, sob coordenação da conversa principal de planejamento científico.
 
 ## Governança e Navegação Rápida
@@ -136,7 +138,7 @@ Os oito experimentos usam o mesmo TRAIN e a mesma grade de 48 combinações. Gua
 
 ### Etapa 07 — Adaptação temporal
 
-Progresso homologado **6/10**. Execute 07.01–07.10 em qualquer ordem. A 07.11 recebe os dez ZIPs completos. Para retomar em outra sessão, ative a opção de Drive antes da execução.
+Etapa 07 homologada. Execute 07.01–07.10 em qualquer ordem. A 07.11 recebe os dez ZIPs completos. Para retomar em outra sessão, ative a opção de Drive antes da execução.
 
 | Tarefa | Experimento | Colab |
 |---|---|---|

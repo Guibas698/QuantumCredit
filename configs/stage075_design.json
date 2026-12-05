@@ -1,0 +1,19 @@
+{
+  "stage": "07.5",
+  "status": "exploratory",
+  "dataset": "FM12 Red v3 TRAIN 2016",
+  "primary_seed": 202603,
+  "tuning": "fit Q1, evaluate Q2",
+  "outer": "fit Q1-Q2, evaluate Q3",
+  "post_lock": "fit Q1-Q3, descriptive assessment on the archived 14234 Q4 assessment loans",
+  "calibration": "Last eligible training quarter: hash buckets 80-99 withheld from all feature/learner fits",
+  "selection": "Maximize raw AP under best valid Brier + the archived internal logistic selection tolerance; ties by Brier, log loss and trial number",
+  "hours_search_projection_per_notebook": 4,
+  "trial_caps_per_arm": [1,6,20,120,160,150,150,16,20,16,24],
+  "benchmark_train_fraction": 0.1,
+  "stability_seed_offset": 10,
+  "stability_train_fraction": 0.5,
+  "ensemble": "Best classical and hybrid by Q2 AP, correlation below 0.995 on Q3. Fit meta-model in Q3 hash 0-49; require AP above both members and Brier within selection tolerance of the better member in each of Q3 buckets 50-74 and 75-99.",
+  "targets": {"AP": 0.047, "ROC_AUC": [0.75,0.80]},
+  "external_partitions": []
+}

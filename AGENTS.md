@@ -1,5 +1,7 @@
 # QuantumCredit — Instruções Permanentes para Agentes (`AGENTS.md`)
 
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+
 Instruções obrigatórias e concisas para **OpenAI Codex**, **Google Antigravity** e demais agentes. O repositório é a fonte primária de contexto compartilhado; nunca dependa apenas do histórico da conversa.
 
 ## 1. Objetivos do Projeto
@@ -47,3 +49,5 @@ Estados permitidos em [docs/CHECKLIST.md](docs/CHECKLIST.md): `Pendente` | `Em a
 O usuário dispõe de Colab pago com seleção entre modelos de GPU. A T4 de 15.360 MiB foi observada na Etapa 04. Registrar modelo, VRAM, backend e dispositivo efetivamente usados em cada sessão. Medir o benefício de CUDA para XGBoost e priorizar CPU para regressão logística. Novas compras dependem de autorização.
 
 Da Etapa 05 em diante, organizar um notebook por modelo ou grupo experimental, com botão no README, código compartilhado em src/, checkpoint verificável e ZIP agregado por execução. Aplicar a mesma organização às futuras etapas quânticas e adaptativas. Manter orçamento comparável, seleção, calibração e avaliação separadas e registrar tentativas malsucedidas.
+
+Para retomar a 07.5, consultar o [plano](docs/reports/STAGE_07_5_REPORT.md), a [pesquisa](docs/research/STAGE_07_5_OPTIMIZATION_RESEARCH.md) e o catálogo do README. Registrar cada ZIP recebido e suas assinaturas no checklist. A 13 gera a versão medida do relatório. As hipóteses e margens confirmatórias anteriores continuam congeladas.

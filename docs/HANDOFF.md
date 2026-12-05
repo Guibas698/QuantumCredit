@@ -1,23 +1,23 @@
 # Transferência entre agentes — QuantumCredit
 
-1. Data — 01/12/2026.
-2. Responsável — OpenAI Codex.
-3. Referência — resultados da Etapa 06 em 4c0d685.
-4. Estado — Etapa 06 homologada com ressalvas documentais. Etapa 07 em andamento, progresso 6/10.
-5. Objetivo — investigar a adaptação causal no desenvolvimento e nas três reservas de TRAIN.
-6. Concluído — auditoria de nove ZIPs, emenda, implementação dos onze notebooks.
-7. Pendente — execução pelo usuário no Colab, conferência dos onze novos ZIPs e homologação.
-8. Arquivos — src/stage07.py, src/stage07_colab.py, notebooks/07_*, tests/test_stage07.py e relatórios 06 e 07.
-9. Verificações — hashes, causalidade, chave de cache, modos congelados e comparações orientadas.
-10. Testes — suíte local com fixtures pequenas e referências agregadas arquivadas.
-11. Resultados — as margens v1.2 permanecem no registro original. M3 selecionou L1. Resultados empíricos da Etapa 07 pendentes.
-12. Artefatos — resultados_experimentos_colab/06_* e results/stage06.
-13. Colab — 07.01 a 07.10 independentes, 07.11 importa os dez ZIPs. Drive opcional.
-14. Limite — apenas TRAIN e fixture controlada de maturidade. Conclusões descritivas.
-15. Dependências — ZIPs e hashes das Etapas 05 e 06, protocolo congelado e motor adaptativo da Etapa 03.
-16. Próxima ação — executar os notebooks e inspecionar os resultados da consolidação.
-17. Aceite — homologação científica pela conversa principal após os resultados.
-18. Git — código experimental fixado por revisão nos notebooks publicados.
+1. Atualização de entrega em 05/12/2026.
+2. Codex.
+3. Arquivos auditados em 3a0825d; consolidador 274d771.
+4. Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+5. Otimizar AP com controle de Brier e calibração em validação temporal.
+6. Dez execuções da Etapa 07 no Colab, consolidação local e auditoria homologada. Pesquisa e implementação da 07.5 concluídas.
+7. Executar 07.5.01 a 07.5.11 no Colab, depois 12 e 13. Registrar os treze ZIPs e o relatório medido.
+8. Motor em src/stage075_*.py, plano e manifesto em configs/stage075_*. Referências históricas em resultados_experimentos_colab/07_etapa_adaptativa.
+9. 1.032 configurações, 906 válidas, 126 inválidas.
+10. Testes leves em tests/test_stage075.py cobrem NumPy/PennyLane, gradientes, folds, modelos, retomada e consolidação em fixtures pequenas.
+11. M4: C=0,1, fração L1=0,25, alpha=0,5. AP reservada 0,03601028.
+12. Fontes primárias: ZIPs da etapa e STAGE_07_REPORT.md.
+13. Colab pago, Drive opcional. ZIPs públicos contêm agregados.
+14. Q4 já inspecionado; usar só após fixar candidatos.
+15. Preservar protocolo v1.1 e emenda v1.2.
+16. Iniciar pelo notebook 07.5.01 no catálogo do README. Verificar o protocolo e os hashes ao receber execuções. O relatório atual é um protocolo; a versão com resultados será exportada no ZIP da 13.
+17. Somente a conversa principal homologa resultados e autoriza 08.
+18. Conservar as revisões imutáveis dos produtores.
 
 ## Histórico preservado da transição anterior
 

@@ -1,6 +1,7 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Progresso oficial em 01/12/2026 — **6/10 etapas homologadas**.
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
@@ -86,4 +87,8 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 
 ## Etapa 07 — Adaptação temporal
 
-**Em andamento**. 07.01–07.11 implementadas. A execução científica no Colab e a homologação estão pendentes. [Relatório](reports/STAGE_07_REPORT.md).
+**Homologada**. 07.01–07.11 implementadas. Todos os dez ZIPs individuais conferidos e arquivados: 07.01 (clássico), 07.02 (híbrido), 07.03 (RBF), 07.04 (polinomial), 07.05 (equivalente clássico), 07.06 (sem emaranhamento), 07.07 (quântico isolado), 07.08 (XGBoost), 07.09 (ablação) e 07.10 (atualização defasada). 07.11 consolidada localmente a partir dos dez ZIPs do Colab. Manifesto conferido. Auditoria homologada. [Relatório](reports/STAGE_07_REPORT.md).
+
+## Etapa complementar 07.5 — Otimização exploratória
+
+**Implementada para execução no Colab**. Tarefas 01–11 independentes; 12 importa as onze saídas; 13 importa as doze e gera o relatório consolidado. Pendências: execuções reais, conferência dos manifestos, resultados, custos e decisão científica. Progresso oficial 7/10. [Plano de execução](reports/STAGE_07_5_REPORT.md).
