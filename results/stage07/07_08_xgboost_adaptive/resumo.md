@@ -1,0 +1,1 @@
+Etapa 07 · xgboost_adaptive · complete. Resultados internos ou validação controlada.

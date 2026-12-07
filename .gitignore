@@ -102,3 +102,11 @@ Desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+!resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_*.zip
+!results/stage07/**/*.csv
+!results/stage07_5/**/*.csv
+results/stage07/**/*.parquet
+results/stage07/**/*.zip
+results/stage07_5/**/*.parquet
+results/stage07_5/**/*.zip

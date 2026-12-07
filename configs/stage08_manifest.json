@@ -1,0 +1,3573 @@
+{
+  "stage": "08",
+  "status": "preparada; execução externa depende da última homologação",
+  "models": {
+    "R0": {
+      "rep": "classical",
+      "mode": "static",
+      "alpha": 0,
+      "family": "dummy",
+      "params": {
+        "strategy": "prior"
+      },
+      "device": "cpu"
+    },
+    "M1": {
+      "rep": "classical",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "R1s": {
+      "rep": "classical",
+      "mode": "static",
+      "alpha": 0,
+      "family": "xgboost",
+      "params": {
+        "colsample_bytree": 0.7,
+        "gamma": 0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "min_child_weight": 15,
+        "n_estimators": 150,
+        "reg_alpha": 1,
+        "reg_lambda": 5,
+        "scale_pos_weight": 1,
+        "subsample": 0.7
+      },
+      "device": "cpu"
+    },
+    "M2": {
+      "rep": "classical",
+      "mode": "causal_damped",
+      "alpha": 0.75,
+      "family": "logistic",
+      "params": {
+        "C": 100,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "M4": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0.25
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "R4a": {
+      "rep": "hybrid_rbf",
+      "mode": "causal_damped",
+      "alpha": 0.75,
+      "family": "logistic",
+      "params": {
+        "C": 0.01,
+        "class_weight": null,
+        "l1_ratio": 0.25
+      },
+      "device": "cpu"
+    },
+    "R5a": {
+      "rep": "hybrid_poly",
+      "mode": "causal_damped",
+      "alpha": 0.75,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "R6a": {
+      "rep": "hybrid_exact_1l",
+      "mode": "causal_damped",
+      "alpha": 0.75,
+      "family": "logistic",
+      "params": {
+        "C": 100,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "R7a": {
+      "rep": "hybrid_qfm_noent",
+      "mode": "causal_damped",
+      "alpha": 0.75,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 1
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 18,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_Prod",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 0,
+        "circuit_depth": 3,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 produtos separáveis <Z_i><Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Estado produto sem portas CNOT (controle de separabilidade para isolar o papel do emaranhamento)."
+      }
+    },
+    "M3": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 1
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "R4s": {
+      "rep": "hybrid_rbf",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.01,
+        "class_weight": null,
+        "l1_ratio": 0.75
+      },
+      "device": "cpu"
+    },
+    "R5s": {
+      "rep": "hybrid_poly",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "R6s": {
+      "rep": "hybrid_exact_1l",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "R7s": {
+      "rep": "hybrid_qfm_noent",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 1
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 18,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_Prod",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 0,
+        "circuit_depth": 3,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 produtos separáveis <Z_i><Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Estado produto sem portas CNOT (controle de separabilidade para isolar o papel do emaranhamento)."
+      }
+    },
+    "R1a": {
+      "rep": "classical",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "xgboost",
+      "params": {
+        "colsample_bytree": 1,
+        "gamma": 0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "n_estimators": 300,
+        "reg_alpha": 0.1,
+        "reg_lambda": 15,
+        "scale_pos_weight": 1,
+        "subsample": 0.7
+      },
+      "device": "cpu"
+    },
+    "R2": {
+      "rep": "pca_linear",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 100,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "R3s": {
+      "rep": "quantum_only",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.001,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "R3a": {
+      "rep": "quantum_only",
+      "mode": "causal_damped",
+      "alpha": 0.25,
+      "family": "logistic",
+      "params": {
+        "C": 0.001,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "controlled_M1": {
+      "rep": "classical",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_M2": {
+      "rep": "classical",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_M4": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "controlled_R4a": {
+      "rep": "hybrid_rbf",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R5a": {
+      "rep": "hybrid_poly",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R6a": {
+      "rep": "hybrid_exact_1l",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R7a": {
+      "rep": "hybrid_qfm_noent",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 18,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_Prod",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 0,
+        "circuit_depth": 3,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 produtos separáveis <Z_i><Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Estado produto sem portas CNOT (controle de separabilidade para isolar o papel do emaranhamento)."
+      }
+    },
+    "controlled_M3": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "controlled_R4s": {
+      "rep": "hybrid_rbf",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R5s": {
+      "rep": "hybrid_poly",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R6s": {
+      "rep": "hybrid_exact_1l",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R7s": {
+      "rep": "hybrid_qfm_noent",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 18,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_Prod",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 0,
+        "circuit_depth": 3,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 produtos separáveis <Z_i><Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Estado produto sem portas CNOT (controle de separabilidade para isolar o papel do emaranhamento)."
+      }
+    },
+    "controlled_R2": {
+      "rep": "pca_linear",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "controlled_R3s": {
+      "rep": "quantum_only",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "controlled_R3a": {
+      "rep": "quantum_only",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "M2_E0": {
+      "rep": "classical",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "M2_E1": {
+      "rep": "classical",
+      "mode": "causal_full",
+      "alpha": 1,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "M2_E3": {
+      "rep": "classical",
+      "mode": "transductive_batch",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu"
+    },
+    "M4_E0": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "M4_E1": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "causal_full",
+      "alpha": 1,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "M4_E3": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "transductive_batch",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "M4ang": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "linear": false,
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "M4lin": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "causal_damped",
+      "alpha": 0.5,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "angular": false,
+      "quantum_resources": {
+        "n_qubits": 6,
+        "gates": 30,
+        "observables": 11,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 2,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n) em tempo e O(2^n) em memória; tratável para n pequeno (4-16 qubits), sem execução em hardware quântico físico e sem alegação de vantagem computacional quântica."
+      }
+    },
+    "explore_04_classic": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "C": 4.9069683571857405,
+          "family": "logistic",
+          "l1_ratio": 0.0,
+          "tol": 3e-05,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.75,
+          "arm": "classic",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "trial": 2,
+      "lock_reference": "candidates.04/classic (shortlist aprovado)"
+    },
+    "explore_05_original": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "child": 24,
+          "col": 0.6141171747308758,
+          "depth": 2,
+          "family": "xgb",
+          "gamma": 0.5014102934601734,
+          "l1": 0.06604376277889137,
+          "l2": 12.23109933409721,
+          "lr": 0.04326637590945271,
+          "sub": 0.7301112193211996,
+          "trees": 200,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "classic",
+          "derived": false,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "trial": 81,
+      "lock_reference": "candidates.05/original (shortlist aprovado)"
+    },
+    "explore_06_hybrid": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "bins": 128,
+          "depth": 5,
+          "family": "cat",
+          "l2": 11.563053292635505,
+          "lr": 0.03809843290319193,
+          "random": 1.5034340798581525,
+          "temp": 0.30823497732400273,
+          "trees": 300,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "hybrid",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "trial": 73,
+      "quantum_resources": {
+        "n_qubits": 6,
+        "implementation": "stage075_features.operations; parâmetros do circuito no manifesto",
+        "architecture": "QFM_NC_Stage075_Default6q",
+        "gates": 30,
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 1,
+        "observables": 11,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "backend": "NumPy statevector analítico em lotes de 256 (CPU)",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Extração híbrida exploratória simulada classicamente em CPU; sem execução em hardware quântico real."
+      },
+      "lock_reference": "candidates.06/hybrid (shortlist aprovado)"
+    },
+    "explore_07_hybrid": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "child": 220,
+          "col": 0.8046944425589038,
+          "depth": 3,
+          "family": "lgb",
+          "l1": 0.0019925848212560024,
+          "l2": 13.92328206784111,
+          "leaves": 8,
+          "lr": 0.020740209658585192,
+          "sub": 0.6850302805813248,
+          "trees": 200,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "hybrid",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "trial": 115,
+      "quantum_resources": {
+        "n_qubits": 6,
+        "implementation": "stage075_features.operations; parâmetros do circuito no manifesto",
+        "architecture": "QFM_NC_Stage075_Default6q",
+        "gates": 30,
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 1,
+        "observables": 11,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "backend": "NumPy statevector analítico em lotes de 256 (CPU)",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Extração híbrida exploratória simulada classicamente em CPU; sem execução em hardware quântico real."
+      },
+      "lock_reference": "candidates.07/hybrid (shortlist aprovado)"
+    },
+    "M3_4q": {
+      "rep": "hybrid_qfm_nc",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 0.1,
+        "class_weight": null,
+        "l1_ratio": 1
+      },
+      "device": "cpu",
+      "n_qubits": 4,
+      "quantum_resources": {
+        "n_qubits": 4,
+        "gates": 20,
+        "observables": 7,
+        "backend": "NumPy analítico",
+        "architecture": "QFM_NC_2L",
+        "single_qubit_gates": 12,
+        "entangling_cnot_gates": 8,
+        "circuit_depth": 11,
+        "encoding_layers": 2,
+        "observable_spec": "4 locais <Z_i> + 3 vizinhos <Z_i Z_{i+1}>",
+        "statevector_dimension": 16,
+        "scalability_limitations": "Simulação clássica de vetor de estado em CPU O(N * portas * 2^n); ablação compacta de 4 qubits."
+      }
+    },
+    "M1_enriched": {
+      "rep": "classical",
+      "mode": "static",
+      "alpha": 0,
+      "family": "logistic",
+      "params": {
+        "C": 1,
+        "class_weight": null,
+        "l1_ratio": 0
+      },
+      "device": "cpu",
+      "enrichment": 0.05
+    },
+    "explore_04_hybrid": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "C": 4.9069683571857405,
+          "family": "logistic",
+          "l1_ratio": 0.0,
+          "tol": 3e-05,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.75,
+          "arm": "hybrid",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "candidates.04/hybrid == matched/04/hybrid",
+      "trial": 2,
+      "quantum_resources": {
+        "n_qubits": 6,
+        "implementation": "stage075_features.operations; parâmetros do circuito no manifesto",
+        "architecture": "QFM_NC_Stage075_Default6q",
+        "gates": 30,
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 1,
+        "observables": 11,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "backend": "NumPy statevector analítico em lotes de 256 (CPU)",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Extração híbrida exploratória simulada classicamente em CPU; sem execução em hardware quântico real."
+      }
+    },
+    "explore_04_trig": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "C": 4.9069683571857405,
+          "family": "logistic",
+          "l1_ratio": 0.0,
+          "tol": 3e-05,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.75,
+          "arm": "trig",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "candidates.04/trig == matched/04/trig",
+      "trial": 2
+    },
+    "explore_05_matched_derived": {
+      "engine": "stage075",
+      "config": {
+        "rep": {
+          "alpha": 0.0,
+          "arm": "classic",
+          "derived": true,
+          "selector": "pca"
+        },
+        "model": {
+          "child": 24,
+          "col": 0.6141171747308758,
+          "depth": 2,
+          "family": "xgb",
+          "gamma": 0.5014102934601734,
+          "l1": 0.06604376277889137,
+          "l2": 12.23109933409721,
+          "lr": 0.04326637590945271,
+          "sub": 0.7301112193211996,
+          "trees": 200,
+          "weight": 1.0
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "matched.matched/05/derived"
+    },
+    "explore_05_matched_hybrid": {
+      "engine": "stage075",
+      "config": {
+        "rep": {
+          "alpha": 0.0,
+          "arm": "hybrid",
+          "derived": true,
+          "selector": "pca"
+        },
+        "model": {
+          "child": 24,
+          "col": 0.6141171747308758,
+          "depth": 2,
+          "family": "xgb",
+          "gamma": 0.5014102934601734,
+          "l1": 0.06604376277889137,
+          "l2": 12.23109933409721,
+          "lr": 0.04326637590945271,
+          "sub": 0.7301112193211996,
+          "trees": 200,
+          "weight": 1.0
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "matched.matched/05/hybrid",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "implementation": "stage075_features.operations; parâmetros do circuito no manifesto",
+        "architecture": "QFM_NC_Stage075_Default6q",
+        "gates": 30,
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 1,
+        "observables": 11,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "backend": "NumPy statevector analítico em lotes de 256 (CPU)",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Extração híbrida exploratória simulada classicamente em CPU; sem execução em hardware quântico real."
+      }
+    },
+    "explore_05_matched_trig": {
+      "engine": "stage075",
+      "config": {
+        "rep": {
+          "alpha": 0.0,
+          "arm": "trig",
+          "derived": true,
+          "selector": "pca"
+        },
+        "model": {
+          "child": 24,
+          "col": 0.6141171747308758,
+          "depth": 2,
+          "family": "xgb",
+          "gamma": 0.5014102934601734,
+          "l1": 0.06604376277889137,
+          "l2": 12.23109933409721,
+          "lr": 0.04326637590945271,
+          "sub": 0.7301112193211996,
+          "trees": 200,
+          "weight": 1.0
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "matched.matched/05/trig"
+    },
+    "explore_06_classic": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "bins": 128,
+          "depth": 4,
+          "family": "cat",
+          "l2": 0.7974045764885331,
+          "lr": 0.02223891049768644,
+          "random": 0.05097048029175363,
+          "temp": 0.5080265986352392,
+          "trees": 400,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "classic",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "candidates.06/classic == matched/06/classic",
+      "trial": 78
+    },
+    "explore_06_matched_hybrid": {
+      "engine": "stage075",
+      "config": {
+        "rep": {
+          "alpha": 0.0,
+          "arm": "hybrid",
+          "derived": true,
+          "selector": "pca"
+        },
+        "model": {
+          "bins": 128,
+          "depth": 4,
+          "family": "cat",
+          "l2": 0.7974045764885331,
+          "lr": 0.02223891049768644,
+          "random": 0.05097048029175363,
+          "temp": 0.5080265986352392,
+          "trees": 400,
+          "weight": 1.0
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "matched.matched/06/hybrid",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "implementation": "stage075_features.operations; parâmetros do circuito no manifesto",
+        "architecture": "QFM_NC_Stage075_Default6q",
+        "gates": 30,
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 1,
+        "observables": 11,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "backend": "NumPy statevector analítico em lotes de 256 (CPU)",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Extração híbrida exploratória simulada classicamente em CPU; sem execução em hardware quântico real."
+      }
+    },
+    "explore_06_classic_same_hp": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "bins": 128,
+          "depth": 5,
+          "family": "cat",
+          "l2": 11.563053292635505,
+          "lr": 0.03809843290319193,
+          "random": 1.5034340798581525,
+          "temp": 0.30823497732400273,
+          "trees": 300,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "classic",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "candidates.06/hybrid com rep.arm='classic' (controle iso-hiperparâmetro direto)",
+      "trial": 73
+    },
+    "explore_07_classic": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "child": 59,
+          "col": 0.5890511629027201,
+          "depth": 2,
+          "family": "lgb",
+          "l1": 0.7470367458366196,
+          "l2": 15.628615838994822,
+          "leaves": 4,
+          "lr": 0.029266829955837115,
+          "sub": 0.7527596100285523,
+          "trees": 200,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "classic",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "candidates.07/classic == matched/07/classic",
+      "trial": 136
+    },
+    "explore_07_matched_hybrid": {
+      "engine": "stage075",
+      "config": {
+        "rep": {
+          "alpha": 0.0,
+          "arm": "hybrid",
+          "derived": true,
+          "selector": "pca"
+        },
+        "model": {
+          "child": 59,
+          "col": 0.5890511629027201,
+          "depth": 2,
+          "family": "lgb",
+          "l1": 0.7470367458366196,
+          "l2": 15.628615838994822,
+          "leaves": 4,
+          "lr": 0.029266829955837115,
+          "sub": 0.7527596100285523,
+          "trees": 200,
+          "weight": 1.0
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "matched.matched/07/hybrid",
+      "quantum_resources": {
+        "n_qubits": 6,
+        "implementation": "stage075_features.operations; parâmetros do circuito no manifesto",
+        "architecture": "QFM_NC_Stage075_Default6q",
+        "gates": 30,
+        "single_qubit_gates": 18,
+        "entangling_cnot_gates": 12,
+        "circuit_depth": 15,
+        "encoding_layers": 1,
+        "observables": 11,
+        "observable_spec": "6 locais <Z_i> + 5 vizinhos <Z_i Z_{i+1}>",
+        "backend": "NumPy statevector analítico em lotes de 256 (CPU)",
+        "statevector_dimension": 64,
+        "scalability_limitations": "Extração híbrida exploratória simulada classicamente em CPU; sem execução em hardware quântico real."
+      }
+    },
+    "explore_07_classic_same_hp": {
+      "engine": "stage075",
+      "config": {
+        "model": {
+          "child": 220,
+          "col": 0.8046944425589038,
+          "depth": 3,
+          "family": "lgb",
+          "l1": 0.0019925848212560024,
+          "l2": 13.92328206784111,
+          "leaves": 8,
+          "lr": 0.020740209658585192,
+          "sub": 0.6850302805813248,
+          "trees": 200,
+          "weight": 1.0
+        },
+        "rep": {
+          "alpha": 0.0,
+          "arm": "classic",
+          "derived": true,
+          "selector": "pca"
+        }
+      },
+      "device": "cpu",
+      "lock_reference": "candidates.07/hybrid com rep.arm='classic' (controle iso-hiperparâmetro direto)",
+      "trial": 115
+    }
+  },
+  "stage075_inventory": {
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_catboost_optimization.zip": "92a5254c67e124f966d7d000d113f46dc9393b4cfb63c0ba9febdbf4cfad5c6e",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_consolidation.zip": "f2662be849698a16a96fd33b2c4b80f19686256e24349239bc27786a3c4b1dab",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_ensemble_stacking.zip": "fd928414b26e3655737ab9322d7dc7f1303fe26998b69ecc5e7a9da72b9c9f7f",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_financial_feature_engineering.zip": "81f5590e58b3f37689f3e08ce6a2aca64501252fce3e9ed202ae16440d71dcf2",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_interpretable_models.zip": "21a31c2555628f336f0b3a9ed389dde3f22a1672db4eac3331c61b74d31e947a",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_lightgbm_optimization.zip": "be14a9517dc5f62198f490e150bc58f49882d6ab226f06667ca6f7d111f2a8a5",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_logistic_fine_tuning.zip": "82d266a4b3a2830f9ae200946ffa4b58e5c8dc0e3fde2ee3a4cab5b107c9e4b4",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_mlp_optimization.zip": "743bbc76bac9fbb40bdc003ab7584693ef51f0f3f3271ce2de1ccf264a8f0d57",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_quantum_feature_optimization.zip": "f74b32fc8fd19535bfd125bc2c2f708911be097707a98f62e1bc16c509225bfb",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_rare_event_losses.zip": "d568294a110cac1c71b6bf0d9d582f08605d9b0fcec13674fe37bb0ea6ecd005",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_supervised_feature_selection.zip": "0273d14455c9dd7c45123e13d1fd51473436286d9de7d5161c06d07b12c7785e",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_temporal_adaptation_optimization.zip": "f7a4e858e4ef4443313e696b64738e4679e25fe7fa211ff6a1b0f7f95eaa14ad",
+    "resultados_experimentos_colab/etapa_07_5/QuantumCredit_07_5_xgboost_optimization.zip": "191499bc2a9688eb19cdcc4af70a9314d1528cca97b158a95265b4015dce73cf",
+    "resultados_experimentos_colab/etapa_07_5/q4_lock.json": "e5b2088b64e30c0157d172d2c2f8b28f692712d281c9945caba611edc2d75e08"
+  },
+  "lock_payload_sha256": "518df27be03d453809112f3cea1334fef58cf9fa8af1bcb8f8f197a736f2922f",
+  "protocol": {
+    "protocol_id": "quantumcredit-stage03-protocol-v1.1",
+    "supersedes": "quantumcredit-stage03-protocol-v1",
+    "status": "congelado_v1.1_condicionado_a_confirmacao_final_da_conversa_principal",
+    "freeze": {
+      "freeze_date": "2026-11-29",
+      "task": "03.9",
+      "rule": "Arquitetura, hipóteses, contrastes, métricas, amostragem, sementes, margens (regra de derivação) e critérios de interpretação ficam congelados antes de qualquer consulta a métricas preditivas de OOS, OOT ou OOU. Qualquer alteração posterior exige nova versão do protocolo, registro em DECISIONS.md e justificativa independente dos resultados externos.",
+      "frozen_artifacts": [
+        "docs/EXPERIMENTAL_PROTOCOL.md",
+        "configs/stage03_experimental_protocol.json",
+        "src/stage03.py",
+        "src/stage03_frozen_protocol.py"
+      ],
+      "integrity_manifest": "configs/stage03_protocol_freeze_manifest.json",
+      "external_predictive_metrics_consulted_before_freeze": false
+    },
+    "stage02_audited_commit": "732aafacb82cafbe95476cedcdd348e1226dfc76",
+    "stage03_colab_validation_commit": "70f5e6a553c4962f51f6113a46ce097a52a8fdeb",
+    "dataset": {
+      "name": "Freddie Mac FM DataV2 — FM12 Red",
+      "doi": "10.17632/bzr2rxttvz.3",
+      "paper_doi": "10.1016/j.dib.2024.110262",
+      "pmcid": "PMC11220865",
+      "total_contracts": 1473200,
+      "total_defaults": 37905,
+      "eligible_origination_columns": 28,
+      "modification_allowed": false,
+      "prior_exposure_disclosure": "Estatísticas descritivas agregadas (contagens, prevalências trimestrais e quantis marginais) de OOS, OOT e OOU foram inspecionadas na auditoria da Etapa 02; nenhum rótulo individual nem métrica preditiva de OOS, OOT ou OOU foi usado para seleção de variáveis, arquiteturas, hiperparâmetros ou critérios."
+    },
+    "seeds": {
+      "primary_seed": 202603,
+      "confirmatory_fit_seed": 202603,
+      "stability_seeds": [
+        202603,
+        202613,
+        202623,
+        202633,
+        202643
+      ],
+      "subsample_seeds_25k_50k": [
+        202603,
+        202613,
+        202623,
+        202633,
+        202643
+      ],
+      "bootstrap_seed": 202699,
+      "bootstrap_replicates": 2000,
+      "seed_interpretation": "Sementes de estabilidade quantificam variabilidade algorítmica/subamostral; não são populações independentes e não entram em testes de hipótese como réplicas."
+    },
+    "sampling": {
+      "primary_scale": "TRAIN_completo",
+      "final_fit_rows": 263029,
+      "internal_development_rows_2016Q1_Q3": 191072,
+      "internal_validation_rows_2016Q4": 71957,
+      "scale_analysis_train_sizes": [
+        25000,
+        50000
+      ],
+      "scale_analysis_role": "secundaria_descritiva",
+      "subsample_scheme": "amostragem aleatória simples sem reposição dentro de TRAIN, com prevalência natural (sem cota de positivos)",
+      "preserve_natural_prevalence_in_eval": true,
+      "artificial_positive_cap": null,
+      "auxiliary_enrichment": {
+        "enabled_as_ablation": true,
+        "role": "exploratoria",
+        "target_positive_rate": 0.05,
+        "mandatory_prior_correction": "bayes_elkan_analytical",
+        "calibration_split": "particao_interna_independente_de_TRAIN"
+      }
+    },
+    "adaptive_encoding": {
+      "primary_mode": "causal_damped",
+      "primary_label": "E2_causal_historical_damped_clipped",
+      "candidates": [
+        "E0_static",
+        "E1_causal_full",
+        "E2_causal_damped_clipped",
+        "E3_transductive_batch_sensitivity"
+      ],
+      "shrinkage_alpha_grid": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "mean_shift_clip_sigma": 1.5,
+      "std_ratio_clip": 1.5,
+      "angle_mapping": "2 * arctan(z / scale)",
+      "default_scale": 1.0,
+      "history_window_rule": "Para pontuar o trimestre t, covariáveis não rotuladas do trimestre t-1 (para 2018Q1: TRAIN 2016Q4; para 2019Q1: OOT 2018Q4).",
+      "branch_treatment": {
+        "linear_branch": "AdaptiveLinearStandardizer sobre os atributos numéricos contínuos de concessão (num_cols do pré-processador; padronizados no treino). Indicadores one-hot/binários nunca são adaptados.",
+        "nonlinear_branch": "PCA estática ajustada no treino -> AdaptiveAngularEncoder (mesmo modo, alpha, limites e janela histórica do ramo linear) -> mapa não linear -> StandardScaler ajustado no treino.",
+        "same_history_for_all_components": true,
+        "implementation": "src/stage03_frozen_protocol.py::build_factorial_feature_pipeline + set_adaptation_history",
+        "alpha_selection": "alpha selecionado separadamente para cada modelo adaptativo com a mesma grade e o mesmo critério interno; o valor escolhido é registrado no manifesto antes da avaliação externa."
+      }
+    },
+    "quantum_architectures": {
+      "backend": "PennyLane default.qubit analytical statevector (CPU)",
+      "shots": null,
+      "primary_qubits": 6,
+      "ablation_qubits": 4,
+      "excluded_from_main_grid_qubits": [
+        8
+      ],
+      "candidates": {
+        "QFM_1L_Legacy": {
+          "layers": 1,
+          "gates": [
+            "RY(theta_i)",
+            "CNOT_linear_cascade"
+          ],
+          "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
+          "classical_exact_equivalent": "E[Z_i] = prod_{j<=i} cos(theta_j); E[Z_i Z_{i+1}] = cos(theta_{i+1})",
+          "role": "controle_R6_equivalencia_classica_exata"
+        },
+        "QFM_NC_2L": {
+          "layers": 2,
+          "gates": [
+            "RY(theta_i + pi/4)",
+            "CNOT_ring(i -> (i+1)%n)",
+            "RZ(theta_{(i+1)%n})",
+            "RX(theta_i)",
+            "CNOT_staggered_ring((i+1)%n -> (i+2)%n)"
+          ],
+          "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
+          "output_dim_formula": "2*n - 1",
+          "role": "arquitetura_quantica_principal"
+        },
+        "QFM_NC_Prod": {
+          "layers": 2,
+          "gates": [
+            "RY(theta_i + pi/4)",
+            "RZ(theta_{(i+1)%n})",
+            "RX(theta_i)"
+          ],
+          "observables": "Z_i (i=0..n-1) and Z_i Z_{i+1} (i=0..n-2)",
+          "role": "controle_R7_sem_emaranhamento"
+        }
+      }
+    },
+    "factorial_models": {
+      "M1_Classical_Static": {
+        "representation": "classical",
+        "adaptation": "static"
+      },
+      "M2_Classical_Adaptive": {
+        "representation": "classical",
+        "adaptation": "causal_damped"
+      },
+      "M3_Hybrid_Static": {
+        "representation": "hybrid_qfm_nc",
+        "adaptation": "static",
+        "n_qubits": 6
+      },
+      "M4_Hybrid_Adaptive": {
+        "representation": "hybrid_qfm_nc",
+        "adaptation": "causal_damped",
+        "n_qubits": 6
+      },
+      "classifier": "LogisticRegression L2, C in [0.01, 0.1, 1.0, 10.0], class_weight=None, max_iter=2000"
+    },
+    "controls_and_baselines": {
+      "R0_Dummy_Prior": {
+        "role": "referencia_minima"
+      },
+      "R1s_XGBoost_Static": {
+        "representation": "classical",
+        "adaptation": "static"
+      },
+      "R1a_XGBoost_Adaptive": {
+        "representation": "classical",
+        "adaptation": "causal_damped"
+      },
+      "R2_PCA_Linear_NoCircuit": {
+        "representation": "pca_linear",
+        "adaptation": "static"
+      },
+      "R3s_Quantum_Isolated": {
+        "representation": "quantum_only",
+        "adaptation": "static"
+      },
+      "R3a_Quantum_Isolated": {
+        "representation": "quantum_only",
+        "adaptation": "causal_damped"
+      },
+      "R4s_Classical_Plus_RBF": {
+        "representation": "hybrid_rbf",
+        "adaptation": "static",
+        "rbf_gamma_rule": "scale = 1/(n*Var(theta_treino))"
+      },
+      "R4a_Classical_Plus_RBF": {
+        "representation": "hybrid_rbf",
+        "adaptation": "causal_damped",
+        "rbf_gamma_rule": "scale = 1/(n*Var(theta_treino))"
+      },
+      "R5s_Classical_Plus_Poly2": {
+        "representation": "hybrid_poly",
+        "adaptation": "static",
+        "features": "[theta_i^2] ++ [theta_i*theta_{i+1}]"
+      },
+      "R5a_Classical_Plus_Poly2": {
+        "representation": "hybrid_poly",
+        "adaptation": "causal_damped",
+        "features": "[theta_i^2] ++ [theta_i*theta_{i+1}]"
+      },
+      "R6s_Classical_Plus_Exact1L": {
+        "representation": "hybrid_exact_1l",
+        "adaptation": "static"
+      },
+      "R6a_Classical_Plus_Exact1L": {
+        "representation": "hybrid_exact_1l",
+        "adaptation": "causal_damped"
+      },
+      "R7s_Classical_Plus_NoEntanglement": {
+        "representation": "hybrid_qfm_noent",
+        "adaptation": "static"
+      },
+      "R7a_Classical_Plus_NoEntanglement": {
+        "representation": "hybrid_qfm_noent",
+        "adaptation": "causal_damped"
+      },
+      "M4ang_Sensitivity_AngularOnly": {
+        "representation": "hybrid_qfm_nc",
+        "adaptation": "causal_damped",
+        "adapt_linear_branch": false,
+        "role": "sensibilidade_exploratoria"
+      },
+      "isodimensional_budget": "Todos os híbridos e controles R4–R7 usam d_linear + (2n - 1) características, com os mesmos ângulos de entrada, a mesma grade de C e o mesmo procedimento de seleção."
+    },
+    "temporal_protocol": {
+      "train_cohort": "TRAIN (2016Q1–2016Q4)",
+      "train_labels_available_zero_lag": "2018-01-01",
+      "train_labels_available_conservative_1q_lag": "2018-04-01",
+      "retrospective_contemporary_eval": "OOS (2016Q1–2016Q4)",
+      "prospective_conservative_primary_oot": "OOT (2018Q2–2018Q4)",
+      "oot_zero_lag_sensitivity": "OOT (2018Q1)",
+      "shock_regime_eval": "OOU (2019Q1–2019Q4, desfechos até 2020)",
+      "causal_unsupervised_history_rule": "Para avaliar um trimestre t, estimar estatísticas de adaptação apenas em trimestres <= t - 1 (nunca usar o futuro; separar explicitamente variante transdutiva em lote).",
+      "complementary_lagged_supervised_update": {
+        "update_cohort": "OOT 2018Q1 (desfechos 12m maduros em 2019-04-01 sem lag / 2019-07-01 com lag conservador de 1T)",
+        "eligible_eval_cohorts": [
+          "OOU 2019Q3",
+          "OOU 2019Q4"
+        ],
+        "role": "complementar",
+        "caveat": "Não dispõe de desfechos ocorridos durante o choque de 2020; avalia apenas recalibração pré-choque."
+      }
+    },
+    "metrics": {
+      "primary": [
+        "average_precision",
+        "brier_score"
+      ],
+      "direction": {
+        "average_precision": "max",
+        "brier_score": "min",
+        "roc_auc": "max",
+        "log_loss": "min"
+      },
+      "contrast_orientation": "Todos os contrastes são reportados como melhoria: AP(B) - AP(A) e Brier(A) - Brier(B); positivo = B melhor.",
+      "secondary": [
+        "roc_auc",
+        "log_loss",
+        "calibration_intercept",
+        "calibration_slope",
+        "brier_skill_score_vs_train_prior",
+        "brier_skill_score_vs_cohort_climatology",
+        "ap_lift_over_prevalence",
+        "precision_at_train_threshold",
+        "recall_at_train_threshold",
+        "psi_max",
+        "wasserstein_mean",
+        "ks_mean",
+        "wall_time_s",
+        "peak_rss_mib",
+        "quantum_resources"
+      ]
+    },
+    "statistical_inference": {
+      "confirmatory_cohort": "OOT 2018Q2–2018Q4",
+      "confirmatory_family_F1": {
+        "contrasts": {
+          "C1": "M2 vs M1 (efeito da adaptação, ramo clássico)",
+          "C2": "M4 vs M3 (efeito da adaptação, híbrido)",
+          "C3": "M3 vs M1 (efeito da representação híbrida, estático)",
+          "C4": "M4 vs M2 (efeito da representação híbrida, adaptativo)",
+          "C5": "Interação (M4 - M3) - (M2 - M1)",
+          "C6": "M4 vs R4a (especificidade frente a RBF adaptativo)",
+          "C7": "M4 vs R5a (especificidade frente a polinomial adaptativo)",
+          "C8": "M4 vs R7a (contribuição do emaranhamento sob adaptação)"
+        },
+        "metrics": [
+          "average_precision",
+          "brier_score"
+        ],
+        "n_hypotheses": 16,
+        "null_hypothesis": "H0: contraste orientado = 0 (bilateral)",
+        "p_value": "bootstrap pareado centrado: p = (1 + #{|T*_b - T_obs| >= |T_obs|}) / (B + 1)",
+        "multiplicity": "Holm-Bonferroni sobre as 16 hipóteses, FWER = 0.05",
+        "fit_used": "ajuste com confirmatory_fit_seed em TRAIN completo"
+      },
+      "secondary_families": {
+        "F2_static_controls_OOT": "M3 vs R4s, R5s, R6s, R7s; M4 vs R6a — Holm dentro da família",
+        "F3_adaptation_variants_OOT": "E2 vs E0, E2 vs E1, M4 vs M4ang — Holm dentro da família",
+        "F4_other_cohorts": "Repetição de F1 em OOS, OOT 2018Q1 e cada trimestre de OOU — Holm dentro de cada coorte; interpretação descritiva/de suporte",
+        "F5_lagged_supervised_update": "Atualização TRAIN + OOT 2018Q1 vs estático em OOU 2019Q3–Q4 — Holm dentro da família"
+      },
+      "bootstrap": {
+        "type": "pareado_estratificado",
+        "strata": "trimestre_de_concessao x DFlag",
+        "replicates": 2000,
+        "seed": 202699,
+        "ci_decision": "percentil 95%",
+        "ci_equivalence": "percentil 90% (TOST)",
+        "dependence_sensitivity": "bootstrap por blocos de trimestre (Loanref ordenado) reportado como sensibilidade"
+      },
+      "margins": {
+        "rule": "delta_AP = 0.10 * (AP_M1 - AP_R0); delta_Brier = 0.10 * (Brier_R0 - Brier_M1), calculados na validação interna TRAIN 2016Q1–Q3 -> 2016Q4 com M1 e R0 e registrados no manifesto antes de qualquer avaliação externa",
+        "fraction": 0.1,
+        "justification": "Perder até 10% do ganho do modelo clássico de referência sobre o classificador de prior é considerado irrelevante na prática; margem expressa na mesma escala de skill para AP e Brier.",
+        "illustrative_stage02_values": {
+          "delta_AP": 0.00204,
+          "delta_Brier": 8e-06,
+          "note": "valores ilustrativos do piloto 25k; os definitivos serão recalculados com TRAIN completo"
+        },
+        "if_no_internal_skill": "interromper e submeter à conversa principal"
+      },
+      "non_significance_is_not_equivalence": true,
+      "equivalence_tests": {
+        "method": "TOST com IC 90% inteiramente em (-delta, +delta)",
+        "prespecified_pairs": [
+          "M4 vs R4a",
+          "M4 vs R5a",
+          "M4 vs R7a",
+          "M2 vs M1",
+          "M4 vs M3"
+        ],
+        "role": "secundario"
+      },
+      "non_inferiority": "limite inferior do IC 95% da melhoria > -delta (unilateral 2,5%)",
+      "hyperparameter_selection": "Dentro de TRAIN: maior AP na validação interna 2016Q4, restrito a Brier <= melhor Brier da mesma família + delta_Brier interno; empates resolvidos pelo modelo mais regularizado (menor C) e menor alpha."
+    },
+    "success_criteria": {
+      "per_contrast_categories": [
+        "superioridade_em_ambas",
+        "superioridade_em_<metrica>_com_nao_inferioridade_em_<outra>",
+        "superioridade_em_<metrica>_sem_nao_inferioridade_em_<outra>",
+        "conflito_melhora_<metrica>_piora_<outra>",
+        "inferioridade",
+        "nao_inferioridade_sem_superioridade",
+        "inconclusivo"
+      ],
+      "success_definition": "Sucesso de um contraste = superioridade em ambas OU superioridade Holm-significativa em uma co-primária com não inferioridade na outra.",
+      "conflict_handling": "Conflito AP x Brier nunca é declarado sucesso; reportar como trade-off discriminação/calibração, com calibration intercept/slope e Brier após recalibração ajustada apenas em partição interna de TRAIN (secundário).",
+      "H1_adaptation": "Sucesso se C2 (ou C1) atender a definição de sucesso.",
+      "H2_hybrid_representation": "Sucesso se C3 ou C4 atender a definição de sucesso.",
+      "H3_quantum_specificity": "Requer sucesso de C4 E sucesso de C6, C7 e C8; caso contrário, não se atribui o ganho à estrutura quântica.",
+      "H_interaction": "C5 positivo e Holm-significativo indica que a adaptação beneficia mais o híbrido que o clássico; não significativo não implica ausência de interação."
+    },
+    "claims_policy": {
+      "quantum_advantage": "proibido alegar",
+      "concept_drift": "não alegar comprovação; descrever mudanças como compatíveis com alteração em P(Y|X) apenas quando suportadas por análises condicionais",
+      "pandemic_causality": "não atribuir causalidade; usar 'temporalmente coincidente com o período pandêmico'",
+      "six_qubit_choice": "escolha pragmática pré-especificada por critérios não preditivos; não alegar optimalidade",
+      "measure_concentration": "não alegar; reportar apenas variância média dos observáveis medida",
+      "projections": "toda quantidade não medida deve ser rotulada como projeção"
+    }
+  },
+  "amendment": {
+    "id": "quantumcredit-inference-v1.2",
+    "status": "metodo_aprovado_redacao_e_implementacao_aguardando_homologacao",
+    "family_size": 16,
+    "alpha_superiority": 0.025,
+    "alpha_noninferiority": 0.025,
+    "global_alpha_bound": 0.05,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 202699,
+    "primary_margin_fraction": 0.1,
+    "exploratory_margin_fractions": [
+      0.05,
+      0.15
+    ],
+    "tost": "exploratorio"
+  },
+  "margins": {
+    "closure_commit": "1a2646b505c4933b0738f2ac27354c03d98a5666",
+    "cohort": "TRAIN 2016Q4",
+    "comparison_errors": {
+      "dummy": {
+        "assessment": {
+          "AP": 0.0,
+          "Brier": 0.0
+        },
+        "selection": {
+          "AP": 0.0,
+          "Brier": 0.0
+        }
+      },
+      "logistic": {
+        "assessment": {
+          "AP": 0.0,
+          "Brier": 0.0
+        },
+        "selection": {
+          "AP": 0.0,
+          "Brier": 0.0
+        }
+      }
+    },
+    "engine_commit": "41039347a65d72fc749751fa4b2c2c2be7d0ed6e",
+    "environment": {
+      "artigo_doi": "10.1016/j.dib.2024.110262",
+      "artigo_pmcid": "PMC11220865",
+      "backend_utilizado": "scikit-learn / XGBoost",
+      "bibliotecas": {
+        "matplotlib": "3.10.0",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "psutil": "5.9.5",
+        "pyarrow": "23.0.1",
+        "requests": "2.32.4",
+        "scikit-learn": "1.6.1",
+        "xgboost": "3.4.1"
+      },
+      "cpu_logicos": 12,
+      "dataset_doi": "10.17632/bzr2rxttvz.3",
+      "disco_livre_gib": 235.53,
+      "disco_total_gib": 235.68,
+      "dispositivo_efetivamente_utilizado": "CPU",
+      "gpus_alocadas": [
+        {
+          "driver": "580.82.07",
+          "modelo": "NVIDIA L4",
+          "vram_total": "23034 MiB"
+        }
+      ],
+      "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+      "ram_disponivel_mib": 52047.0,
+      "ram_total_mib": 54229.07
+    },
+    "fold": {
+      "n": 71957,
+      "ordered_sha256": "de7f00d4d33fffad819995db2b008eea9d13c8250a4c55771e67b25e7993bcd7"
+    },
+    "inputs": {
+      "calibration": "ef4ea769067e11d8b977e71f1f66ab9c1128fd3c9f38419f707bb666ef06f98c",
+      "consolidation": "3fccb191baec5c5579b7842b24c003e2e181876ea833e2bc5ab2733a1a441fda",
+      "dummy": "028afae9a8ca6e1718a25786d48ad6bdcb3adf4ae429c4104e4400f3dfffdfde",
+      "logistic": "7dceaeecaaa3ee61b2fdc5690fd1dda3ea0de376b06f1370f3266f8576b82167",
+      "xgboost": "cdac72ff23a787da2851c5ddd827b22b6245ca0de98e2310caadfd74cbf319f6"
+    },
+    "justification": "Uma perda de até um décimo do ganho interno sobre o prior é a escala operacional predefinida pela v1.2. As sensibilidades de 5% e 15% são descritivas. Uma interpretação como tolerância bancária requer evidência econômica adicional.",
+    "metrics_m1_r0": [
+      0.036049192112638455,
+      0.014411384576900093,
+      0.014111138789542938,
+      0.01421945980836307
+    ],
+    "parameters": {
+      "dummy": {
+        "strategy": "prior"
+      },
+      "logistic": {
+        "C": 1,
+        "class_weight": null,
+        "l1_ratio": 0
+      }
+    },
+    "predictions_sha256_float64_le": {
+      "dummy": "cc6658d0f81ac7d5d4b73350d30b311f9adab04b40e918b9f4234ae740df3752",
+      "logistic": "d07502d5438f8adc2fb97162c43cff83138d72e62c3748ca673a14d1d92f7bd9"
+    },
+    "primary": {
+      "average_precision": 0.0021637807535738363,
+      "brier_score": 1.08321018820131e-05
+    },
+    "seed": 202603,
+    "sensitivity": {
+      "0.05": {
+        "average_precision": 0.0010818903767869181,
+        "brier_score": 5.41605094100655e-06
+      },
+      "0.15": {
+        "average_precision": 0.003245671130360754,
+        "brier_score": 1.6248152823019648e-05
+      }
+    },
+    "split_hashes": {
+      "assessment": {
+        "n": 14234,
+        "ordered_sha256": "a512dc87d29086bd22d6260da14767feae9c4e797220be22928065d6c2d0a075"
+      },
+      "calibration": {
+        "n": 14448,
+        "ordered_sha256": "365ab5565db2c03a15fc53dba0a25ef7a7f8c6f569c9ad313eaba57efdde5801"
+      },
+      "dev": {
+        "n": 191072,
+        "ordered_sha256": "ae5048cdfe344d5000a4174620eeba4edb83716ce89ad36d6c67487cf62bcffc"
+      },
+      "selection": {
+        "n": 43275,
+        "ordered_sha256": "df83db8780156e827b69b003a6c6956a847ddbb8d46d09ad982ec1450963205b"
+      }
+    },
+    "timestamp_utc": "2026-11-30T22:38:24.397920+00:00"
+  },
+  "margin_file": "results/stage05/05_06_confirmatory_margins/margin_record.json",
+  "designs": {
+    "individual": "parâmetros selecionados por sistema, probabilidades originais",
+    "controlled": "atribuição à representação; parâmetros comuns da emenda 07",
+    "exploratory": "quatro elegíveis pelo lock Q2/Q3, sujeitos à homologação; nenhum ensemble"
+  },
+  "calibration": "sigmoide complementar exclusivamente interna a TRAIN; limiar F1 OOF estratificado em 3 folds",
+  "solver": "modelos históricos conservam o estimador da Etapa 05 e a rejeição de falhas; teto estendido do M4 na 07.5 não transferido automaticamente",
+  "sources": {
+    "configs/stage03_protocol_freeze_manifest.json": "8fbb17bce6c0bb4f70151c46ae4f3a7868fd9d37eb23a137fef427421d8408ab",
+    "configs/statistical_amendment_v1_2_manifest.json": "3a1ea32eb26b004921b032eba6806796cdf86b1183f1c5e08e2ae56b13f5b1ee",
+    "configs/stage04_preparation.json": "311e6e6e16f2c42811a2012540da0919dae8921abff603b59f8d46585e975eeb",
+    "results/stage05/05_06_confirmatory_margins/margin_record.json": "714620a63585cef9c5bf0fd9732e6e51a60fd2f2af80d138817f565d82755ce6",
+    "docs/STAGE_07_ADAPTATION_AMENDMENT.md": "1dc3a9a8f40ba43b975562fab337f530081a42ae952d991fe33caeba1a5ce1df",
+    "src/stage075_models.py": "cd266d14bbdd966fc7c7a862d671621cab5658ac711eb15960e409e6aba60022",
+    "src/stage075_features.py": "44a011bededcdf72739f7ead56c75969fde17febf20e64122f2912df28d6b970",
+    "src/inference_v1_2.py": "f4cfa606c8a2d012120a42ceb3895c077e4ebc2a8d36039262562468a6b2aeda",
+    "docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md": "96ab8513afaa01f67d1a7917bfd3f0dd3a9ec880d7d9350bf653fd5b8c83f90a"
+  },
+  "schedules": {
+    "R0": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "M1": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R1s": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "M2": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "M4": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R4a": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R5a": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R6a": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R7a": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "M3": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R4s": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R5s": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R6s": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R7s": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R1a": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R2": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R3s": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "R3a": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "controlled_M1": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_M2": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_M4": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R4a": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R5a": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R6a": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R7a": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_M3": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R4s": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R5s": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R6s": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R7s": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R2": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R3s": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "controlled_R3a": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M2_E0": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M2_E1": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M2_E3": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M4_E0": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M4_E1": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M4_E3": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M4ang": [
+      [
+        "full",
+        202603
+      ],
+      [
+        "full",
+        202613
+      ],
+      [
+        "full",
+        202623
+      ],
+      [
+        "full",
+        202633
+      ],
+      [
+        "full",
+        202643
+      ],
+      [
+        25000,
+        202603
+      ],
+      [
+        25000,
+        202613
+      ],
+      [
+        25000,
+        202623
+      ],
+      [
+        25000,
+        202633
+      ],
+      [
+        25000,
+        202643
+      ],
+      [
+        50000,
+        202603
+      ],
+      [
+        50000,
+        202613
+      ],
+      [
+        50000,
+        202623
+      ],
+      [
+        50000,
+        202633
+      ],
+      [
+        50000,
+        202643
+      ]
+    ],
+    "M4lin": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_04_classic": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_05_original": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_06_hybrid": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_07_hybrid": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M3_4q": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "M1_enriched": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_04_hybrid": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_04_trig": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_05_matched_derived": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_05_matched_hybrid": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_05_matched_trig": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_06_classic": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_06_matched_hybrid": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_06_classic_same_hp": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_07_classic": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_07_matched_hybrid": [
+      [
+        "full",
+        202603
+      ]
+    ],
+    "explore_07_classic_same_hp": [
+      [
+        "full",
+        202603
+      ]
+    ]
+  },
+  "analysis": [
+    "F1",
+    "individual_contrasts",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "block_sensitivity",
+    "tost",
+    "summary"
+  ],
+  "execution_mapping": {
+    "F1": "única declaração confirmatória proposta para homologação: braços controlled_, probabilidades originais, TRAIN completo, OOT Q2–Q4 2018, C1–C8, v1.2",
+    "individual_contrasts": "C1–C8 nos sistemas com parâmetros próprios, tamanhos de efeito descritivos",
+    "F2": "M3 vs R4s–R7s, M4 vs R6a, controlados",
+    "F3": "M2 e M4 E2 vs E0/E1; M4 vs M4ang, controlados",
+    "F4": "mesmos contrastes F1, Holm por coorte OOS, OOT 2018Q1 e cada trimestre OOU",
+    "F5": "sigmoide supervisionada defasada vs escore original de M1 e M3, Holm na família OOU Q3–Q4; confrontar esta delimitação na homologação",
+    "tost": "IC90 e margens originais para C1,C2,C6,C7,C8, exploratório",
+    "block_sensitivity": "reamostrar trimestres inteiros com reposição; IC95 descritivos",
+    "summary": "métricas por modelo, escala, semente, trimestre e variante"
+  },
+  "metrics_rules": {
+    "threshold": "F1 máximo em probabilidades OOF de TRAIN; 3 folds estratificados com pré-processamento reajustado dentro do fold",
+    "sigmoid": "C=1e6; 1000 iterações; base ajustada em Q1–Q3 de TRAIN, sigmoide ajustada nos buckets de calibração de Q4; escore externo do modelo reajustado no TRAIN completo",
+    "external_labels": "somente pontuação, exceto a atualização madura da F5",
+    "gates": "homologação expressa da conversa principal antes de habilitar a célula de execução",
+    "hypotheses": "v1.2 prevalece sobre a seção histórica v1.1 de multiplicidade e não inferioridade"
+  },
+  "solver_policy": {
+    "stage075_m4_consolidation_caveat": {
+      "notebook": "notebooks/07_5_13_consolidation.ipynb (commit 687a600)",
+      "m4_solver_budget": {
+        "hours_per_new_fit": 1.0,
+        "max_iter": 2147483647,
+        "original_completed_checkpoints_reused": true
+      },
+      "explanation": "Na consolidação exploratória 07.5.13, M4 (l1_ratio=0.25, solver saga) foi reajustado em sub-folds internos Q1 e Q1-Q2 menores que o dev completo da Etapa 07 e recebeu teto operacional de 1h com max_iter estendido até convergir sem ConvergenceWarning."
+    },
+    "stage08_confirmatory_controlled_symmetry": "Todos os modelos controlled_* (família confirmatória F1 e famílias F2, F3, F4) utilizam exatamente o mesmo estimador LogisticRegression(C=0.1, l1_ratio=0, solver='lbfgs', class_weight=None, max_iter=1500, tol=1e-4) com ConvergenceWarning tratado como erro fatal — tratamento 100% idêntico e simétrico.",
+    "stage08_individual_optimized_models": "Os sistemas com hiperparâmetros selecionados individualmente (M1..M4, R1..R7) conservam inalterados seus hiperparâmetros congelados das Etapas 05-07 e o estimador histórico stage05.fit (max_iter=1500, ConvergenceWarning como erro), registrando solver, n_iter efetivo, status de convergência e tempo de ajuste em cada execução."
+  },
+  "quantum_noise_sensitivity": {
+    "role": "complementar_isolada_da_familia_confirmatoria",
+    "purpose": "Avaliar em escala reduzida a sensibilidade dos observáveis de QFM_NC_2L e das métricas AP/Brier a canais clássicos de ruído quântico (matriz densidade Kraus) e ruído de amostragem por shots finitos, sem alterar a arquitetura principal e sem alegar execução em hardware quântico físico.",
+    "seed": 202603,
+    "train_subsample_n": 2048,
+    "eval_subsample_n": 2048,
+    "cohorts": [
+      "OOT_2018Q2_Q4",
+      "OOU_2019Q1_Q4"
+    ],
+    "qubits": [
+      4,
+      6
+    ],
+    "reference_classifier": {
+      "C": 0.1,
+      "l1_ratio": 0,
+      "class_weight": null,
+      "alpha": 0.5,
+      "mode": "causal_damped"
+    },
+    "channels": {
+      "noiseless": [
+        0.0
+      ],
+      "depolarizing": [
+        0.005,
+        0.01,
+        0.03,
+        0.05
+      ],
+      "phase_damping": [
+        0.005,
+        0.01,
+        0.03,
+        0.05
+      ],
+      "amplitude_damping": [
+        0.005,
+        0.01,
+        0.03,
+        0.05
+      ]
+    },
+    "finite_shots": [
+      256,
+      1024,
+      4096
+    ]
+  },
+  "model_groups": {
+    "core_static": [
+      "R0",
+      "M1",
+      "R1s",
+      "R2",
+      "R3s",
+      "M3",
+      "R4s",
+      "R5s",
+      "R6s",
+      "R7s",
+      "controlled_M1",
+      "controlled_M3",
+      "controlled_R2",
+      "controlled_R3s",
+      "controlled_R4s",
+      "controlled_R5s",
+      "controlled_R6s",
+      "controlled_R7s",
+      "M3_4q",
+      "M1_enriched"
+    ],
+    "core_adaptive": [
+      "M2",
+      "M4",
+      "R1a",
+      "R3a",
+      "R4a",
+      "R5a",
+      "R6a",
+      "R7a",
+      "controlled_M2",
+      "controlled_M4",
+      "controlled_R3a",
+      "controlled_R4a",
+      "controlled_R5a",
+      "controlled_R6a",
+      "controlled_R7a"
+    ],
+    "ablation": [
+      "M2_E0",
+      "M2_E1",
+      "M2_E3",
+      "M4_E0",
+      "M4_E1",
+      "M4_E3",
+      "M4lin",
+      "M4ang"
+    ],
+    "exploratory_075": [
+      "explore_04_classic",
+      "explore_05_original",
+      "explore_06_hybrid",
+      "explore_07_hybrid",
+      "explore_04_hybrid",
+      "explore_04_trig",
+      "explore_05_matched_derived",
+      "explore_05_matched_hybrid",
+      "explore_05_matched_trig",
+      "explore_06_classic",
+      "explore_06_matched_hybrid",
+      "explore_06_classic_same_hp",
+      "explore_07_classic",
+      "explore_07_matched_hybrid",
+      "explore_07_classic_same_hp"
+    ],
+    "delayed_update_targets": [
+      "controlled_M1",
+      "controlled_M2",
+      "controlled_M3",
+      "controlled_M4",
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ]
+  },
+  "notebooks": {
+    "08_01_final_training": {
+      "file": "notebooks/08_01_final_training.ipynb",
+      "order": 1,
+      "depends_on": [],
+      "archive": "QuantumCredit_08_01_final_training.zip",
+      "partitions_accessed": [
+        "TRAIN"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Ajuste definitivo em TRAIN (completo + curvas 25k/50k nas 5 sementes), limiares F1 OOF (3 folds), calibradores sigmoides independentes (2016Q1-Q3 -> buckets de calibração de 2016Q4) e exportação do pacote de estimadores ajustados (sem dados individuais)."
+    },
+    "08_02_oos_retrospective": {
+      "file": "notebooks/08_02_oos_retrospective.ipynb",
+      "order": 2,
+      "depends_on": [
+        "08_01_final_training"
+      ],
+      "archive": "QuantumCredit_08_02_oos_retrospective.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOS"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Avaliação retrospectiva contemporânea em OOS (2016Q1-Q4, 263.513 contratos) de todos os modelos estáticos, adaptativos e escalas."
+    },
+    "08_03_oot_static": {
+      "file": "notebooks/08_03_oot_static.ipynb",
+      "order": 3,
+      "depends_on": [
+        "08_01_final_training"
+      ],
+      "archive": "QuantumCredit_08_03_oot_static.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOT"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Avaliação prospectiva dos modelos estáticos e ablação 4q/enriquecida em OOT 2018Q1 (sensibilidade lag zero) e OOT 2018Q2-Q4 (coorte confirmatória, 321.083 contratos)."
+    },
+    "08_04_oot_adaptive": {
+      "file": "notebooks/08_04_oot_adaptive.ipynb",
+      "order": 4,
+      "depends_on": [
+        "08_01_final_training"
+      ],
+      "archive": "QuantumCredit_08_04_oot_adaptive.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOT"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Avaliação prospectiva dos modelos adaptativos causais E2 em OOT 2018Q1 (histórico TRAIN 2016Q4) e OOT 2018Q2-Q4 (histórico q-1)."
+    },
+    "08_05_oou_static": {
+      "file": "notebooks/08_05_oou_static.ipynb",
+      "order": 5,
+      "depends_on": [
+        "08_01_final_training"
+      ],
+      "archive": "QuantumCredit_08_05_oou_static.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Avaliação dos modelos estáticos em OOU 2019Q1-Q4 (526.521 contratos, acompanhamento até 2020)."
+    },
+    "08_06_oou_adaptive": {
+      "file": "notebooks/08_06_oou_adaptive.ipynb",
+      "order": 6,
+      "depends_on": [
+        "08_01_final_training"
+      ],
+      "archive": "QuantumCredit_08_06_oou_adaptive.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOT",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Avaliação dos modelos adaptativos causais E2 em OOU 2019Q1-Q4 (histórico OOT 2018Q4 para 2019Q1 e q-1 para 2019Q2-Q4, sem rótulos contemporâneos)."
+    },
+    "08_07_adaptation_ablation": {
+      "file": "notebooks/08_07_adaptation_ablation.ipynb",
+      "order": 7,
+      "depends_on": [
+        "08_01_final_training"
+      ],
+      "archive": "QuantumCredit_08_07_adaptation_ablation.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOS",
+        "OOT",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Ablações E0, E1, E2, sensibilidade transdutiva E3 separada, adaptação apenas linear (M4lin) e apenas angular (M4ang), com saturação angular, PSI/Wasserstein/KS, momentos efetivos e |Delta p|."
+    },
+    "08_08_delayed_supervised_update": {
+      "file": "notebooks/08_08_delayed_supervised_update.ipynb",
+      "order": 8,
+      "depends_on": [
+        "08_01_final_training",
+        "08_03_oot_static",
+        "08_04_oot_adaptive",
+        "08_05_oou_static",
+        "08_06_oou_adaptive"
+      ],
+      "archive": "QuantumCredit_08_08_delayed_supervised_update.zip",
+      "partitions_accessed": [
+        "OOT",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Atualização supervisionada complementar ajustada exclusivamente nos desfechos maduros de OOT 2018Q1 (disponíveis em 2019-07-01) e avaliada exclusivamente em OOU 2019Q3-Q4 (família F5)."
+    },
+    "08_09_statistical_inference": {
+      "file": "notebooks/08_09_statistical_inference.ipynb",
+      "order": 9,
+      "depends_on": [
+        "08_01_final_training",
+        "08_02_oos_retrospective",
+        "08_03_oot_static",
+        "08_04_oot_adaptive",
+        "08_05_oou_static",
+        "08_06_oou_adaptive",
+        "08_07_adaptation_ablation",
+        "08_08_delayed_supervised_update"
+      ],
+      "archive": "QuantumCredit_08_09_statistical_inference.zip",
+      "partitions_accessed": [
+        "OOS",
+        "OOT",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Inferência estatística v1.2 (família confirmatória F1 com 2x16 testes Holm a alfa=0,025, 2.000 réplicas pareadas estratificadas sem recalcular circuitos, sensibilidade 5%/15%), contrastes individuais, F2-F5, bootstrap por blocos e TOST exploratório."
+    },
+    "08_11_exploratory_075": {
+      "file": "notebooks/08_11_exploratory_075.ipynb",
+      "order": 10,
+      "depends_on": [],
+      "archive": "QuantumCredit_08_11_exploratory_075.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOS",
+        "OOT",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Execução isolada da família exploratória aprovada da Etapa 07.5 (04/classic, 05/original, 06/hybrid, 07/hybrid e seus 11 controles do q4_lock.json), estritamente separada da família confirmatória."
+    },
+    "08_12_quantum_noise_sensitivity": {
+      "file": "notebooks/08_12_quantum_noise_sensitivity.ipynb",
+      "order": 11,
+      "depends_on": [],
+      "archive": "QuantumCredit_08_12_quantum_noise_sensitivity.zip",
+      "partitions_accessed": [
+        "TRAIN",
+        "OOT",
+        "OOU"
+      ],
+      "requires_external_homologation_gate": true,
+      "description": "Análise complementar em escala reduzida (2.048 contratos) de sensibilidade de QFM_NC_2L (4q e 6q) a canais Kraus (despolarizante, defasamento, amortecimento de amplitude) e shots finitos, separada da família confirmatória."
+    },
+    "08_10_consolidation": {
+      "file": "notebooks/08_10_consolidation.ipynb",
+      "order": 12,
+      "depends_on": [
+        "08_01_final_training",
+        "08_02_oos_retrospective",
+        "08_03_oot_static",
+        "08_04_oot_adaptive",
+        "08_05_oou_static",
+        "08_06_oou_adaptive",
+        "08_07_adaptation_ablation",
+        "08_08_delayed_supervised_update",
+        "08_09_statistical_inference",
+        "08_11_exploratory_075",
+        "08_12_quantum_noise_sensitivity"
+      ],
+      "archive": "QuantumCredit_08_consolidation.zip",
+      "partitions_accessed": [],
+      "requires_external_homologation_gate": true,
+      "description": "Consolidação final sem repetir treinamentos: verifica manifestos SHA-256 dos 11 ZIPs anteriores e gera tabelas CSV, gráficos PNG, relatório estatístico, respostas às perguntas de pesquisa, STAGE_08_REPORT.md e QuantumCredit_08_consolidation.zip."
+    }
+  }
+}

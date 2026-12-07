@@ -1,0 +1,1 @@
+Etapa 07 · quantum_only_adaptive · complete. Resultados internos ou validação controlada.

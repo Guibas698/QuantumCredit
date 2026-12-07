@@ -3,3 +3,6 @@
 *.py text eol=lf
 *.json text eol=lf
 *.md text eol=lf
+
+resultados_experimentos_colab/etapa_07_5/*.zip binary
+resultados_experimentos_colab/etapa_07_5/q4_lock.json -text

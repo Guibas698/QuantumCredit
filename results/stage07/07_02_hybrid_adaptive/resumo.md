@@ -1,0 +1,1 @@
+Etapa 07 · hybrid_adaptive · complete. Resultados internos ou validação controlada.

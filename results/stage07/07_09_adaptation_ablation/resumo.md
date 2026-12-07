@@ -1,0 +1,1 @@
+Etapa 07 · adaptation_ablation · complete. Resultados internos ou validação controlada.

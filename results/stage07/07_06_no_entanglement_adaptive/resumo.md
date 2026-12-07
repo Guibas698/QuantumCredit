@@ -1,0 +1,1 @@
+Etapa 07 · no_entanglement_adaptive · complete. Resultados internos ou validação controlada.

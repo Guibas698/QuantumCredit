@@ -1,0 +1,1 @@
+Etapa 07 · rbf_adaptive · complete. Resultados internos ou validação controlada.

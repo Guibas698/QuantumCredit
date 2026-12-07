@@ -1,0 +1,1 @@
+Etapa 07 · Consolidação local dos dez ZIPs individuais executados no Google Colab. Resultados descritivos internos em TRAIN.
