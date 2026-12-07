@@ -1,6 +1,6 @@
 # QuantumCredit
 
-Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN. A 08 está preparada; iniciar a avaliação externa somente após homologação expressa da conversa principal.
 
 Repositório científico compartilhado para desenvolvimento colaborativo entre **OpenAI Codex**, **Google Antigravity** e demais agentes autorizados, sob coordenação da conversa principal de planejamento científico.
 
@@ -173,3 +173,31 @@ Comece pela 01. As tarefas 01–11 são independentes. A 12 recebe os onze ZIPs 
 | 3 | [07.5.11 · Otimização da adaptação temporal](notebooks/07_5_11_temporal_adaptation_optimization.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_5_11_temporal_adaptation_optimization.ipynb) |
 | 4 | [07.5.12 · Ensemble e stacking](notebooks/07_5_12_ensemble_stacking.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_5_12_ensemble_stacking.ipynb) |
 | 4 | [07.5.13 · Consolidação exploratória](notebooks/07_5_13_consolidation.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/07_5_13_consolidation.ipynb) |
+
+[Parecer de homologação da Etapa 07.5](docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md)
+
+### Etapa 08 — Experimentos científicos definitivos *(Preparada · Execução externa bloqueada até homologação do manifesto)*
+
+> **Importante:** Todos os 12 notebooks da Etapa 08 possuem a trava `AUTHORIZED_BY_MAIN_CONVERSATION = False` ativa por padrão. **Não altere essa trava nem execute avaliações externas antes que a conversa principal confira [configs/stage08_manifest.json](configs/stage08_manifest.json) e autorize expressamente o início da execução.**
+>
+> **Ordem obrigatória de execução quando autorizada:**
+> 1. Execute **`08.01`** primeiro (`TRAIN` definitivo, limiares OOF, calibração independente e pacote de modelos ajustados).
+> 2. Com `08.01` concluído (via Google Drive opcional ou upload de `QuantumCredit_08_01_final_training.zip`), os blocos **`08.02` a `08.07`** podem ser executados em paralelo ou em sequência.
+> 3. Execute **`08.08`** (atualização supervisionada defasada `2018Q1 → 2019Q3–Q4`) após `08.03`–`08.06` (ou diretamente a partir de `08.01`), e **`08.09`** (inferência estatística `v1.2` sobre probabilidades alinhadas pré-calculadas) após `08.02`–`08.08`.
+> 4. Os experimentos complementares independentes **`08.11`** (família exploratória homologada da `07.5` + controles do `q4_lock.json`) e **`08.12`** (sensibilidade a ruído quântico Kraus e shots finitos em escala reduzida) não dependem de `08.01` e podem rodar em paralelo.
+> 5. Execute **`08.10` (`08_10_consolidation.ipynb`) por último**: ele importa os **11 pacotes `.zip` anteriores sem repetir nenhum treinamento** e gera `QuantumCredit_08_consolidation.zip` + `STAGE_08_REPORT.md`.
+
+| Ordem | Notebook | Dependências | Pacote Exportado | Colab |
+|---:|---|---|---|---|
+| 1 | [08.01 · Treinamento definitivo em `TRAIN`](notebooks/08_01_final_training.ipynb) | Nenhuma | `QuantumCredit_08_01_final_training.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_01_final_training.ipynb) |
+| 2 | [08.02 · Avaliação retrospectiva `OOS` (2016)](notebooks/08_02_oos_retrospective.ipynb) | `08.01` | `QuantumCredit_08_02_oos_retrospective.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_02_oos_retrospective.ipynb) |
+| 3 | [08.03 · `OOT` (2018) · Modelos estáticos](notebooks/08_03_oot_static.ipynb) | `08.01` | `QuantumCredit_08_03_oot_static.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_03_oot_static.ipynb) |
+| 4 | [08.04 · `OOT` (2018) · Modelos adaptativos (`E2`)](notebooks/08_04_oot_adaptive.ipynb) | `08.01` | `QuantumCredit_08_04_oot_adaptive.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_04_oot_adaptive.ipynb) |
+| 5 | [08.05 · `OOU` (2019→2020) · Modelos estáticos](notebooks/08_05_oou_static.ipynb) | `08.01` | `QuantumCredit_08_05_oou_static.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_05_oou_static.ipynb) |
+| 6 | [08.06 · `OOU` (2019→2020) · Modelos adaptativos (`E2`)](notebooks/08_06_oou_adaptive.ipynb) | `08.01` | `QuantumCredit_08_06_oou_adaptive.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_06_oou_adaptive.ipynb) |
+| 7 | [08.07 · Ablações da adaptação (`E0/E1/E2/E3`, ramos)](notebooks/08_07_adaptation_ablation.ipynb) | `08.01` | `QuantumCredit_08_07_adaptation_ablation.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_07_adaptation_ablation.ipynb) |
+| 8 | [08.08 · Atualização supervisionada defasada (`F5`)](notebooks/08_08_delayed_supervised_update.ipynb) | `08.01`, `08.03`–`08.06` | `QuantumCredit_08_08_delayed_supervised_update.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_08_delayed_supervised_update.ipynb) |
+| 9 | [08.09 · Inferência estatística `v1.2` (`F1`–`F5`, blocos, `TOST`)](notebooks/08_09_statistical_inference.ipynb) | `08.01`–`08.08` | `QuantumCredit_08_09_statistical_inference.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_09_statistical_inference.ipynb) |
+| 10 | [08.11 · Família exploratória `07.5` + controles do lock](notebooks/08_11_exploratory_075.ipynb) | Independente | `QuantumCredit_08_11_exploratory_075.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_11_exploratory_075.ipynb) |
+| 11 | [08.12 · Sensibilidade a ruído quântico Kraus e shots](notebooks/08_12_quantum_noise_sensitivity.ipynb) | Independente | `QuantumCredit_08_12_quantum_noise_sensitivity.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_12_quantum_noise_sensitivity.ipynb) |
+| 12 | [08.10 · Consolidação final da Etapa 08 *(executar por último)*](notebooks/08_10_consolidation.ipynb) | `08.01`–`08.09`, `08.11`, `08.12` | `QuantumCredit_08_consolidation.zip` | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/08_10_consolidation.ipynb) |

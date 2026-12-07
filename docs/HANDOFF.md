@@ -1,12 +1,33 @@
 # Transferência entre agentes — QuantumCredit
 
-1. Atualização de entrega em 05/12/2026.
+1. Atualização em 07/12/2026 (BRT).
+2. Google Antigravity, assumindo a continuidade do OpenAI Codex (limite de tokens em a9dc3db).
+3. Branch main. Base recebida: a9dc3dbb6fe48dc1791132b7d19da17654ac110f. Motor e manifesto da Etapa 08: 23d872ce05f9cf13efa5a86e67b5b2a63b8fc72a. Notebooks 08_* vinculados a essa revisão. Os 13 notebooks da 07.5 permanecem vinculados ao motor 0c930a3.
+4. Etapas 01–07 homologadas (7/10). Etapa 07.5 homologada pela conversa principal em 07/12/2026. Etapa 08 preparada, sem execução preditiva externa.
+5. Preparar integralmente a Etapa 08 (experimentos científicos definitivos) e encerrar documentalmente a 07.5.
+6. Parecer arquivado em docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md (cópia byte a byte, SHA-256 96ab8513…f90a). STAGE_07_5_REPORT.md finalizado com ressalvas (orçamento do otimizador de M4: max_iter=2147483647 com teto de 1,0 h na 07.5.13; tempos globais dos ZIPs). 13 ZIPs, q4_lock.json e SHA256.json publicados em resultados_experimentos_colab/etapa_07_5/ (14/14 hashes conferidos). Agregados extraídos em results/stage07/ e results/stage07_5/. Manifesto configs/stage08_manifest.json (58 modelos: M1–M4, referências R0–R7, M3_4q, M1_enriched e 15 entradas exploratory_075 dos candidatos 04/classic, 05/original, 06/hybrid e 07/hybrid com seus controles do q4_lock). Motor src/stage08.py, src/stage08_analysis.py e src/stage08_colab.py; 12 notebooks 08_01–08_12; DEC-037 e DEC-038.
+7. Nenhuma tarefa parcial. A execução da Etapa 08 depende de autorização.
+8. Criados: configs/stage08_manifest.json, src/stage08*.py, tests/test_stage08.py, notebooks/08_*.ipynb, docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md, resultados_experimentos_colab/etapa_07_5/*, results/stage07*/. Atualizados: AGENTS.md, README.md, notebooks/README.md, docs/CHECKLIST.md, docs/CONTEXT.md, docs/DECISIONS.md, docs/HANDOFF.md, docs/reports/STAGE_07_5_REPORT.md, .gitignore, .gitattributes. Nenhum arquivo congelado foi alterado.
+9. python -m pytest --ignore=tests/test_stage075.py -q; stage08.verify(); geração dos notebooks pelo script do agente com a revisão 23d872ce05f9cf13efa5a86e67b5b2a63b8fc72a.
+10. Suíte local (sem PennyLane, XGBoost, CatBoost, LightGBM e Optuna): 115 aprovados, 1 ignorado, 0 falhas em 07/12/2026 (18/18 em tests/test_stage08.py). tests/test_stage075.py exige dependências do Colab.
+11. Nenhum resultado preditivo externo foi produzido. Resultados medidos da 07.5 constam do parecer e do relatório (1.680 tentativas, 1.591 válidas, 89 inválidas).
+12. Manifesto: configs/stage08_manifest.json (assinatura stage08.KEY = c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f). Notebooks: notebooks/08_*.ipynb. Consolidação: QuantumCredit_08_consolidation.zip (gerado pelo 08_10).
+13. Etapa 08 no Colab, na ordem: 08_01 → 08_02 → 08_03 → 08_04 → 08_05 → 08_06 → 08_07 → 08_08 → 08_09 → 08_11 → 08_12 → 08_10 (ordem do manifesto; 08_11 e 08_12 são independentes). Nenhum notebook foi validado no Colab até o momento.
+14. Nenhum erro conhecido. Correção aplicada: stage05.logits recebe arrays NumPy em stage08_analysis (pandas 2.2).
+15. Bloqueio intencional: AUTHORIZED_BY_MAIN_CONVERSATION = False em src/stage08.py e src/stage08_colab.py até a homologação do manifesto.
+16. Submeter configs/stage08_manifest.json e a assinatura à conversa principal; após liberação, ativar a autorização e executar a ordem do item 13.
+17. Homologação do manifesto da Etapa 08 e execução real no Colab.
+18. Árvore limpa e sincronizada com origin/main após a publicação.
+
+## Registro anterior (Codex, 07/12/2026)
+
+1. Atualização de entrega em 07/12/2026.
 2. Codex.
 3. Arquivos auditados em 3a0825d; consolidador 274d771. Os 13 notebooks da 07.5 usam o motor 0c930a3.
-4. Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+4. Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN e homologada pela conversa principal em 07/12/2026 (13/13 ZIPs, q4_lock.json íntegro; ver docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md). A Etapa 08 está preparada em 12 notebooks com bloqueio de autorização; iniciar a avaliação externa somente após homologação expressa do manifesto configs/stage08_manifest.json pela conversa principal.
 5. Otimizar AP com controle de Brier e calibração em validação temporal.
 6. Dez execuções da Etapa 07 no Colab, consolidação local e auditoria homologada. Pesquisa e implementação da 07.5 concluídas.
-7. Executar 07.5.01 a 07.5.11 no Colab, depois 12 e 13. Registrar os treze ZIPs e o relatório medido.
+7. 07.5.01–07.5.13 conferidas e arquivadas. A 12 terminou com blend e stacking rejeitados pelo critério de Q3. ZIP 13 completo, com as 12 entradas e o registro de Q4 verificados.
 8. Motor em src/stage075_*.py, plano e manifesto em configs/stage075_*. Referências históricas em resultados_experimentos_colab/07_etapa_adaptativa.
 9. 1.032 configurações, 906 válidas, 126 inválidas.
 10. Suíte local: 119 testes aprovados em 05/12/2026. Os testes em tests/test_stage075.py cobrem NumPy/PennyLane, gradientes, folds, modelos, retomada e consolidação em fixtures pequenas.
@@ -15,7 +36,7 @@
 13. Colab pago, Drive opcional. ZIPs públicos contêm agregados.
 14. Q4 já inspecionado; usar só após fixar candidatos.
 15. Preservar protocolo v1.1 e emenda v1.2.
-16. Iniciar pelo notebook 07.5.01 no catálogo do README. Verificar o protocolo e os hashes ao receber execuções. O relatório atual é um protocolo; a versão com resultados será exportada no ZIP da 13.
+16. Submeter o relatório final da 07.5 e configs/stage08_manifest.json à homologação. Seguir o catálogo no README após liberação. As 13 entregas estão arquivadas.
 17. Somente a conversa principal homologa resultados e autoriza 08.
 18. Conservar as revisões imutáveis dos produtores.
 

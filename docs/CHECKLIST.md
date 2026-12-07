@@ -1,6 +1,6 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. Próxima tarefa autorizada: 07.5 exploratória, somente em TRAIN. Etapa 08 aguarda decisão própria.
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN. A 08 está preparada; iniciar a avaliação externa somente após homologação expressa da conversa principal.
 
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
@@ -91,6 +91,43 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 
 ## Etapa complementar 07.5 — Otimização exploratória
 
-**Implementada para execução no Colab**. Tarefas 01–11 independentes; 12 importa as onze saídas; 13 importa as doze e gera o relatório consolidado. Pendências: execuções reais, conferência dos manifestos, resultados, custos e decisão científica. Progresso oficial 7/10. [Plano de execução](reports/STAGE_07_5_REPORT.md).
+**Estado geral da Etapa 07.5:** `Homologada` *(homologada oficialmente pela conversa principal em 07/12/2026 após auditoria independente dos `13/13` ZIPs e do `q4_lock.json` — `1.680` tentativas [`1.591` válidas, `89` inválidas], `35/35` escolhas e fronteiras de Pareto, `105/105` avaliações de estabilidade e `11/11` decisões de shortlist reproduzidas; progresso oficial **7/10 etapas**).*
 
-Entrega de 05/12/2026: 119 testes locais aprovados, 13 notebooks com revisão fixada e manifestos conferidos. Aguardar os ZIPs do Colab.
+- Parecer oficial arquivado: [PARECER_HOMOLOGACAO_ETAPA_07_5.md](reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md) · Relatório consolidado: [STAGE_07_5_REPORT.md](reports/STAGE_07_5_REPORT.md) · Agregados extraídos: `results/stage07_5/07_5_13_consolidation/`.
+- Inventário `SHA-256` arquivado em `resultados_experimentos_colab/etapa_07_5/`:
+  - `07.5.01` (`financial_feature_engineering.zip`): `81f5590e58b3f37689f3e08ce6a2aca64501252fce3e9ed202ae16440d71dcf2`
+  - `07.5.02` (`supervised_feature_selection.zip`): `0273d14455c9dd7c45123e13d1fd51473436286d9de7d5161c06d07b12c7785e`
+  - `07.5.03` (`quantum_feature_optimization.zip`): `f74b32fc8fd19535bfd125bc2c2f708911be097707a98f62e1bc16c509225bfb`
+  - `07.5.04` (`logistic_fine_tuning.zip`): `82d266a4b3a2830f9ae200946ffa4b58e5c8dc0e3fde2ee3a4cab5b107c9e4b4`
+  - `07.5.05` (`xgboost_optimization.zip`): `191499bc2a9688eb19cdcc4af70a9314d1528cca97b158a95265b4015dce73cf`
+  - `07.5.06` (`catboost_optimization.zip`): `92a5254c67e124f966d7d000d113f46dc9393b4cfb63c0ba9febdbf4cfad5c6e`
+  - `07.5.07` (`lightgbm_optimization.zip`): `be14a9517dc5f62198f490e150bc58f49882d6ab226f06667ca6f7d111f2a8a5`
+  - `07.5.08` (`interpretable_models.zip`): `21a31c2555628f336f0b3a9ed389dde3f22a1672db4eac3331c61b74d31e947a`
+  - `07.5.09` (`mlp_optimization.zip`): `743bbc76bac9fbb40bdc003ab7584693ef51f0f3f3271ce2de1ccf264a8f0d57`
+  - `07.5.10` (`rare_event_losses.zip`): `d568294a110cac1c71b6bf0d9d582f08605d9b0fcec13674fe37bb0ea6ecd005`
+  - `07.5.11` (`temporal_adaptation_optimization.zip`): `f7a4e858e4ef4443313e696b64738e4679e25fe7fa211ff6a1b0f7f95eaa14ad`
+  - `07.5.12` (`ensemble_stacking.zip`): `fd928414b26e3655737ab9322d7dc7f1303fe26998b69ecc5e7a9da72b9c9f7f`
+  - `07.5.13` (`consolidation.zip`): `f2662be849698a16a96fd33b2c4b80f19686256e24349239bc27786a3c4b1dab`
+  - `q4_lock.json`: `e5b2088b64e30c0157d172d2c2f8b28f692712d281c9945caba611edc2d75e08` (payload `518df27be03d453809112f3cea1334fef58cf9fa8af1bcb8f8f197a736f2922f`)
+
+---
+
+## Etapa 08 — Experimentos Científicos Definitivos (Preparação Concluída · Execução Externa Bloqueada até Homologação)
+
+**Estado geral da Etapa 08:** `Implementada` *(validada localmente em fixtures sintéticas; **execução preditiva externa no Google Colab bloqueada por trava de segurança até conferência do manifesto e autorização expressa da conversa principal**).*
+
+| Tarefa | Notebook / Entrega | Estado | Evidência Local / Critério Pendente no Colab |
+|---|---|---|---|
+| **08.00** | Manifesto definitivo, motor modular, inferência pré-ordenada, simulação Kraus e suíte de testes | `Implementada` | [stage08_manifest.json](../configs/stage08_manifest.json), [stage08.py](../src/stage08.py), [stage08_analysis.py](../src/stage08_analysis.py), [stage08_colab.py](../src/stage08_colab.py) e `tests/test_stage08.py` aprovados em fixture local |
+| **08.01** | `08_01_final_training.ipynb` (`TRAIN` definitivo, OOF e calibração independente) | `Implementada` | Notebook validado estruturalmente; aguarda liberação da conversa principal para execução no Colab |
+| **08.02** | `08_02_oos_retrospective.ipynb` (`OOS 2016` retrospectivo) | `Implementada` | Trava `AUTHORIZED_BY_MAIN_CONVERSATION = False` ativa; pendente execução no Colab pós-liberação |
+| **08.03** | `08_03_oot_static.ipynb` (`OOT 2018` modelos estáticos) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
+| **08.04** | `08_04_oot_adaptive.ipynb` (`OOT 2018` modelos adaptativos causais `E2`) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
+| **08.05** | `08_05_oou_static.ipynb` (`OOU 2019→2020` modelos estáticos) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
+| **08.06** | `08_06_oou_adaptive.ipynb` (`OOU 2019→2020` modelos adaptativos causais `E2`) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
+| **08.07** | `08_07_adaptation_ablation.ipynb` (`E0`, `E1`, `E2`, `E3` separada, `M4lin`, `M4ang`) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
+| **08.08** | `08_08_delayed_supervised_update.ipynb` (`OOT 2018Q1 → OOU 2019Q3–Q4`, `F5`) | `Implementada` | Maturidade estrita testada em fixture; pendente execução no Colab pós-liberação |
+| **08.09** | `08_09_statistical_inference.ipynb` (inferência `v1.2` `F1`, `F2`–`F5`, blocos e `TOST`) | `Implementada` | Bootstrap sobre probabilidades alinhadas validado em fixture; pendente execução no Colab pós-liberação |
+| **08.11** | `08_11_exploratory_075.ipynb` (`04/classic`, `05/original`, `06/hybrid`, `07/hybrid` + controles do lock) | `Implementada` | Ambiente isolado configurado e separado de `F1`; pendente execução no Colab pós-liberação |
+| **08.12** | `08_12_quantum_noise_sensitivity.ipynb` (ruído Kraus e shots finitos em `QFM_NC_2L`) | `Implementada` | Simulador Kraus validado localmente contra statevector; pendente execução no Colab pós-liberação |
+| **08.10** | `08_10_consolidation.ipynb` (`QuantumCredit_08_consolidation.zip` + `STAGE_08_REPORT.md` sem retreino) | `Implementada` | Consolidação sem acesso a dados brutos testada em fixture; pendente execução no Colab após os 11 pacotes |
