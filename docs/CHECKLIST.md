@@ -1,5 +1,11 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
+## Operação da Etapa 08 · 08/12/2026
+
+- [x] Configurar os 12 notebooks com Drive, autorização e revisão fixa.
+- [ ] Retomar 08.01 no Colab, coletar os pacotes e conferir lacunas antes da homologação.
+
+
 Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN. A 08 está preparada; iniciar a avaliação externa somente após homologação expressa da conversa principal.
 
 

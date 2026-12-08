@@ -1,24 +1,12 @@
 # Transferência entre agentes — QuantumCredit
 
-1. Atualização em 08/12/2026 (BRT).
-2. Google Antigravity.
-3. Branch main. Revisão auditada pela conversa principal: 828d9e6ac3856894c0b0a1bae4a6041eab22ec5c. Motor operacional corrigido da Etapa 08: 9c45daedb01f252a63de86804c6f38a24f8e1f69. Notebooks 08_01–08_12 vinculados a 9c45daedb01f252a63de86804c6f38a24f8e1f69. Os 13 notebooks da 07.5 permanecem vinculados ao motor 0c930a3.
-4. Etapas 01–07 homologadas (7/10). Etapa 07.5 homologada (07/12/2026). Manifesto da Etapa 08 aprovado e execução preditiva externa no Google Colab expressamente autorizada pela conversa principal em 08/12/2026 (DEC-039). Etapa 09 não iniciada.
-5. Concluir as 5 verificações operacionais pré-execução determinadas pela conversa principal, registrar a autorização definitiva da Etapa 08 e liberar os 12 notebooks para execução no Google Colab.
-6. Verificações operacionais concluídas sem alterar modelos, hiperparâmetros, hipóteses, margens ou desenho estatístico: (i) requires_history em src/stage08.py evita carregar históricos em modelos estáticos e transdutivos (liberando 08.05 apenas com TRAIN e OOU, sem OOT 2018Q4); (ii) teste isolado de 08.05 sem cache de OOT/OOS; (iii) verificação segura de nvidia-smi via shutil.which e tratamento de OSError nos 12 notebooks e backend CPU; (iv) assert_no_private_rows inspecionando recursivamente os estimadores .joblib exportados e confirmando zero linhas individuais, zero objetos pandas e zero identificadores Loanref de TRAIN; (v) prioritize_jobs em src/stage08_colab.py priorizando modelos confirmatórios em escala integral (full_202603) antes das sementes secundárias e subescalas (25k/50k) sem eliminar nenhuma execução prevista; (vi) notebooks liberados com AUTHORIZED_BY_MAIN_CONVERSATION = True e recomendação explícita de USE_GOOGLE_DRIVE = True; DEC-039 registrada.
-7. Nenhuma tarefa local pendente. Aguarda-se a execução real dos 12 notebooks pelo usuário no Google Colab.
-8. Atualizados nesta sessão: src/stage08.py, src/stage08_colab.py, tests/test_stage08.py, notebooks/08_*.ipynb, AGENTS.md, README.md, notebooks/README.md, docs/CONTEXT.md, docs/DECISIONS.md, docs/CHECKLIST.md e docs/HANDOFF.md. configs/stage08_manifest.json e todos os arquivos congelados permaneceram intocados byte a byte.
-9. python -c "import sys; sys.path.insert(0,'src'); import stage08; print(stage08.verify())"; python -m pytest --ignore=tests/test_stage075.py -q; vinculação dos 12 notebooks à revisão 9c45daedb01f252a63de86804c6f38a24f8e1f69.
-10. Suíte local (sem dependências exclusivas do Colab): 26/26 testes afetados aprovados em 08/12/2026 (21/21 em tests/test_stage08.py e 5/5 em tests/test_notebooks_structure.py; 118/118 na suíte local completa, 0 falhas). Manifesto verificado: c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f.
-11. Nenhum experimento pesado ou avaliação preditiva externa nos dados reais foi executado localmente.
-12. Manifesto vigente: configs/stage08_manifest.json (assinatura c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f). Notebooks liberados: notebooks/08_01_final_training.ipynb a notebooks/08_12_quantum_noise_sensitivity.ipynb (consolidador: notebooks/08_10_consolidation.ipynb).
-13. Experimentos pendentes no Google Colab (todos os 12 notebooks liberados, nenhum ainda executado no Colab): 08_01 → 08_02..08_07 → 08_08 → 08_09, mais 08_11 e 08_12 independentes, encerrando em 08_10 (recomenda-se USE_GOOGLE_DRIVE = True).
-14. Nenhum erro conhecido.
-15. Nenhum bloqueador: execução preditiva externa da Etapa 08 expressamente autorizada pela conversa principal (DEC-039).
-16. Executar os 12 notebooks da Etapa 08 no Google Colab da conta do usuário (recomendando USE_GOOGLE_DRIVE = True), coletar os 12 ZIPs exportados (incluindo QuantumCredit_08_consolidation.zip) e submetê-los à auditoria e homologação da Etapa 08 pela conversa principal. Não iniciar a Etapa 09 antes da homologação da Etapa 08.
-17. Execução real dos 12 notebooks no Google Colab, auditoria dos 12 ZIPs e homologação da Etapa 08 (8/10) pela conversa principal.
-18. Árvore local limpa e sincronizada com origin/main após publicação.
+Motor operacional publicado nesta entrega: `9c0d68ee147d2ad4fb91c0ee731648d400941b6e`. Etapas 01–07 e 07.5 homologadas. Etapa 08 autorizada e em execução (7/10 homologadas).
 
+Use o 08.01 para retomar o treinamento no Drive. Execute 08.02–08.09 com os estimadores válidos disponíveis. 08.11 e 08.12 são independentes. Execute 08.10 por último.
+
+O 08.01 anterior foi interrompido por convergência. O novo motor verifica os checkpoints antes de reutilizá-los. Use `pending` por padrão e `retry_failed` para recuperar falhas. Os ZIPs ficam em `MyDrive/QuantumCredit/results/stage08/<assinatura>/`. Compartilhe o 08.01 privadamente por atalho à pasta `QuantumCredit_Compartilhado`.
+
+Validação desta entrega: conferência estática. A execução real e a homologação dos resultados continuam pendentes. Manifesto científico: `c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`.
 ## Registro anterior (Antigravity, 07/12/2026)
 
 1. Atualização em 07/12/2026 (BRT).
