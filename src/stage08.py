@@ -6,6 +6,7 @@ from copy import deepcopy
 import hashlib
 import os
 from pathlib import Path
+import re
 from tempfile import NamedTemporaryFile
 from time import perf_counter
 from types import SimpleNamespace
@@ -161,7 +162,10 @@ class Stage075FittedRepresentation:
         elif sel_method == "pls":
             from sklearn.cross_decomposition import PLSRegression
 
-            self.proj_estimator_ = PLSRegression(n_components=n, scale=False).fit(x_tr, y_fit)
+            self.proj_estimator_ = PLSRegression(n_components=n, scale=False).fit(x_tr, y_fit.to_numpy())
+            for score_attr in ("x_scores_", "y_scores_"):
+                if hasattr(self.proj_estimator_, score_attr):
+                    delattr(self.proj_estimator_, score_attr)
             self.proj_cols_ = None
         else:
             proj_fn = features.selection(x_tr, y_fit, sel_method, n, self.seed)
@@ -320,7 +324,7 @@ def build_fitted_estimator(spec: dict[str, Any], x: pd.DataFrame, y: pd.Series, 
     feat_s = perf_counter() - t_feat
 
     t_fit = perf_counter()
-    model = base.fit(spec["family"], spec["params"], seed, spec["device"], train_mat, y)
+    model = base.fit(spec["family"], spec["params"], seed, spec["device"], train_mat, y.to_numpy())
     fit_s = perf_counter() - t_fit
     return {
         "kind": "frozen",
@@ -394,6 +398,89 @@ def score_fitted_estimator(
     return probs, diag
 
 
+def requires_history(est: dict[str, Any]) -> bool:
+    """Indica se o estimador ajustado consome covariáveis históricas na pontuação externa.
+
+    Modelos estáticos (e o modo transdutivo E3, que usa apenas o próprio lote) produzem
+    probabilidades idênticas com ou sem histórico; portanto não devem carregar partições
+    anteriores (p.ex. OOT 2018Q4 ao pontuar OOU 2019Q1 em 08.05).
+    """
+    kind = est["kind"]
+    if kind == "enriched":
+        return requires_history(est["inner"])
+    if kind == "stage075":
+        rep = est["rep_obj"].rep
+        if rep.get("frozen"):
+            return bool(rep.get("alpha"))
+        return bool(rep.get("full")) or bool(rep.get("alpha"))
+    return est["spec"]["mode"] in prep.frozen.NONSTATIC_HISTORY_MODES
+
+
+PRIVATE_ROW_LIMIT = 1000
+LOANREF_PATTERN = re.compile(r"^F\d{2}Q[1-4]\d+$")
+
+
+def assert_no_private_rows(
+    obj: Any,
+    max_rows: int = PRIVATE_ROW_LIMIT,
+    forbidden_ids: set[str] | frozenset[str] | None = None,
+) -> int:
+    """Percorre o artefato exportado e rejeita objetos pandas, identificadores Loanref de contratos
+    e matrizes/sequências com número de linhas compatível com dados individuais de TRAIN."""
+    seen: set[int] = set()
+    count = 0
+
+    def check_str(s: str, path: str) -> None:
+        if LOANREF_PATTERN.match(s) or (forbidden_ids is not None and s in forbidden_ids):
+            raise ValueError(f"Identificador individual de contrato detectado no artefato exportado: {path}")
+
+    def walk(o: Any, path: str, depth: int) -> None:
+        nonlocal count
+        if depth > 18 or o is None or isinstance(o, (bytes, bool, int, float, np.generic)):
+            return
+        if isinstance(o, str):
+            check_str(o, path)
+            return
+        if id(o) in seen:
+            return
+        seen.add(id(o))
+        if isinstance(o, (pd.DataFrame, pd.Series, pd.Index)):
+            raise ValueError(f"Objeto pandas com linhas/identificadores no artefato exportado: {path}")
+        if isinstance(o, np.ndarray):
+            count += 1
+            if o.ndim >= 1 and o.shape[0] >= max_rows:
+                raise ValueError(f"Matriz com {o.shape[0]} linhas no artefato exportado: {path}")
+            if o.dtype.kind in ("U", "S", "O"):
+                for i, v in enumerate(o.ravel()[:max_rows]):
+                    if isinstance(v, bytes):
+                        try:
+                            check_str(v.decode("utf-8"), f"{path}[{i}]")
+                        except UnicodeDecodeError:
+                            pass
+                    else:
+                        walk(v, f"{path}[{i}]", depth + 1)
+            return
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if isinstance(k, str):
+                    check_str(k, f"{path}.<key>")
+                walk(v, f"{path}.{k}", depth + 1)
+            return
+        if isinstance(o, (list, tuple, set, frozenset)):
+            if len(o) >= max_rows:
+                raise ValueError(f"Sequência com {len(o)} elementos no artefato exportado: {path}")
+            for i, v in enumerate(o):
+                walk(v, f"{path}[{i}]", depth + 1)
+            return
+        state = getattr(o, "__dict__", None)
+        if isinstance(state, dict):
+            for k, v in state.items():
+                walk(v, f"{path}.{k}", depth + 1)
+
+    walk(obj, "artifact", 0)
+    return count
+
+
 def predictor(spec: dict[str, Any], x: pd.DataFrame, y: pd.Series, seed: int):
     """Compatibilidade funcional direta: ajusta apenas no TRAIN fornecido e retorna função (frame, hist) -> probs."""
     fitted = build_fitted_estimator(spec, x, y, seed)
@@ -433,7 +520,7 @@ def train_model_artifact(private: Path, spec: dict[str, Any], seed: int, size: A
         cal = ~dev & (buckets >= lo) & (buckets < lo + width)
         cal_est = build_fitted_estimator(spec, x.loc[dev], y.loc[dev], seed)
         cal_p, cal_diag = score_fitted_estimator(cal_est, x.loc[cal], x.loc[q.eq("2016Q3")], with_diagnostics=False)
-        sigmoid = LogisticRegression(C=1e6, max_iter=1000).fit(base.logits(cal_p), y.loc[cal])
+        sigmoid = LogisticRegression(C=1e6, max_iter=1000).fit(base.logits(cal_p), y.loc[cal].to_numpy())
 
         def adjust(p: np.ndarray) -> np.ndarray:
             return sigmoid.predict_proba(base.logits(p))[:, 1]
@@ -498,6 +585,7 @@ def score_external_partitions(
     targets_by_part_q: dict[tuple[str, str], pd.Series] = {}
     ext_feat_s = 0.0
     ext_inf_s = 0.0
+    needs_history = requires_history(final_est)
 
     for part in parts:
         if part == "TRAIN":
@@ -506,7 +594,7 @@ def score_external_partitions(
         for i in range(1, 5):
             quarter = f"{year}Q{i}"
             frame = prep.select_rows(private, part, [quarter])
-            src = prep.history_source(part, quarter)
+            src = prep.history_source(part, quarter) if needs_history else None
             if src is None:
                 hist_df = None
             elif src == ("TRAIN", "2016Q4"):
@@ -648,9 +736,15 @@ def ensure_trained_artifact(root: Path, private: Path, name: str, size: Any, see
         if path.exists() and meta_path.exists():
             meta = prep.read_json(meta_path)
             if meta.get("manifest") == KEY and meta.get("joblib_sha256") == prep.data.sha256_file(path):
-                return hydrate_trained_artifact(joblib.load(path), private, size, seed)
+                loaded_slim = joblib.load(path)
+                n_tr_meta = int(meta.get("train_summary", {}).get("n_train", PRIVATE_ROW_LIMIT))
+                assert_no_private_rows(loaded_slim, max_rows=min(PRIVATE_ROW_LIMIT, max(128, n_tr_meta)))
+                return hydrate_trained_artifact(loaded_slim, private, size, seed)
         trained = train_model_artifact(private, PLAN["models"][name], seed, size)
+        forbidden_ids = frozenset(trained["train_num_ref"].index.astype(str))
+        row_limit = min(PRIVATE_ROW_LIMIT, max(128, int(trained["train_summary"]["n_train"])))
         slim = slim_trained_artifact(trained)
+        assert_no_private_rows(slim, max_rows=row_limit, forbidden_ids=forbidden_ids)
         tmp = path.with_suffix(".tmp")
         joblib.dump(slim, tmp, compress=3)
         os.replace(tmp, path)

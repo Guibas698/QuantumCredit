@@ -307,7 +307,9 @@ def test_stage08_notebooks_structure_and_gate(task_key: str) -> None:
     raw = nb_path.read_text(encoding="utf-8")
     low = raw.lower()
     assert "c:\\users" not in low and "c:/users" not in low and "onedrive" not in low
-    assert "AUTHORIZED_BY_MAIN_CONVERSATION = False" in raw
+    assert "AUTHORIZED_BY_MAIN_CONVERSATION = True" in raw
+    assert "USE_GOOGLE_DRIVE = False" in raw
+    assert "shutil.which('nvidia-smi')" in raw
     assert s.KEY in raw
 
     nb = json.loads(raw)
@@ -324,3 +326,185 @@ def test_stage08_notebooks_structure_and_gate(task_key: str) -> None:
     assert "pip" in joined
     assert "stage08.verify()" in joined
     assert f"task_key='{task_key}'" in joined
+
+
+# 8. Execução isolada do notebook 08.05 em ambiente independente sem cache de OOT nem OOS
+def test_notebook_08_05_independent_without_oot_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    full_ref = tmp_path / "ref_all"
+    private_all = _make_private_fixture(full_ref, n_per_quarter=40, seed=31)
+
+    dir_01 = tmp_path / "vm_08_01"
+    priv_01 = dir_01 / "stage08_private"
+    for grp in ("features", "outcomes"):
+        (priv_01 / grp).mkdir(parents=True, exist_ok=True)
+        shutil.copy2(private_all / grp / "TRAIN.parquet", priv_01 / grp / "TRAIN.parquet")
+
+    dir_05 = tmp_path / "vm_08_05"
+    priv_05 = dir_05 / "stage08_private"
+    for grp in ("features", "outcomes"):
+        (priv_05 / grp).mkdir(parents=True, exist_ok=True)
+        for part in ("TRAIN", "OOU"):
+            shutil.copy2(private_all / grp / f"{part}.parquet", priv_05 / grp / f"{part}.parquet")
+
+    assert not (priv_05 / "features" / "OOT.parquet").exists()
+    assert not (priv_05 / "outcomes" / "OOT.parquet").exists()
+    assert not (priv_05 / "features" / "OOS.parquet").exists()
+
+    mini_static = ["R0", "M1", "M3", "controlled_M1", "controlled_M3", "R4s", "M1_enriched"]
+    mini_groups = {
+        "core_static": mini_static,
+        "core_adaptive": [],
+        "ablation": ["M4_E3"],
+        "exploratory_075": [],
+        "delayed_update_targets": [],
+    }
+    mini_schedules = {m: [["full", s.PRIMARY]] for m in mini_static + ["M4_E3"]}
+    monkeypatch.setattr(s, "PLAN", {**s.PLAN, "model_groups": mini_groups, "schedules": mini_schedules})
+    monkeypatch.setattr(colab, "PLAN", s.PLAN)
+
+    def _mock_prepare(root: Path, parts):
+        target_priv = priv_01 if Path(root) == dir_01 else priv_05
+        for p_name in parts:
+            assert (target_priv / "features" / f"{p_name}.parquet").exists(), f"Partição inesperada: {p_name}"
+        return target_priv
+
+    monkeypatch.setattr(colab, "_prepare_selected_partitions", _mock_prepare)
+
+    z01 = colab.run_notebook_task("08_01_final_training", dir_01, authorized=True)
+    z01_bytes = z01.read_bytes()
+
+    # Executa 08.05 em VM limpa fornecendo apenas o ZIP de 08.01 e somente TRAIN + OOU em stage08_private
+    z05 = colab.run_notebook_task(
+        "08_05_oou_static",
+        dir_05,
+        authorized=True,
+        upload_fn=lambda needed: {needed[0]: z01_bytes},
+    )
+    rep05, files05 = colab.read_verified_zip(z05)
+    assert rep05["status"] == "complete"
+    assert rep05["evaluated_partitions"] == ["OOU"]
+    assert not (priv_05 / "features" / "OOT.parquet").exists()
+    assert "cohorts.csv" in files05 and "quarters.csv" in files05
+    assert len(rep05["records"]) == len(mini_static)
+
+    # Verifica paridade exata de M3 e M4_E3 sem OOT vs com todas as partições, e exigência de OOT em modelo causal M4
+    tr_m3 = s.ensure_trained_artifact(dir_05, priv_05, "controlled_M3", "full", s.PRIMARY)
+    assert s.requires_history(tr_m3["final_est"]) is False
+    p_no_oot, _, _, _ = s.score_external_partitions(priv_05, tr_m3, parts=["OOU"], with_adaptation_diagnostics=False)
+    p_with_oot, _, _, _ = s.score_external_partitions(private_all, tr_m3, parts=["OOU"], with_adaptation_diagnostics=False)
+    np.testing.assert_allclose(p_no_oot["raw"].to_numpy(), p_with_oot["raw"].to_numpy(), atol=1e-14)
+
+    tr_e3 = s.ensure_trained_artifact(dir_05, priv_05, "M4_E3", "full", s.PRIMARY)
+    assert s.requires_history(tr_e3["final_est"]) is False
+    p_e3, _, _, _ = s.score_external_partitions(priv_05, tr_e3, parts=["OOU"], with_adaptation_diagnostics=False)
+    assert len(p_e3) == 160
+
+    tr_m4 = s.train_model_artifact(priv_05, s.PLAN["models"]["controlled_M4"], s.PRIMARY, "full")
+    assert s.requires_history(tr_m4["final_est"]) is True
+    with pytest.raises(FileNotFoundError):
+        s.score_external_partitions(priv_05, tr_m4, parts=["OOU"], with_adaptation_diagnostics=False)
+
+
+# 9. Ausência de nvidia-smi em ambientes exclusivamente CPU não impede notebooks nem backend
+def test_missing_nvidia_smi_does_not_block_cpu_execution(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import subprocess as sp
+
+    orig_which = shutil.which
+    orig_run = sp.run
+
+    def _no_nvidia_which(cmd: str, *a, **kw):
+        return None if cmd == "nvidia-smi" else orig_which(cmd, *a, **kw)
+
+    def _forbid_nvidia_run(cmd, *a, **kw):
+        first = cmd[0] if isinstance(cmd, (list, tuple)) and cmd else cmd
+        if first == "nvidia-smi":
+            raise FileNotFoundError(2, "No such file or directory", "nvidia-smi")
+        return orig_run(cmd, *a, **kw)
+
+    monkeypatch.setattr(shutil, "which", _no_nvidia_which)
+    monkeypatch.setattr(sp, "run", _forbid_nvidia_run)
+
+    # 1) Executa o trecho real de detecção de hardware extraído da célula 3 do notebook 08.05
+    nb = json.loads((s.ROOT / "notebooks/08_05_oou_static.ipynb").read_text(encoding="utf-8"))
+    cell3_src = "".join(nb["cells"][3]["source"])
+    hw_snippet = cell3_src.split("\nbase_dir = ")[0]
+    ns: dict[str, object] = {}
+    exec(compile(hw_snippet, "08_05_cell3_hw", "exec"), ns)
+    assert ns["gpu_detectada"] == "Nenhuma (CPU)"
+
+    # 2) Mesmo que shutil.which encontre um binário quebrado que lance OSError/FileNotFoundError, o snippet continua em CPU
+    monkeypatch.setattr(shutil, "which", lambda cmd, *a, **kw: "/usr/bin/nvidia-smi" if cmd == "nvidia-smi" else orig_which(cmd, *a, **kw))
+    ns2: dict[str, object] = {}
+    exec(compile(hw_snippet, "08_05_cell3_hw_broken", "exec"), ns2)
+    assert ns2["gpu_detectada"] == "Nenhuma (CPU)"
+
+    # 3) Backend stage02/stage05/stage08_colab em CPU sem nvidia-smi
+    monkeypatch.setattr(shutil, "which", _no_nvidia_which)
+    env = s.base.environment(tmp_path)
+    assert env["gpus_alocadas"] == []
+    assert env["dispositivo_efetivamente_utilizado"] == "CPU"
+
+
+# 10. Garantia de ausência de linhas individuais, identificadores Loanref ou dados privados nos estimadores exportados e priorização confirmatória
+def test_exported_estimators_no_private_data_and_confirmatory_priority(tmp_path: Path) -> None:
+    import joblib
+    import pickle
+    import struct
+
+    private = _make_private_fixture(tmp_path, n_per_quarter=45, seed=77)
+    sentinel_val = 6.987654321098765
+    sentinel_bytes = struct.pack("<d", sentinel_val)
+
+    x_tr = pd.read_parquet(private / "features" / "TRAIN.parquet")
+    x_tr.iloc[0, 0] = sentinel_val
+    s.prep.write_table(x_tr, private / "features" / "TRAIN.parquet")
+    train_ids = frozenset(x_tr.index.astype(str))
+    assert len(train_ids) == 180
+
+    for m_name in ("R0", "M1", "M3", "controlled_M4", "R2", "R4s", "R5s", "R6s", "R7s", "M1_enriched", "explore_04_classic"):
+        s.ensure_trained_artifact(tmp_path, private, m_name, "full", s.PRIMARY)
+        p_job = s.trained_artifact_path(tmp_path, m_name, "full", s.PRIMARY)
+        loaded_slim = joblib.load(p_job)
+        assert "train_num_ref" not in loaded_slim and "train_q4_hist" not in loaded_slim
+        s.assert_no_private_rows(loaded_slim, max_rows=60, forbidden_ids=train_ids)
+
+        raw_pickle = pickle.dumps(loaded_slim, protocol=pickle.HIGHEST_PROTOCOL)
+        assert sentinel_bytes not in raw_pickle, f"Valor individual de linha detectado em {m_name}"
+        for lid in ("F16Q1000000", "F16Q2000010", "F16Q3000020", "F16Q4000044"):
+            assert lid.encode("utf-8") not in raw_pickle, f"Loanref detectado em {m_name}"
+
+    # Controles positivos: assert_no_private_rows deve rejeitar imediatamente identificadores, objetos pandas e matrizes de linhas
+    clean_slim = joblib.load(s.trained_artifact_path(tmp_path, "M1", "full", s.PRIMARY))
+    with pytest.raises(ValueError, match="Identificador"):
+        s.assert_no_private_rows({**clean_slim, "leaked_id": "F16Q1000000"})
+    with pytest.raises(ValueError, match="pandas"):
+        s.assert_no_private_rows({**clean_slim, "leaked_series": pd.Series([0.1, 0.2])})
+    with pytest.raises(ValueError, match="Matriz"):
+        s.assert_no_private_rows({**clean_slim, "leaked_rows": np.zeros((180, 4))}, max_rows=180)
+
+    # Verifica priorização dos modelos confirmatórios em escala integral antes de sementes secundárias e subescalas, sem eliminar execuções
+    all_target_models = (
+        s.PLAN["model_groups"]["core_static"]
+        + s.PLAN["model_groups"]["core_adaptive"]
+        + s.PLAN["model_groups"]["ablation"]
+    )
+    expected_all = [
+        (m, sz, int(sd))
+        for m in all_target_models
+        for sz, sd in s.PLAN["schedules"][m]
+    ]
+    prioritized = colab.prioritize_jobs(all_target_models, s.PLAN["schedules"])
+    assert len(prioritized) == len(expected_all)
+    assert set(prioritized) == set(expected_all)
+
+    idx_map = {job: i for i, job in enumerate(prioritized)}
+    max_confirmatory_idx = max(
+        idx_map[(m, "full", s.PRIMARY)]
+        for m in all_target_models
+        if m.startswith("controlled_") or m in ("M1", "M2", "M3", "M4")
+    )
+    min_secondary_idx = min(
+        i for i, (_, sz, sd) in enumerate(prioritized) if sz != "full" or sd != s.PRIMARY
+    )
+    assert max_confirmatory_idx < min_secondary_idx
+

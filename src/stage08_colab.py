@@ -29,6 +29,50 @@ from stage08 import KEY, PLAN, PRIMARY, base, prep
 NOTEBOOK_TASKS: tuple[str, ...] = tuple(PLAN["notebooks"].keys())
 UPSTREAM_FOR_CONSOLIDATION: tuple[str, ...] = tuple(k for k in NOTEBOOK_TASKS if k != "08_10_consolidation")
 
+_PRIMARY_CONFIRMATORY_ORDER: tuple[str, ...] = (
+    "controlled_M1",
+    "controlled_M2",
+    "controlled_M3",
+    "controlled_M4",
+    "controlled_R4a",
+    "controlled_R5a",
+    "controlled_R6a",
+    "controlled_R7a",
+)
+_MAIN_FACTORIAL_ORDER: tuple[str, ...] = ("M1", "M2", "M3", "M4")
+
+
+def prioritize_jobs(
+    model_names: Sequence[str],
+    schedules: dict[str, list[list[Any]]] | None = None,
+    only_primary_full: bool = False,
+) -> list[tuple[str, Any, int]]:
+    """Ordena execuções priorizando modelos confirmatórios em escala integral (semente primária)
+    antes das sementes secundárias e subescalas (25k/50k), preservando 100% das execuções previstas."""
+    sched_map = PLAN["schedules"] if schedules is None else schedules
+    unique_models = list(dict.fromkeys(model_names))
+    decorated: list[tuple[tuple[int, int, int, int], tuple[str, Any, int]]] = []
+    for m_idx, m_name in enumerate(unique_models):
+        raw_jobs = [["full", PRIMARY]] if only_primary_full else sched_map[m_name]
+        for j_idx, (size, seed_raw) in enumerate(raw_jobs):
+            seed = int(seed_raw)
+            if size == "full" and seed == PRIMARY:
+                if m_name in _PRIMARY_CONFIRMATORY_ORDER:
+                    prio = (0, _PRIMARY_CONFIRMATORY_ORDER.index(m_name), m_idx, j_idx)
+                elif m_name.startswith("controlled_"):
+                    prio = (0, 100 + m_idx, m_idx, j_idx)
+                elif m_name in _MAIN_FACTORIAL_ORDER:
+                    prio = (1, _MAIN_FACTORIAL_ORDER.index(m_name), m_idx, j_idx)
+                else:
+                    prio = (2, m_idx, m_idx, j_idx)
+            elif size == "full":
+                prio = (3, 0 if m_name in _MAIN_FACTORIAL_ORDER else 1, m_idx, j_idx)
+            else:
+                prio = (4, 0 if m_name in _MAIN_FACTORIAL_ORDER else 1, m_idx, j_idx)
+            decorated.append((prio, (m_name, size, seed)))
+    decorated.sort(key=lambda item: item[0])
+    return [job for _, job in decorated]
+
 
 def _pkg_versions() -> dict[str, str]:
     pkgs = [
@@ -126,6 +170,12 @@ def _import_trained_models_from_zip(root: Path, zip_bytes_or_path: Path | BytesI
             sz_str, seed_str = sz_seed.rsplit("_", 1)
             size_val: Any = "full" if sz_str == "full" else int(sz_str)
             seed_val = int(seed_str)
+            t_sum = report.get("models", {}).get(m_name, {}).get(f"{size_val}_{seed_val}", {})
+            n_tr_meta = int(t_sum.get("n_train", stage.PRIVATE_ROW_LIMIT))
+            stage.assert_no_private_rows(
+                joblib.load(BytesIO(data)),
+                max_rows=min(stage.PRIVATE_ROW_LIMIT, max(128, n_tr_meta)),
+            )
             dst = stage.trained_artifact_path(root, m_name, size_val, seed_val)
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(data)
@@ -137,7 +187,7 @@ def _import_trained_models_from_zip(root: Path, zip_bytes_or_path: Path | BytesI
                     "size": size_val,
                     "seed": seed_val,
                     "joblib_sha256": prep.data.sha256_file(dst),
-                    "train_summary": report.get("models", {}).get(m_name, {}).get(f"{size_val}_{seed_val}", {}),
+                    "train_summary": t_sum,
                 },
             )
             restored += 1
@@ -151,20 +201,19 @@ def _ensure_trained_models_available(
     only_primary_full: bool = False,
     upload_fn: Callable[[list[str]], dict[str, bytes]] | None = None,
 ) -> None:
+    ordered_jobs = prioritize_jobs(model_names, PLAN["schedules"], only_primary_full=only_primary_full)
     missing: list[tuple[str, Any, int]] = []
-    for m_name in model_names:
-        jobs = [["full", PRIMARY]] if only_primary_full else PLAN["schedules"][m_name]
-        for size, seed in jobs:
-            p = stage.trained_artifact_path(root, m_name, size, int(seed))
-            meta_p = p.with_suffix(".json")
-            ok = (
-                p.exists()
-                and meta_p.exists()
-                and prep.read_json(meta_p).get("manifest") == KEY
-                and prep.read_json(meta_p).get("joblib_sha256") == prep.data.sha256_file(p)
-            )
-            if not ok:
-                missing.append((m_name, size, int(seed)))
+    for m_name, size, seed in ordered_jobs:
+        p = stage.trained_artifact_path(root, m_name, size, seed)
+        meta_p = p.with_suffix(".json")
+        ok = (
+            p.exists()
+            and meta_p.exists()
+            and prep.read_json(meta_p).get("manifest") == KEY
+            and prep.read_json(meta_p).get("joblib_sha256") == prep.data.sha256_file(p)
+        )
+        if not ok:
+            missing.append((m_name, size, seed))
     if not missing:
         return
 
@@ -356,33 +405,31 @@ def run_notebook_task(
                 + PLAN["model_groups"]["core_adaptive"]
                 + PLAN["model_groups"]["ablation"]
             )
-            models_report: dict[str, dict[str, Any]] = {}
+            models_report: dict[str, dict[str, Any]] = {m_name: {} for m_name in target_models}
             extra_items: dict[str, Any] = {}
             train_rows: list[dict[str, Any]] = []
-            for m_name in target_models:
-                models_report[m_name] = {}
-                for size, seed in PLAN["schedules"][m_name]:
-                    stage.ensure_trained_artifact(root, private, m_name, size, int(seed))
-                    p_job = stage.trained_artifact_path(root, m_name, size, int(seed))
-                    t_sum = prep.read_json(p_job.with_suffix(".json"))["train_summary"]
-                    key = f"{size}_{seed}"
-                    models_report[m_name][key] = t_sum
-                    extra_items[f"trained_models/{m_name}__{size}_{seed}.joblib"] = p_job.read_bytes()
-                    train_rows.append({
-                        "model": m_name,
-                        "size": size,
-                        "seed": seed,
-                        "n_train": t_sum["n_train"],
-                        "positives_train": t_sum["positives_train"],
-                        "oof_AP_raw": t_sum["oof_metrics"]["raw"]["AP"],
-                        "oof_Brier_raw": t_sum["oof_metrics"]["raw"]["Brier"],
-                        "oof_AP_sigmoid": t_sum["oof_metrics"]["sigmoid"]["AP"],
-                        "oof_Brier_sigmoid": t_sum["oof_metrics"]["sigmoid"]["Brier"],
-                        "solver": t_sum["solver_convergence"].get("solver"),
-                        "n_iter_max": t_sum["solver_convergence"].get("n_iter_max"),
-                        "converged": t_sum["solver_convergence"].get("converged"),
-                        **t_sum["timings"],
-                    })
+            for m_name, size, seed in prioritize_jobs(target_models, PLAN["schedules"]):
+                stage.ensure_trained_artifact(root, private, m_name, size, seed)
+                p_job = stage.trained_artifact_path(root, m_name, size, seed)
+                t_sum = prep.read_json(p_job.with_suffix(".json"))["train_summary"]
+                key = f"{size}_{seed}"
+                models_report[m_name][key] = t_sum
+                extra_items[f"trained_models/{m_name}__{size}_{seed}.joblib"] = p_job.read_bytes()
+                train_rows.append({
+                    "model": m_name,
+                    "size": size,
+                    "seed": seed,
+                    "n_train": t_sum["n_train"],
+                    "positives_train": t_sum["positives_train"],
+                    "oof_AP_raw": t_sum["oof_metrics"]["raw"]["AP"],
+                    "oof_Brier_raw": t_sum["oof_metrics"]["raw"]["Brier"],
+                    "oof_AP_sigmoid": t_sum["oof_metrics"]["sigmoid"]["AP"],
+                    "oof_Brier_sigmoid": t_sum["oof_metrics"]["sigmoid"]["Brier"],
+                    "solver": t_sum["solver_convergence"].get("solver"),
+                    "n_iter_max": t_sum["solver_convergence"].get("n_iter_max"),
+                    "converged": t_sum["solver_convergence"].get("converged"),
+                    **t_sum["timings"],
+                })
             extra_items["train_metrics.csv"] = pd.DataFrame(train_rows).to_csv(index=False).encode("utf-8")
             report = {
                 "task": task_key,
@@ -420,11 +467,10 @@ def run_notebook_task(
             private = _prepare_selected_partitions(root, req_parts)
             _ensure_trained_models_available(root, private, target_models, upload_fn=upload_fn)
             records: list[dict[str, Any]] = []
-            for m_name in target_models:
-                for size, seed in PLAN["schedules"][m_name]:
-                    for part in eval_parts:
-                        _, rec = _score_partition_cached(root, private, m_name, size, int(seed), part)
-                        records.append(rec)
+            for m_name, size, seed in prioritize_jobs(target_models, PLAN["schedules"]):
+                for part in eval_parts:
+                    _, rec = _score_partition_cached(root, private, m_name, size, seed, part)
+                    records.append(rec)
             extra_items = {
                 "cohorts.csv": _flatten_cohort_rows(records).to_csv(index=False).encode("utf-8"),
                 "quarters.csv": _flatten_quarter_rows(records).to_csv(index=False).encode("utf-8"),
@@ -786,7 +832,8 @@ def _build_consolidation_charts(
         ax.axhline(float(base_nl["AP_hibrido"].iloc[0]), color="black", linestyle="--", label="noiseless (6q)")
     ax.set(title="Sensibilidade a Ruído Quântico Kraus · QFM_NC_2L (6q, OOT 2018Q2–Q4)", xlabel="Nível de ruído por porta", ylabel="AP (subamostra 2.048)")
     ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
+    if ax.get_legend_handles_labels()[0]:
+        ax.legend(fontsize=8)
     fig.tight_layout()
     b4 = BytesIO()
     fig.savefig(b4, format="png", dpi=150)
