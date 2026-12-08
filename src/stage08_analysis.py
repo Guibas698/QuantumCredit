@@ -115,22 +115,101 @@ def fast_paired_bootstrap_contrasts(
 
 def load(root: Path, model: str, part: str, quarters: Sequence[str]) -> pd.DataFrame:
     folder = stage.directory(root) / model / f"full_{stage.PRIMARY}"
-    meta = prep.read_json(folder / "metrics.json")
-    path = folder / "predictions.parquet"
-    if (
-        meta["manifest"] != stage.KEY
-        or meta["model"] != model
-        or meta["prediction_sha256"] != prep.data.sha256_file(path)
-    ):
-        raise ValueError(f"Predições divergentes: {model}")
-    frame = pd.read_parquet(path)
+    full_meta_p = folder / "metrics.json"
+    full_pq_p = folder / "predictions.parquet"
+    if full_meta_p.exists() and full_pq_p.exists():
+        meta = prep.read_json(full_meta_p)
+        if (
+            meta["manifest"] != stage.KEY
+            or meta["model"] != model
+            or meta["prediction_sha256"] != prep.data.sha256_file(full_pq_p)
+        ):
+            raise stage.CriticalIntegrityError(f"Predições divergentes: {model}")
+        frame = pd.read_parquet(full_pq_p)
+    else:
+        part_dir = stage.directory(root) / "_partition_cache" / model / f"full_{stage.PRIMARY}"
+        part_meta_p = part_dir / f"{part}.json"
+        part_pq_p = part_dir / f"{part}.parquet"
+        if not (part_meta_p.exists() and part_pq_p.exists()):
+            raise FileNotFoundError(f"Predições ausentes para model={model} part={part}")
+        p_meta = prep.read_json(part_meta_p)
+        if (
+            p_meta.get("manifest") != stage.KEY
+            or p_meta.get("model") != model
+            or p_meta.get("parquet_sha256") != prep.data.sha256_file(part_pq_p)
+        ):
+            raise stage.CriticalIntegrityError(f"Predições divergentes no cache de partição: {model}/{part}")
+        frame = pd.read_parquet(part_pq_p)
+
     selected = frame.loc[frame.part.eq(part) & frame.quarter.isin(quarters)]
     if set(selected.quarter) != set(quarters) or not selected.index.is_unique:
-        raise ValueError("Cobertura ou identidade da coorte inválida")
+        raise stage.CriticalIntegrityError("Cobertura ou identidade da coorte inválida")
     expected = prep.select_rows(root / "stage08_private", part, list(quarters), columns=[]).index
     if len(expected) != len(selected) or not expected.isin(selected.index).all():
-        raise ValueError("Contratos da coorte incompletos")
+        raise stage.CriticalIntegrityError("Contratos da coorte incompletos")
     return selected.loc[expected]
+
+
+def has_verified_partition_predictions(root: Path, model: str, part: str) -> bool:
+    folder = stage.directory(root) / model / f"full_{stage.PRIMARY}"
+    if (folder / "metrics.json").exists() and (folder / "predictions.parquet").exists():
+        meta = prep.read_json(folder / "metrics.json")
+        if meta.get("manifest") == stage.KEY and meta.get("prediction_sha256") == prep.data.sha256_file(folder / "predictions.parquet"):
+            return True
+    part_dir = stage.directory(root) / "_partition_cache" / model / f"full_{stage.PRIMARY}"
+    if (part_dir / f"{part}.json").exists() and (part_dir / f"{part}.parquet").exists():
+        meta = prep.read_json(part_dir / f"{part}.json")
+        if meta.get("manifest") == stage.KEY and meta.get("parquet_sha256") == prep.data.sha256_file(part_dir / f"{part}.parquet"):
+            return True
+    return False
+
+
+def required_models_and_partitions(name: str) -> tuple[list[str], list[str]]:
+    base_labels = sorted({k for w in inference.CONTRASTS.values() for k in w})
+    controlled_f1 = ["controlled_" + k for k in base_labels]
+    if name in ("F1", "block_sensitivity", "tost"):
+        return controlled_f1, ["OOT"]
+    if name == "F4":
+        return controlled_f1, ["OOS", "OOT", "OOU"]
+    if name == "individual_contrasts":
+        return base_labels, ["OOT"]
+    if name == "F2":
+        return [
+            "controlled_M3",
+            "controlled_R4s",
+            "controlled_R5s",
+            "controlled_R6s",
+            "controlled_R7s",
+            "controlled_M4",
+            "controlled_R6a",
+        ], ["OOT"]
+    if name == "F3":
+        return [
+            "controlled_M2",
+            "M2_E0",
+            "M2_E1",
+            "controlled_M4",
+            "M4_E0",
+            "M4_E1",
+            "M4ang",
+        ], ["OOT"]
+    if name == "F5":
+        return ["M1", "M3"], ["OOT", "OOU"]
+    if name == "summary":
+        return [], []
+    raise ValueError(f"Família desconhecida: {name}")
+
+
+def check_analysis_family_ready(root: Path, name: str) -> tuple[bool, list[str]]:
+    """Verifica se 100% dos modelos e partições obrigatórios da família estatística estão disponíveis
+    (vedado reduzir famílias estatísticas para obter significância)."""
+    req_models, req_parts = required_models_and_partitions(name)
+    missing: list[str] = []
+    for m in req_models:
+        for p in req_parts:
+            if not has_verified_partition_predictions(root, m, p):
+                missing.append(f"{m}:{p}")
+    return len(missing) == 0, missing
 
 
 def paired(root: Path, part: str, quarters: Sequence[str], weights: Mapping[str, Mapping[str, float]], prefix: str = ""):
@@ -203,17 +282,30 @@ def delayed(root: Path, model_names: Sequence[str] = ("M1", "M3")) -> list[dict[
     return secondary(prep._aligned_labels(private, "OOU", frame.index), probs, frame.quarter, weights)
 
 
+def _read_model_train_meta(root: Path, model: str) -> dict[str, Any]:
+    full_m = stage.directory(root) / model / f"full_{stage.PRIMARY}" / "metrics.json"
+    if full_m.exists():
+        return prep.read_json(full_m).get("train", {})
+    for part in ("OOT", "OOU", "OOS"):
+        pm = stage.directory(root) / "_partition_cache" / model / f"full_{stage.PRIMARY}" / f"{part}.json"
+        if pm.exists():
+            return prep.read_json(pm).get("train", {})
+    tr_m = stage.trained_artifact_path(root, model, "full", stage.PRIMARY).with_suffix(".json")
+    if tr_m.exists():
+        return prep.read_json(tr_m).get("train_summary", {})
+    return {}
+
+
 def delayed_detailed(root: Path, model_names: Sequence[str] | None = None) -> dict[str, Any]:
-    """Avalia atualização supervisionada defasada (OOT 2018Q1 -> OOU 2019Q3-Q4) com métricas completas."""
+    """Avalia atualização supervisionada defasada (OOT 2018Q1 -> OOU 2019Q3-Q4) sem reduzir famílias Holm."""
     private = root / "stage08_private"
     targets_models = list(model_names or stage.PLAN["model_groups"]["delayed_update_targets"])
-    # Filtra para os modelos cujas predições estejam disponíveis
     available = [
-        m for m in targets_models
-        if (stage.directory(root) / m / f"full_{stage.PRIMARY}" / "predictions.parquet").exists()
+        m
+        for m in targets_models
+        if has_verified_partition_predictions(root, m, "OOT") and has_verified_partition_predictions(root, m, "OOU")
     ]
-    if not available:
-        available = ["M1", "M3"]
+    missing_models = [m for m in targets_models if m not in available]
 
     per_model: dict[str, Any] = {}
     for model in available:
@@ -224,9 +316,9 @@ def delayed_detailed(root: Path, model_names: Sequence[str] | None = None) -> di
         recal = LogisticRegression(C=1e6, max_iter=1000).fit(base.logits(train_18q1.raw.to_numpy()), mature_y)
         p_upd = recal.predict_proba(base.logits(eval_19q34.raw.to_numpy()))[:, 1]
         y_eval = prep._aligned_labels(private, "OOU", eval_19q34.index)
-        meta = prep.read_json(stage.directory(root) / model / f"full_{stage.PRIMARY}" / "metrics.json")
-        train_prior = float(meta.get("train", {}).get("train_prior", 0.011527))
-        thr_raw = float(meta.get("train", {}).get("thresholds", {}).get("raw", 0.05))
+        tr_meta = _read_model_train_meta(root, model)
+        train_prior = float(tr_meta["train_prior"])
+        thr_raw = float(tr_meta["thresholds"]["raw"])
         per_model[model] = {
             "recalibration_intercept": float(recal.intercept_[0]),
             "recalibration_slope": float(recal.coef_[0, 0]),
@@ -252,10 +344,19 @@ def delayed_detailed(root: Path, model_names: Sequence[str] | None = None) -> di
                 for q in ("2019Q3", "2019Q4")
             },
         }
-    f5_primary = delayed(root, ("M1", "M3") if all(m in available for m in ("M1", "M3")) else tuple(available[:2]))
-    f5_extended = delayed(root, tuple(available))
+
+    # Vedado reduzir o tamanho da família estatística Holm-Bonferroni quando faltarem modelos previstos
+    f5_primary_ready = all(m in available for m in ("M1", "M3"))
+    f5_all_ready = len(missing_models) == 0 and len(targets_models) > 0
+    f5_primary = delayed(root, ("M1", "M3")) if f5_primary_ready else []
+    f5_extended = delayed(root, tuple(targets_models)) if f5_all_ready else []
     return {
         "caveat": "Recalibração ajustada exclusivamente em OOT 2018Q1 (desfechos 12m maduros em 2019-07-01); não dispõe de desfechos de 2020 e avalia recalibração pré-choque.",
+        "status": "COMPLETE" if (f5_primary_ready and f5_all_ready) else ("PARTIAL" if available else "FAILED"),
+        "available_models": available,
+        "missing_models": missing_models,
+        "F5_primary_status": "COMPLETE" if f5_primary_ready else "BLOCKED_INCOMPLETE_FAMILY",
+        "F5_all_models_status": "COMPLETE" if f5_all_ready else "BLOCKED_INCOMPLETE_FAMILY",
         "F5_primary_M1_M3": f5_primary,
         "F5_all_models": f5_extended,
         "models": per_model,

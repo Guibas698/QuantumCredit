@@ -1,0 +1,21 @@
+{
+  "training_zip_source": "",
+  "execution_mode": "pending",
+  "attempt_timeout_seconds": 1800,
+  "dataset_folder_id": "1hFx259MsUtKqn2m31Db1rCxSebjC8lC-",
+  "dataset_archives": {
+    "FM DataV2.zip": {
+      "file_id": "1jQaWmdSjQ4Ic-UJgVNPa4K9pyR46Cbxf",
+      "sha256": "972ae10fdd4d25f96c5ee320c2c1989e7bb465ca958621c4963579367572f45f",
+      "bytes": 1076041235
+    },
+    "OutOfUniverse.zip": {
+      "file_id": "1T2_pa5UI49HL6MU_Irbyo-mG8tLR_UPI",
+      "sha256": "7cf96f338167b141c8d6fb936ccf79bc5decbdff90094d5293a98749186faa79",
+      "bytes": 49938328
+    }
+  },
+  "owner_dataset_dir": "/content/drive/MyDrive/QuantumCredit/QuantumCredit_Dataset",
+  "team_results_dir": "/content/drive/MyDrive/QuantumCredit_Compartilhado",
+  "private_root": "/content/drive/MyDrive/QuantumCredit"
+}
