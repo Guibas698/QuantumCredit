@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import traceback
 from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError, version
 from io import BytesIO
@@ -271,19 +273,83 @@ def _list_task_failures(root: Path, task_key: str) -> list[dict[str, Any]]:
     return out
 
 
-def _write_verified_zip(dest: Path, items: dict[str, bytes | dict[str, Any] | list[Any]]) -> Path:
+def _stream_digest(stream):
+    digest = hashlib.sha256()
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        digest.update(block)
+    return digest.hexdigest()
+
+
+def _training_backup(root, job, *, restore=False):
+    """One private, independently replaceable backup per completed combination."""
+    source = stage.trained_artifact_path(root, *job)
+    meta = source.with_suffix(".json")
+    backup = stage.directory(root) / "_backups" / "08_01" / job[0] / (source.stem + ".zip")
+    if restore and (not backup.exists() or (source.exists() and meta.exists())):
+        return
+    if not restore:
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        expected = prep.read_json(meta)
+        if backup.exists():
+            with ZipFile(backup) as z:
+                if json.loads(z.read("metadata.json")) == expected:
+                    with z.open("estimator.joblib") as stream:
+                        if _stream_digest(stream) == expected["joblib_sha256"]:
+                            return
+        with NamedTemporaryFile(dir=backup.parent, delete=False) as tmp:
+            pending = Path(tmp.name)
+        try:
+            with ZipFile(pending, "w") as z:
+                z.write(source, "estimator.joblib")
+                z.write(meta, "metadata.json")
+            with ZipFile(pending) as z, z.open("estimator.joblib") as stream:
+                if json.loads(z.read("metadata.json")) != expected or _stream_digest(stream) != expected["joblib_sha256"]:
+                    raise CriticalIntegrityError(f"Falha ao verificar backup: {backup}")
+            os.replace(pending, backup)
+        finally:
+            pending.unlink(missing_ok=True)
+        return
+    with ZipFile(backup) as z:
+        saved = json.loads(z.read("metadata.json"))
+        if saved.get("manifest") != KEY or tuple(saved.get(k) for k in ("model","size","seed")) != job:
+            raise CriticalIntegrityError(f"Identidade divergente no backup: {backup}")
+        source.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile(dir=source.parent, delete=False) as tmp:
+            pending = Path(tmp.name)
+        try:
+            with z.open("estimator.joblib") as stream, pending.open("wb") as out:
+                shutil.copyfileobj(stream,out)
+            if prep.data.sha256_file(pending) != saved["joblib_sha256"]:
+                raise CriticalIntegrityError(f"Hash divergente no backup: {backup}")
+            os.replace(pending, source)
+            prep.save_json(meta, saved)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def _write_verified_zip(dest: Path, items: dict[str, Path | bytes | dict[str, Any] | list[Any]]) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    raw: dict[str, bytes] = {}
-    for k, v in items.items():
-        raw[k] = bytes(v) if isinstance(v, (bytes, bytearray)) else base.packed(v)
-    raw["manifest.json"] = base.packed({k: base.digest(b) for k, b in raw.items()})
+    hashes = {}
     with NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
         pending = Path(tmp.name)
     try:
         with ZipFile(pending, "w", ZIP_DEFLATED) as zf:
-            for k, b in raw.items():
-                zf.writestr(k, b)
-        read_verified_zip(pending)
+            for name, value in items.items():
+                if isinstance(value, Path):
+                    hashes[name] = prep.data.sha256_file(value)
+                    zf.write(value, name)
+                else:
+                    content = bytes(value) if isinstance(value, (bytes, bytearray)) else base.packed(value)
+                    hashes[name] = base.digest(content)
+                    zf.writestr(name, content)
+            zf.writestr("manifest.json", base.packed(hashes))
+        with ZipFile(pending) as zf:
+            if json.loads(zf.read("manifest.json")) != hashes or json.loads(zf.read("report.json")).get("manifest") != KEY:
+                raise CriticalIntegrityError("Manifesto divergente durante a exportação")
+            for name, expected in hashes.items():
+                with zf.open(name) as member:
+                    if _stream_digest(member) != expected:
+                        raise CriticalIntegrityError(f"Hash divergente ao exportar {name}")
         os.replace(pending, dest)
     finally:
         pending.unlink(missing_ok=True)
@@ -717,8 +783,13 @@ def run_fault_tolerant_training_pool(
 
     for m_name, size, seed in ordered_jobs:
         uid = _unit_id(m_name, size, seed)
+        job = (m_name, size, seed)
+        if task_key == "08_01_final_training":
+            _training_backup(root, job, restore=True)
         if stage.load_valid_trained_artifact(root, None, m_name, size, seed, hydrate=False) is not None:
             valid_jobs.add((m_name, size, seed))
+            if task_key == "08_01_final_training":
+                _training_backup(root, job)
             reused_jobs.add((m_name, size, seed))
             _clear_failure_record(root, task_key, uid, archive_recovered=False)
             continue
@@ -858,6 +929,8 @@ def run_fault_tolerant_training_pool(
                 tracker.active_durations.append(float(res.get("duration_seconds", 0.0)))
 
             if res.get("ok"):
+                if task_key == "08_01_final_training":
+                    _training_backup(root, job)
                 valid_jobs.add(job)
                 _clear_failure_record(root, task_key, _unit_id(m_name, size, seed), archive_recovered=True)
                 tracker.succeeded = len(valid_jobs)
@@ -947,6 +1020,8 @@ def run_fault_tolerant_training_pool(
                 tracker.active_durations.append(float(res.get("duration_seconds", 0.0)))
 
                 if res.get("ok"):
+                    if task_key == "08_01_final_training":
+                        _training_backup(root, job)
                     valid_jobs.add(job)
                     _clear_failure_record(root, task_key, uid, archive_recovered=True)
                     tracker.succeeded = len(valid_jobs)
@@ -1028,7 +1103,7 @@ def training_package(root, task_key, ordered_jobs, target_models, pool_res, exec
         t_sum = meta_job["train_summary"]
         key = f"{size}_{seed}"
         models_report[m_name][key] = t_sum
-        extra_items[f"trained_models/{m_name}__{size}_{seed}.joblib"] = p_job.read_bytes()
+        extra_items[f"trained_models/{m_name}__{size}_{seed}.joblib"] = p_job
         s_conv = t_sum["solver_convergence"]
         train_rows.append({
             "model": m_name,
@@ -2177,10 +2252,36 @@ def _print_08_01_share_instructions(archive: Path) -> None:
 
 
 def _run_interruptible(task,root,**options):
+    if task != "08_01_final_training":
+        try:
+            return run_notebook_task(task,root,**options)
+        except KeyboardInterrupt:
+            return export_snapshot(root,task,interrupted=True)
+    folder = stage.directory(root) / "_status"
+    progress = folder / (task + "_progress.json")
+    if progress.exists():
+        previous = prep.read_json(progress)
+        print("Último progresso salvo:", {k: previous.get(k) for k in
+              ("timestamp_utc", "model", "size", "seed", "fold", "succeeded", "failed")}, flush=True)
+    start = datetime.now(timezone.utc)
+    session = folder / ("08_01_session_" + start.strftime("%Y%m%dT%H%M%S%fZ") + ".json")
+    record = {"started_utc": start.isoformat(), "state": "RUNNING", "manifest": KEY}
+    prep.save_json(session,record)
     try:
-        return run_notebook_task(task,root,**options)
+        result = run_notebook_task(task,root,**options)
     except KeyboardInterrupt:
-        return export_snapshot(root,task,interrupted=True)
+        record.update(state="INTERRUPTED")
+        result = export_snapshot(root,task,interrupted=True)
+    except Exception as exc:
+        record.update(state="ERROR", error_type=type(exc).__name__, message=str(exc),
+                      traceback=traceback.format_exc())
+        raise
+    else:
+        record.update(state="FINISHED", archive=str(result))
+    finally:
+        record["ended_utc"] = datetime.now(timezone.utc).isoformat()
+        prep.save_json(session,record)
+    return result
 
 
 def colab_entry(
