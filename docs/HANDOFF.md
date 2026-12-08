@@ -1,23 +1,27 @@
 # Transferência entre agentes — QuantumCredit
 
+1. Atualização em 08/12/2026 (BRT).
+2. Google Antigravity.
+3. Branch main. Revisão auditada pela conversa principal: 828d9e6ac3856894c0b0a1bae4a6041eab22ec5c. Motor operacional corrigido da Etapa 08: 9c45daedb01f252a63de86804c6f38a24f8e1f69. Notebooks 08_01–08_12 vinculados a 9c45daedb01f252a63de86804c6f38a24f8e1f69. Os 13 notebooks da 07.5 permanecem vinculados ao motor 0c930a3.
+4. Etapas 01–07 homologadas (7/10). Etapa 07.5 homologada (07/12/2026). Manifesto da Etapa 08 aprovado e execução preditiva externa no Google Colab expressamente autorizada pela conversa principal em 08/12/2026 (DEC-039). Etapa 09 não iniciada.
+5. Concluir as 5 verificações operacionais pré-execução determinadas pela conversa principal, registrar a autorização definitiva da Etapa 08 e liberar os 12 notebooks para execução no Google Colab.
+6. Verificações operacionais concluídas sem alterar modelos, hiperparâmetros, hipóteses, margens ou desenho estatístico: (i) requires_history em src/stage08.py evita carregar históricos em modelos estáticos e transdutivos (liberando 08.05 apenas com TRAIN e OOU, sem OOT 2018Q4); (ii) teste isolado de 08.05 sem cache de OOT/OOS; (iii) verificação segura de nvidia-smi via shutil.which e tratamento de OSError nos 12 notebooks e backend CPU; (iv) assert_no_private_rows inspecionando recursivamente os estimadores .joblib exportados e confirmando zero linhas individuais, zero objetos pandas e zero identificadores Loanref de TRAIN; (v) prioritize_jobs em src/stage08_colab.py priorizando modelos confirmatórios em escala integral (full_202603) antes das sementes secundárias e subescalas (25k/50k) sem eliminar nenhuma execução prevista; (vi) notebooks liberados com AUTHORIZED_BY_MAIN_CONVERSATION = True e recomendação explícita de USE_GOOGLE_DRIVE = True; DEC-039 registrada.
+7. Nenhuma tarefa local pendente. Aguarda-se a execução real dos 12 notebooks pelo usuário no Google Colab.
+8. Atualizados nesta sessão: src/stage08.py, src/stage08_colab.py, tests/test_stage08.py, notebooks/08_*.ipynb, AGENTS.md, README.md, notebooks/README.md, docs/CONTEXT.md, docs/DECISIONS.md, docs/CHECKLIST.md e docs/HANDOFF.md. configs/stage08_manifest.json e todos os arquivos congelados permaneceram intocados byte a byte.
+9. python -c "import sys; sys.path.insert(0,'src'); import stage08; print(stage08.verify())"; python -m pytest --ignore=tests/test_stage075.py -q; vinculação dos 12 notebooks à revisão 9c45daedb01f252a63de86804c6f38a24f8e1f69.
+10. Suíte local (sem dependências exclusivas do Colab): 26/26 testes afetados aprovados em 08/12/2026 (21/21 em tests/test_stage08.py e 5/5 em tests/test_notebooks_structure.py; 118/118 na suíte local completa, 0 falhas). Manifesto verificado: c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f.
+11. Nenhum experimento pesado ou avaliação preditiva externa nos dados reais foi executado localmente.
+12. Manifesto vigente: configs/stage08_manifest.json (assinatura c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f). Notebooks liberados: notebooks/08_01_final_training.ipynb a notebooks/08_12_quantum_noise_sensitivity.ipynb (consolidador: notebooks/08_10_consolidation.ipynb).
+13. Experimentos pendentes no Google Colab (todos os 12 notebooks liberados, nenhum ainda executado no Colab): 08_01 → 08_02..08_07 → 08_08 → 08_09, mais 08_11 e 08_12 independentes, encerrando em 08_10 (recomenda-se USE_GOOGLE_DRIVE = True).
+14. Nenhum erro conhecido.
+15. Nenhum bloqueador: execução preditiva externa da Etapa 08 expressamente autorizada pela conversa principal (DEC-039).
+16. Executar os 12 notebooks da Etapa 08 no Google Colab da conta do usuário (recomendando USE_GOOGLE_DRIVE = True), coletar os 12 ZIPs exportados (incluindo QuantumCredit_08_consolidation.zip) e submetê-los à auditoria e homologação da Etapa 08 pela conversa principal. Não iniciar a Etapa 09 antes da homologação da Etapa 08.
+17. Execução real dos 12 notebooks no Google Colab, auditoria dos 12 ZIPs e homologação da Etapa 08 (8/10) pela conversa principal.
+18. Árvore local limpa e sincronizada com origin/main após publicação.
+
+## Registro anterior (Antigravity, 07/12/2026)
+
 1. Atualização em 07/12/2026 (BRT).
-2. Google Antigravity, assumindo a continuidade do OpenAI Codex (limite de tokens em a9dc3db).
-3. Branch main. Base recebida: a9dc3dbb6fe48dc1791132b7d19da17654ac110f. Motor e manifesto da Etapa 08: 23d872ce05f9cf13efa5a86e67b5b2a63b8fc72a. Notebooks 08_* vinculados a essa revisão. Os 13 notebooks da 07.5 permanecem vinculados ao motor 0c930a3.
-4. Etapas 01–07 homologadas (7/10). Etapa 07.5 homologada pela conversa principal em 07/12/2026. Etapa 08 preparada, sem execução preditiva externa.
-5. Preparar integralmente a Etapa 08 (experimentos científicos definitivos) e encerrar documentalmente a 07.5.
-6. Parecer arquivado em docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md (cópia byte a byte, SHA-256 96ab8513…f90a). STAGE_07_5_REPORT.md finalizado com ressalvas (orçamento do otimizador de M4: max_iter=2147483647 com teto de 1,0 h na 07.5.13; tempos globais dos ZIPs). 13 ZIPs, q4_lock.json e SHA256.json publicados em resultados_experimentos_colab/etapa_07_5/ (14/14 hashes conferidos). Agregados extraídos em results/stage07/ e results/stage07_5/. Manifesto configs/stage08_manifest.json (58 modelos: M1–M4, referências R0–R7, M3_4q, M1_enriched e 15 entradas exploratory_075 dos candidatos 04/classic, 05/original, 06/hybrid e 07/hybrid com seus controles do q4_lock). Motor src/stage08.py, src/stage08_analysis.py e src/stage08_colab.py; 12 notebooks 08_01–08_12; DEC-037 e DEC-038.
-7. Nenhuma tarefa parcial. A execução da Etapa 08 depende de autorização.
-8. Criados: configs/stage08_manifest.json, src/stage08*.py, tests/test_stage08.py, notebooks/08_*.ipynb, docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md, resultados_experimentos_colab/etapa_07_5/*, results/stage07*/. Atualizados: AGENTS.md, README.md, notebooks/README.md, docs/CHECKLIST.md, docs/CONTEXT.md, docs/DECISIONS.md, docs/HANDOFF.md, docs/reports/STAGE_07_5_REPORT.md, .gitignore, .gitattributes. Nenhum arquivo congelado foi alterado.
-9. python -m pytest --ignore=tests/test_stage075.py -q; stage08.verify(); geração dos notebooks pelo script do agente com a revisão 23d872ce05f9cf13efa5a86e67b5b2a63b8fc72a.
-10. Suíte local (sem PennyLane, XGBoost, CatBoost, LightGBM e Optuna): 115 aprovados, 1 ignorado, 0 falhas em 07/12/2026 (18/18 em tests/test_stage08.py). tests/test_stage075.py exige dependências do Colab.
-11. Nenhum resultado preditivo externo foi produzido. Resultados medidos da 07.5 constam do parecer e do relatório (1.680 tentativas, 1.591 válidas, 89 inválidas).
-12. Manifesto: configs/stage08_manifest.json (assinatura stage08.KEY = c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f). Notebooks: notebooks/08_*.ipynb. Consolidação: QuantumCredit_08_consolidation.zip (gerado pelo 08_10).
-13. Etapa 08 no Colab, na ordem: 08_01 → 08_02 → 08_03 → 08_04 → 08_05 → 08_06 → 08_07 → 08_08 → 08_09 → 08_11 → 08_12 → 08_10 (ordem do manifesto; 08_11 e 08_12 são independentes). Nenhum notebook foi validado no Colab até o momento.
-14. Nenhum erro conhecido. Correção aplicada: stage05.logits recebe arrays NumPy em stage08_analysis (pandas 2.2).
-15. Bloqueio intencional: AUTHORIZED_BY_MAIN_CONVERSATION = False em src/stage08.py e src/stage08_colab.py até a homologação do manifesto.
-16. Submeter configs/stage08_manifest.json e a assinatura à conversa principal; após liberação, ativar a autorização e executar a ordem do item 13.
-17. Homologação do manifesto da Etapa 08 e execução real no Colab.
-18. Árvore limpa e sincronizada com origin/main após a publicação.
 
 ## Registro anterior (Codex, 07/12/2026)
 

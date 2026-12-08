@@ -13,7 +13,7 @@ Todo experimento computacionalmente relevante do **QuantumCredit** deve possuir 
 5. `02_05_quantum_feasibility.ipynb` — Piloto de Quantum Feature Maps em PennyLane (`4` e `6` qubits, `1` e `2` camadas) e controles clássicos não lineares *(validado no Colab)*.
 6. `03_protocol_validation.ipynb` — Verificação matemática da equivalência exata 1L, visibilidade de fase em `QFM_NC_2L` (`4q`, `6q`, `8q`) e benchmark real de escala em `25.000`, `50.000` e `191.072` contratos de `TRAIN` sem consultar `OOS`/`OOT`/`OOU` *(validado no Colab em `70f5e6a`)*.
 7. `04_data_preparation.ipynb`, `05_01`–`05_06`, `06_01`–`06_09`, `07_01`–`07_11` e `07_5_01`–`07_5_13` — Notebooks modulares das Etapas 04, 05, 06, 07 e 07.5 *(todos executados no Google Colab e homologados até 7/10 + 07.5)*.
-8. `08_01_final_training.ipynb` a `08_12_quantum_noise_sensitivity.ipynb` (12 notebooks da **Etapa 08**, sendo `08_10_consolidation.ipynb` executado por último após os outros 11) — Preparados com revisão imutável, manifesto `configs/stage08_manifest.json` e trava `AUTHORIZED_BY_MAIN_CONVERSATION = False` ativa até autorização expressa da conversa principal.
+8. `08_01_final_training.ipynb` a `08_12_quantum_noise_sensitivity.ipynb` (12 notebooks da **Etapa 08**, sendo `08_10_consolidation.ipynb` executado por último após os outros 11) — Vinculados à revisão imutável do motor corrigido, manifesto homologado `configs/stage08_manifest.json` (`c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`) e liberados para execução no Google Colab (`AUTHORIZED_BY_MAIN_CONVERSATION = True`, recomendando-se `USE_GOOGLE_DRIVE = True` para preservar checkpoints; pendentes de execução real no Colab).
 
 ---
 

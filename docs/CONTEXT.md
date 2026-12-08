@@ -1,6 +1,6 @@
 # Contexto Científico e Arquitetura Experimental — `QuantumCredit`
 
-Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN e homologada pela conversa principal em 07/12/2026 (13/13 ZIPs, q4_lock.json íntegro; ver docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md). A Etapa 08 está preparada em 12 notebooks com bloqueio de autorização; iniciar a avaliação externa somente após homologação expressa do manifesto configs/stage08_manifest.json pela conversa principal.
+Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN e homologada pela conversa principal em 07/12/2026 (13/13 ZIPs, q4_lock.json íntegro; ver docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md). O manifesto da Etapa 08 (configs/stage08_manifest.json, assinatura c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f) foi auditado na revisão 828d9e6 e a execução preditiva externa dos 12 notebooks no Google Colab está expressamente autorizada pela conversa principal desde 08/12/2026 (recomenda-se USE_GOOGLE_DRIVE = True; Etapa 09 não iniciada).
 
 ## 1. Visão Geral e Fronteira de Escopo
 

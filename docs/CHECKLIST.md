@@ -112,22 +112,22 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 
 ---
 
-## Etapa 08 — Experimentos Científicos Definitivos (Preparação Concluída · Execução Externa Bloqueada até Homologação)
+## Etapa 08 — Experimentos Científicos Definitivos (Manifesto Aprovado · Execução Externa Autorizada no Google Colab)
 
-**Estado geral da Etapa 08:** `Implementada` *(validada localmente em fixtures sintéticas; **execução preditiva externa no Google Colab bloqueada por trava de segurança até conferência do manifesto e autorização expressa da conversa principal**).*
+**Estado geral da Etapa 08:** `Implementada` *(manifesto `c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f` auditado na revisão `828d9e6` e **execução preditiva externa no Google Colab expressamente autorizada pela conversa principal em 08/12/2026**; suíte local de testes aprovada em fixtures sintéticas; notebooks liberados com `AUTHORIZED_BY_MAIN_CONVERSATION = True`, recomendando `USE_GOOGLE_DRIVE = True`; pendente execução real pelo usuário no Google Colab).*
 
 | Tarefa | Notebook / Entrega | Estado | Evidência Local / Critério Pendente no Colab |
 |---|---|---|---|
-| **08.00** | Manifesto definitivo, motor modular, inferência pré-ordenada, simulação Kraus e suíte de testes | `Implementada` | [stage08_manifest.json](../configs/stage08_manifest.json), [stage08.py](../src/stage08.py), [stage08_analysis.py](../src/stage08_analysis.py), [stage08_colab.py](../src/stage08_colab.py) e `tests/test_stage08.py` aprovados em fixture local |
-| **08.01** | `08_01_final_training.ipynb` (`TRAIN` definitivo, OOF e calibração independente) | `Implementada` | Notebook validado estruturalmente; aguarda liberação da conversa principal para execução no Colab |
-| **08.02** | `08_02_oos_retrospective.ipynb` (`OOS 2016` retrospectivo) | `Implementada` | Trava `AUTHORIZED_BY_MAIN_CONVERSATION = False` ativa; pendente execução no Colab pós-liberação |
-| **08.03** | `08_03_oot_static.ipynb` (`OOT 2018` modelos estáticos) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
-| **08.04** | `08_04_oot_adaptive.ipynb` (`OOT 2018` modelos adaptativos causais `E2`) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
-| **08.05** | `08_05_oou_static.ipynb` (`OOU 2019→2020` modelos estáticos) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
-| **08.06** | `08_06_oou_adaptive.ipynb` (`OOU 2019→2020` modelos adaptativos causais `E2`) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
-| **08.07** | `08_07_adaptation_ablation.ipynb` (`E0`, `E1`, `E2`, `E3` separada, `M4lin`, `M4ang`) | `Implementada` | Trava ativa; pendente execução no Colab pós-liberação |
-| **08.08** | `08_08_delayed_supervised_update.ipynb` (`OOT 2018Q1 → OOU 2019Q3–Q4`, `F5`) | `Implementada` | Maturidade estrita testada em fixture; pendente execução no Colab pós-liberação |
-| **08.09** | `08_09_statistical_inference.ipynb` (inferência `v1.2` `F1`, `F2`–`F5`, blocos e `TOST`) | `Implementada` | Bootstrap sobre probabilidades alinhadas validado em fixture; pendente execução no Colab pós-liberação |
-| **08.11** | `08_11_exploratory_075.ipynb` (`04/classic`, `05/original`, `06/hybrid`, `07/hybrid` + controles do lock) | `Implementada` | Ambiente isolado configurado e separado de `F1`; pendente execução no Colab pós-liberação |
-| **08.12** | `08_12_quantum_noise_sensitivity.ipynb` (ruído Kraus e shots finitos em `QFM_NC_2L`) | `Implementada` | Simulador Kraus validado localmente contra statevector; pendente execução no Colab pós-liberação |
-| **08.10** | `08_10_consolidation.ipynb` (`QuantumCredit_08_consolidation.zip` + `STAGE_08_REPORT.md` sem retreino) | `Implementada` | Consolidação sem acesso a dados brutos testada em fixture; pendente execução no Colab após os 11 pacotes |
+| **08.00** | Manifesto definitivo, motor modular, verificações operacionais (`requires_history`, `assert_no_private_rows`, CPU sem `nvidia-smi`, priorização confirmatória) e suíte de testes | `Testada` *(fixture local)* | [stage08_manifest.json](../configs/stage08_manifest.json) (`c20ded82...`), [stage08.py](../src/stage08.py), [stage08_analysis.py](../src/stage08_analysis.py), [stage08_colab.py](../src/stage08_colab.py) e `tests/test_stage08.py` aprovados localmente (`DEC-039`) |
+| **08.01** | `08_01_final_training.ipynb` (`TRAIN` definitivo, OOF, calibração independente e estimadores sem dados privados, priorizando confirmatórios `full_202603`) | `Implementada` | Liberado (`AUTHORIZED_BY_MAIN_CONVERSATION = True`); aguarda execução real no Google Colab e retorno de `QuantumCredit_08_01_final_training.zip` |
+| **08.02** | `08_02_oos_retrospective.ipynb` (`OOS 2016` retrospectivo) | `Implementada` | Liberado; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_02_oos_retrospective.zip` |
+| **08.03** | `08_03_oot_static.ipynb` (`OOT 2018` modelos estáticos) | `Implementada` | Liberado; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_03_oot_static.zip` |
+| **08.04** | `08_04_oot_adaptive.ipynb` (`OOT 2018` modelos adaptativos causais `E2`) | `Implementada` | Liberado; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_04_oot_adaptive.zip` |
+| **08.05** | `08_05_oou_static.ipynb` (`OOU 2019→2020` modelos estáticos, validado sem cache de `OOT`) | `Implementada` | Liberado e testado localmente sem `OOT`; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_05_oou_static.zip` |
+| **08.06** | `08_06_oou_adaptive.ipynb` (`OOU 2019→2020` modelos adaptativos causais `E2`) | `Implementada` | Liberado; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_06_oou_adaptive.zip` |
+| **08.07** | `08_07_adaptation_ablation.ipynb` (`E0`, `E1`, `E2`, `E3` separada, `M4lin`, `M4ang`) | `Implementada` | Liberado; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_07_adaptation_ablation.zip` |
+| **08.08** | `08_08_delayed_supervised_update.ipynb` (`OOT 2018Q1 → OOU 2019Q3–Q4`, `F5`) | `Implementada` | Liberado; maturidade estrita testada em fixture; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_08_delayed_supervised_update.zip` |
+| **08.09** | `08_09_statistical_inference.ipynb` (inferência `v1.2` `F1`, `F2`–`F5`, blocos e `TOST`) | `Implementada` | Liberado; bootstrap sobre probabilidades alinhadas validado em fixture; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_09_statistical_inference.zip` |
+| **08.11** | `08_11_exploratory_075.ipynb` (`04/classic`, `05/original`, `06/hybrid`, `07/hybrid` + controles do lock) | `Implementada` | Liberado; ambiente isolado configurado e separado de `F1`; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_11_exploratory_075.zip` |
+| **08.12** | `08_12_quantum_noise_sensitivity.ipynb` (ruído Kraus e shots finitos em `QFM_NC_2L`) | `Implementada` | Liberado; simulador Kraus validado localmente contra statevector; aguarda execução real no Google Colab e retorno de `QuantumCredit_08_12_quantum_noise_sensitivity.zip` |
+| **08.10** | `08_10_consolidation.ipynb` (`QuantumCredit_08_consolidation.zip` + `STAGE_08_REPORT.md` sem retreino) | `Implementada` | Liberado; consolidação sem acesso a dados brutos testada em fixture; aguarda execução no Google Colab após os 11 pacotes anteriores |
