@@ -56,3 +56,7 @@ Histórico auditável de decisões do **QuantumCredit**. Nenhuma decisão anteri
 ## Operação da Etapa 08 · 08/12/2026
 
 DEC-040 — A retomada usa apenas informações de treinamento. Cada tentativa começa com orçamento de 1.500 iterações ou, na fila SAGA, 5.000 e 15.000. O limite inicial é de 30 minutos por tentativa. Resultados parciais identificam as lacunas das famílias confirmatórias.
+
+## DEC-041 — Homologação da Etapa 08, 10/12/2026
+
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal. A ressalva identifica a climatologia da coorte como referência da RQ2. A publicação abrange os resultados agregados. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md)

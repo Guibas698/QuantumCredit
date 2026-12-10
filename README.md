@@ -1,11 +1,6 @@
 # QuantumCredit
 
-## Operação da Etapa 08 · 08/12/2026
-
-Use o 08.01 para retomar o treinamento no Drive. Execute 08.02–08.09 com os estimadores válidos disponíveis. 08.11 e 08.12 são independentes. Execute 08.10 por último. O padrão `pending` retoma o trabalho. Para recuperar falhas use `retry_failed`; para baixar um pacote com o progresso disponível use `EXPORT_ONLY = True`. Em outra conta, adicione um atalho à pasta privada `QuantumCredit_Compartilhado` no Meu Drive.
-
-
-Etapas 01–07 homologadas (7/10). A auditoria da conversa principal conferiu os 11 manifestos da Etapa 07, as assinaturas dos dez relatórios, as divisões e o registro integral das margens. A 07.5 foi concluída em TRAIN e homologada em 07/12/2026. O manifesto da Etapa 08 (`c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`) foi aprovado pela conversa principal em 08/12/2026 e os 12 notebooks estão liberados para execução no Google Colab (recomenda-se `USE_GOOGLE_DRIVE = True`).
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal. [Parecer](docs/reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](docs/reports/STAGE_08_REPORT.md)
 
 Repositório científico compartilhado para desenvolvimento colaborativo entre **OpenAI Codex**, **Google Antigravity** e demais agentes autorizados, sob coordenação da conversa principal de planejamento científico.
 
@@ -181,7 +176,7 @@ Comece pela 01. As tarefas 01–11 são independentes. A 12 recebe os onze ZIPs 
 
 [Parecer de homologação da Etapa 07.5](docs/reports/PARECER_HOMOLOGACAO_ETAPA_07_5.md)
 
-### Etapa 08 — Experimentos científicos definitivos *(Autorizada para execução no Google Colab)*
+### Etapa 08 — Experimentos científicos definitivos *(Homologada com ressalva documental)*
 
 > **Status e recomendações operacionais (`DEC-039`):**
 > - A conversa principal auditou a revisão `828d9e6ac3856894c0b0a1bae4a6041eab22ec5c`, aprovou o manifesto [configs/stage08_manifest.json](configs/stage08_manifest.json) (`SHA-256`: `c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`) e liberou os 12 notebooks para execução no Google Colab (`AUTHORIZED_BY_MAIN_CONVERSATION = True`).

@@ -2148,8 +2148,9 @@ def _answer_research_questions(
         ),
         "RQ2_degradacao_temporal": (
             "Comparando métricas normalizadas pela prevalência (AP/prevalência e Brier Skill Score) entre OOS 2016, OOT 2018Q2-Q4 e OOU 2019Q1-Q4, "
-            "observa-se variação substancial de calibração (Brier Skill Score vs prior histórico de TRAIN torna-se negativo sob o salto de prevalência de OOU 2019Q2-Q4), "
-            "sem interpretar variações brutas de AP entre coortes de prevalência distinta como melhora ou degradação direta."
+            "o BSS relativo à climatologia da própria coorte torna-se negativo em OOU 2019Q2-Q4. "
+            "Nesses trimestres, o modelo apresenta erro quadrático médio superior ao da previsão constante pela prevalência da coorte. "
+            "A comparação temporal da AP considera a prevalência de cada coorte."
         ),
         "RQ3_adaptacao_reduz_degradacao": (
             f"Na coorte confirmatória OOT 2018Q2-Q4, a adaptação causal suavizada E2 obteve C1 (M2 vs M1) = '{c1['category']}' (sucesso={c1['success']}) "

@@ -1,12 +1,7 @@
 # Transferência entre agentes — QuantumCredit
 
-Motor operacional publicado nesta entrega: `9c0d68ee147d2ad4fb91c0ee731648d400941b6e`. Etapas 01–07 e 07.5 homologadas. Etapa 08 autorizada e em execução (7/10 homologadas).
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
 
-Use o 08.01 para retomar o treinamento no Drive. Execute 08.02–08.09 com os estimadores válidos disponíveis. 08.11 e 08.12 são independentes. Execute 08.10 por último.
-
-O 08.01 anterior foi interrompido por convergência. O novo motor verifica os checkpoints antes de reutilizá-los. Use `pending` por padrão e `retry_failed` para recuperar falhas. Os ZIPs ficam em `MyDrive/QuantumCredit/results/stage08/<assinatura>/`. Compartilhe o 08.01 privadamente por atalho à pasta `QuantumCredit_Compartilhado`.
-
-Validação desta entrega: conferência estática. A execução real e a homologação dos resultados continuam pendentes. Manifesto científico: `c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`.
 ## Registro anterior (Antigravity, 07/12/2026)
 
 1. Atualização em 07/12/2026 (BRT).
