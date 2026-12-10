@@ -1,8 +1,35 @@
 # QuantumCredit
 
-A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal. [Parecer](docs/reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](docs/reports/STAGE_08_REPORT.md)
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. O protótipo da Etapa 09 aguarda validação funcional e homologação. [Parecer](docs/reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](docs/reports/STAGE_08_REPORT.md)
 
 Repositório científico compartilhado para desenvolvimento colaborativo entre **OpenAI Codex**, **Google Antigravity** e demais agentes autorizados, sob coordenação da conversa principal de planejamento científico.
+
+## QuantumCredit — Credit Risk Lab
+
+O protótipo Streamlit explora as safras do FM12 Red, os oito contrastes confirmatórios e o circuito QFM_NC_2L. A fonte pública é o ZIP agregado da consolidação 08.10, verificado contra o inventário. A interpretação da RQ2 vem do relatório científico corrigido.
+
+### Executar no computador
+
+Com Python 3.12 ou 3.13, abra um terminal na raiz do repositório e crie um ambiente dedicado.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r app/requirements.txt
+python -m streamlit run app/main.py
+```
+
+Em Linux ou macOS, ative o ambiente com `source .venv/bin/activate`. Acesse `http://127.0.0.1:8501`. O modo público funciona com os arquivos versionados. Use `QC_PUBLIC_ONLY=1` para restringir uma instalação aos resultados agregados.
+
+### Inferência privada
+
+Na sua máquina ou sessão privada, configure `QC_WORK_ROOT` apontando para a pasta QuantumCredit que contém `stage08_private/` da Etapa 08. O app busca o ZIP original do 08.01 em `results/stage08/<assinatura>/` sob essa raiz e no caminho de equipe definido em `configs/stage08_operations.json`. Para um ZIP guardado em outro local, configure `QC_MODEL_ZIP` com o caminho completo. No PowerShell, use `$env:QC_WORK_ROOT = 'C:\caminho\QuantumCredit'` e, se necessário, `$env:QC_MODEL_ZIP = 'C:\caminho\QuantumCredit_08_01_final_training.zip'` antes de iniciar o Streamlit.
+
+O cache preparado inclui os metadados de partição, covariáveis e desfechos de TRAIN usados na hidratação. Para adaptação, a safra escolhida determina o trimestre histórico e o cache adicional necessário. Os controles RBF e polinomial incluem versões controladas e otimizadas. A interface mantém os modelos em memória privada e exibe somente estimativas para o cenário hipotético inserido. Reserve o modo completo para sessões privadas na interface local.
+
+### Demonstração no Colab
+
+Abra o [notebook 09.01](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/09_01_prototype_demo.ipynb) e execute as células. O Drive vem habilitado. A demonstração embutida mostra inferência quando os artefatos privados são válidos, além da transformação angular e dos contrastes reais. A interface Streamlit pode ser aberta pelo proxy da própria sessão do Colab; disponibilidade de iframe e WebSocket depende do ambiente. A demonstração embutida funciona independentemente do proxy.
 
 ## Governança e Navegação Rápida
 

@@ -1,0 +1,9 @@
+[data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 88% 0%, #12313c 0%, transparent 36%), #0a1421; }
+[data-testid="stSidebar"] { background:#0c1825; border-right:1px solid #263b48; }
+[data-testid="stMainBlockContainer"] { max-width: 1300px; padding-top: 3rem; }
+[data-testid="stMetric"] { border:1px solid #284150; border-top:2px solid #4da7a7; padding:14px 18px; border-radius:8px; background:#101f2e; }
+[data-testid="stMetricValue"] { font-variant-numeric:tabular-nums; color:#e5ffff; }
+.labbrand { font:600 1.25rem system-ui,sans-serif; letter-spacing:-.03em; color:#f0fcff; margin:8px 0 24px; }
+.labbrand span {display:inline-grid;place-items:center;background:#55dbcc;color:#102331;width:34px;height:34px;border-radius:9px;margin-right:8px;}
+h1,h2,h3 {letter-spacing:-.035em;}
+@media(max-width:700px){[data-testid="stMainBlockContainer"]{padding-top:1.4rem;}}

@@ -5,7 +5,7 @@
 Preserve o manifesto científico da Etapa 08. Use `configs/stage08_operations.json` para as origens no Drive. Mantenha estimadores, checkpoints e resultados individuais privados.
 
 
-A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal.
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 foi autorizada. O Credit Risk Lab está implementado e aguarda validação funcional e homologação pela conversa principal.
 
 Instruções obrigatórias e concisas para **OpenAI Codex**, **Google Antigravity** e demais agentes. O repositório é a fonte primária de contexto compartilhado; nunca dependa apenas do histórico da conversa.
 

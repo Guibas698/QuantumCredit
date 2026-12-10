@@ -60,3 +60,7 @@ DEC-040 — A retomada usa apenas informações de treinamento. Cada tentativa c
 ## DEC-041 — Homologação da Etapa 08, 10/12/2026
 
 A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal. A ressalva identifica a climatologia da coorte como referência da RQ2. A publicação abrange os resultados agregados. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md)
+
+## DEC-042 — Protótipo científico da Etapa 09
+
+A conversa principal autorizou o Credit Risk Lab em Streamlit. A demonstração pública usa agregados homologados. A inferência privada usa a assinatura registrada do 08.01, pipelines congelados e históricos permitidos pela Etapa 08. A homologação depende da avaliação funcional do protótipo.

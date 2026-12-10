@@ -1,6 +1,8 @@
 # Checklist Mestre de Execução — `QuantumCredit` (`CHECKLIST.md`)
 
-A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 aguarda o planejamento da conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 foi autorizada. O Credit Risk Lab está implementado e aguarda validação funcional e homologação pela conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
+
+O [protótipo](../app/main.py) e o [notebook 09.01](../notebooks/09_01_prototype_demo.ipynb) usam os resultados homologados. A validação pendente inclui navegação pública, inferência com o cache privado e acesso pelo Colab. O progresso oficial permanece em 8/10.
 
 **Estados permitidos:** `Pendente` | `Em andamento` | `Implementada` | `Testada` | `Aguardando homologação` | `Homologada` | `Bloqueada`.
 
