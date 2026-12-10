@@ -512,6 +512,7 @@ def simulate_noisy_qfm_nc_kraus(
     shots: int | None = None,
     seed: int = 202603,
     batch_size: int = 128,
+    progress=None,
 ) -> tuple[np.ndarray, dict[str, float]]:
     """Simula `QFM_NC_2L` por evolução exata de matriz densidade Kraus + amostragem opcional de shots finitos."""
     arr = np.atleast_2d(np.asarray(angles, dtype=np.float64))
@@ -591,6 +592,8 @@ def simulate_noisy_qfm_nc_kraus(
         else:
             obs = probs_diag @ basis.T
         outputs.append(obs)
+        if progress is not None:
+            progress()
 
     full_obs = np.vstack(outputs)
     full_pur = np.concatenate(purities)
@@ -600,7 +603,7 @@ def simulate_noisy_qfm_nc_kraus(
     }
 
 
-def run_quantum_noise_sensitivity(private: Path, cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+def run_quantum_noise_sensitivity(private: Path, cfg: dict[str, Any] | None = None, *, checkpoint_dir=None, progress=None) -> dict[str, Any]:
     """Executa o estudo complementar de sensibilidade a ruído quântico (Seção 11, isolado de F1)."""
     from sklearn.preprocessing import StandardScaler
 
@@ -644,7 +647,7 @@ def run_quantum_noise_sensitivity(private: Path, cfg: dict[str, Any] | None = No
             n_components=n_qubits, mode=clf_cfg["mode"], alpha=clf_cfg["alpha"], random_state=seed
         ).fit(x_tr_prep)
         th_tr = ang_enc.transform(x_tr_prep)
-        q_ideal_tr, _ = simulate_noisy_qfm_nc_kraus(th_tr, n_qubits=n_qubits, channel="noiseless", noise_level=0.0)
+        q_ideal_tr, _ = simulate_noisy_qfm_nc_kraus(th_tr, n_qubits=n_qubits, channel="noiseless", noise_level=0.0, progress=progress)
         q_scaler = StandardScaler().fit(q_ideal_tr)
 
         # Ajusta classificador híbrido ideal (noiseless) e avalia degradação sob canais ruidosos em inferência e treino+inferência
@@ -677,13 +680,28 @@ def run_quantum_noise_sensitivity(private: Path, cfg: dict[str, Any] | None = No
             ang_active = stage.deepcopy(ang_enc)
             ang_active.update_reference_covariates(prep_step.transform(hist_df))
             th_ev = ang_active.transform(prep_step.transform(x_ev))
-            q_ideal_ev, _ = simulate_noisy_qfm_nc_kraus(th_ev, n_qubits=n_qubits, channel="noiseless", noise_level=0.0)
+            q_ideal_ev, ideal_stats = simulate_noisy_qfm_nc_kraus(th_ev, n_qubits=n_qubits, channel="noiseless", noise_level=0.0, progress=progress)
 
-            for cond_name, lv, sh in conditions:
-                ch = "noiseless" if cond_name == "finite_shots" else cond_name
-                q_noisy_ev, q_stats = simulate_noisy_qfm_nc_kraus(
-                    th_ev, n_qubits=n_qubits, channel=ch, noise_level=lv, shots=sh, seed=seed
-                )
+            for index, (cond_name, lv, sh) in enumerate(conditions, start=1):
+                checkpoint = None
+                if checkpoint_dir is not None:
+                    checkpoint = checkpoint_dir / f"{n_qubits}q" / f"{coh_label}_{cond_name}_{lv}_{sh or 0}.json"
+                    if checkpoint.exists():
+                        row = base.unpack(prep.read_json(checkpoint))
+                        if (row["coorte"], row["qubits"], row["canal"], row["nivel_ruido"], row["shots"]) != (
+                                coh_label, n_qubits, cond_name, lv, sh or 0):
+                            raise stage.CriticalIntegrityError(f"Cenário divergente: {checkpoint}")
+                        rows.append(row)
+                        continue
+                print(f"{n_qubits}q | {coh_label} | {index}/{len(conditions)} | {cond_name} {lv} shots={sh or 0}", flush=True)
+                if cond_name == "noiseless":
+                    q_noisy_ev, q_stats = q_ideal_ev, ideal_stats
+                else:
+                    ch = "noiseless" if cond_name == "finite_shots" else cond_name
+                    q_noisy_ev, q_stats = simulate_noisy_qfm_nc_kraus(
+                        th_ev, n_qubits=n_qubits, channel=ch, noise_level=lv, shots=sh, seed=seed,
+                        progress=progress,
+                    )
                 obs_l2_drift = float(np.mean(np.linalg.norm(q_noisy_ev - q_ideal_ev, axis=1)))
                 p_hyb = clf_hyb_ideal.predict_proba(np.hstack([x_ev_lin, q_scaler.transform(q_noisy_ev)]))[:, 1]
                 ap_hyb = float(prep.frozen.compute_metric("average_precision", y_ev, p_hyb))
@@ -704,6 +722,8 @@ def run_quantum_noise_sensitivity(private: Path, cfg: dict[str, Any] | None = No
                     "delta_AP_hibrido_menos_M2": round(ap_hyb - ap_m2, 6),
                     "melhoria_Brier_hibrido_vs_M2": round(br_m2 - br_hyb, 8),
                 })
+                if checkpoint is not None:
+                    base.checked_json(checkpoint, rows[-1])
 
     return {
         "role": ns_cfg["role"],

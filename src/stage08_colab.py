@@ -1234,7 +1234,9 @@ def export_snapshot(root, task, interrupted=False):
         for width in PLAN["quantum_noise_sensitivity"]["qubits"]:
             path=stage.directory(root)/"_noise"/f"noise_{width}q.json"
             if path.exists():records.extend(base.unpack(prep.read_json(path))["rows"])
-            else:pending.append(f"noise_{width}q")
+            else:
+                pending.append(f"noise_{width}q")
+                records.extend(_partial_noise_rows(root,width))
         items["quantum_noise_sensitivity.csv"]=pd.DataFrame(records).to_csv(index=False).encode()
     else:
         # For inference, publish only families already evaluated with their full prerequisites.
@@ -1251,27 +1253,45 @@ def export_snapshot(root, task, interrupted=False):
     return _write_verified_zip(dest,{"report.json":report,"missing_units.json":pending,"failures.json":failures,**items})
 
 
+def _partial_noise_rows(root, width):
+    folder = stage.directory(root) / "_noise" / "scenarios" / f"{width}q"
+    return [base.unpack(prep.read_json(path)) for path in sorted(folder.glob("*.json"))]
+
+
 def score_or_noise_worker(request):
     root=Path(request["root"])
     private=root/"stage08_private"
     if request["kind"]=="score":
         return _score_partition_cached(root,private,*request["unit"])[1]
     cfg=dict(PLAN["quantum_noise_sensitivity"],qubits=[request["width"]])
-    return analysis.run_quantum_noise_sensitivity(private,cfg)
+    return analysis.run_quantum_noise_sensitivity(
+        private, cfg, checkpoint_dir=stage.directory(root) / "_noise" / "scenarios",
+        progress=Path(request["heartbeat"]).touch,
+    )
 
 
 def isolated_unit(root, timeout, kind, **params):
     request=dict(root=str(root),kind=kind,**params)
     with TemporaryDirectory() as tmp:
         path=Path(tmp)/"request.json"
+        heartbeat = path.with_name("noise_progress")
+        if kind == "noise":
+            request["heartbeat"] = str(heartbeat)
         prep.save_json(path,request)
         try:
-            cmd=[sys.executable,str(Path(__file__).resolve()),"--isolated-unit",str(path)]
+            cmd=[sys.executable,"-u",str(Path(__file__).resolve()),"--isolated-unit",str(path)]
             with subprocess.Popen(cmd) as proc:
                 start=monotonic()
+                last_progress = start
+                last_stamp = None
                 try:
                     while True:
-                        left=timeout-(monotonic()-start)
+                        if kind == "noise" and heartbeat.exists():
+                            stamp = heartbeat.stat().st_mtime_ns
+                            if stamp != last_stamp:
+                                last_progress = monotonic()
+                                last_stamp = stamp
+                        left=timeout-(monotonic()-last_progress)
                         if left<=0: raise subprocess.TimeoutExpired(cmd,timeout)
                         try:
                             code=proc.wait(timeout=min(left,60))
@@ -1706,12 +1726,14 @@ def run_notebook_task(
                     result=base.unpack(prep.read_json(path))
                 else:
                     failed=_read_failure_record(root,task_key,uid)
-                    if (execution_mode=="pending" and failed) or (execution_mode=="retry_failed" and not failed):
+                    if (execution_mode=="pending" and failed and "excedeu" not in failed.get("reason", "")) or (execution_mode=="retry_failed" and not failed):
+                        rows.extend(_partial_noise_rows(root,width))
                         continue
                     print(f"Ruído: {width} qubits",flush=True)
                     try:
                         result=isolated_unit(root,attempt_timeout_seconds,"noise",width=width)
                     except stage.RECOVERABLE as exc:
+                        rows.extend(_partial_noise_rows(root,width))
                         _write_failure_record(root,task_key,uid,dict(width=width,reason=str(exc)))
                         continue
                     base.checked_json(path,result)
@@ -1725,7 +1747,7 @@ def run_notebook_task(
             }
             report = {
                 "task": task_key,
-                "status": classify_run_status(len(widths),done,len(noise_failures)),
+                "status": "PARTIAL" if rows and done < len(widths) else classify_run_status(len(widths),done,len(noise_failures)),
                 "failures":noise_failures,
                 "manifest": KEY,
                 "noise_sensitivity": noise_res,
