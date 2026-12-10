@@ -2,11 +2,23 @@
 from __future__ import annotations
 
 import html
-from typing import Iterable, Mapping, Sequence
+import inspect
+from typing import Any, Iterable, Mapping, Sequence
 
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
+
+STRETCH_KW: dict[str, Any] = (
+    {"width": "stretch"}
+    if "width" in inspect.signature(st.dataframe).parameters
+    else {"use_container_width": True}
+)
+
+
+def data_table(data: Any) -> None:
+    """Renderiza tabela padronizada ocupando a largura total sem avisos de depreciação."""
+    st.dataframe(data, hide_index=True, **STRETCH_KW)
 
 PALETTE = [
     "#22d3ee",  # Ciano principal (M4 / destaque)
@@ -141,7 +153,12 @@ def chart(fig: go.Figure, height: int | None = None, key: str | None = None) -> 
     fig.update_layout(**layout_kwargs)
     fig.update_xaxes(gridcolor="#1c3147", zerolinecolor="#2b4c6b", linecolor="#1e354d", automargin=True)
     fig.update_yaxes(gridcolor="#1c3147", zerolinecolor="#2b4c6b", linecolor="#1e354d", automargin=True)
-    st.plotly_chart(fig, use_container_width=True, theme=None, key=key)
+    chart_kw: dict[str, Any] = (
+        {"width": "stretch"}
+        if "width" in inspect.signature(st.plotly_chart).parameters
+        else {"use_container_width": True}
+    )
+    st.plotly_chart(fig, theme=None, key=key, **chart_kw)
 
 
 def circuit_diagram(
@@ -169,18 +186,18 @@ def circuit_diagram(
             type="rect",
             x0=x0,
             x1=x1,
-            y0=-0.6,
-            y1=n_qubits - 0.4,
+            y0=-0.56,
+            y1=n_qubits - 0.42,
             fillcolor=fill,
             line=dict(color="#1e354d", width=1),
             layer="below",
         )
         fig.add_annotation(
             x=(x0 + x1) / 2,
-            y=-0.88,
+            y=-0.92,
             text=label,
             showarrow=False,
-            font=dict(size=10.5, color="#94a3b8"),
+            font=dict(size=11, color="#cbd5e1"),
         )
 
     for w in range(n_qubits):
@@ -276,15 +293,15 @@ def circuit_diagram(
     )
 
     fig.update_layout(
-        height=165 + 44 * n_qubits,
-        margin=dict(l=72, r=24, t=26, b=16),
+        height=175 + 44 * n_qubits,
+        margin=dict(l=72, r=24, t=22, b=16),
         plot_bgcolor="rgba(11, 22, 35, 0.65)",
     )
     fig.update_xaxes(visible=False, range=[0, total_x])
     fig.update_yaxes(
         tickvals=list(range(n_qubits)),
         ticktext=[f"|q{i}⟩ = |0⟩" for i in range(n_qubits)],
-        range=[n_qubits - 0.25, -1.22],
+        range=[n_qubits - 0.22, -1.32],
         gridcolor="rgba(0,0,0,0)",
     )
     return fig

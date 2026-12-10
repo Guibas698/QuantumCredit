@@ -6,12 +6,22 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.design import callout, chart, circuit_diagram, kpi_grid, page_header, pipeline_strip, section_header
+from components.design import (
+    STRETCH_KW,
+    callout,
+    chart,
+    circuit_diagram,
+    data_table,
+    kpi_grid,
+    page_header,
+    pipeline_strip,
+    section_header,
+)
 from config import COHORT_LABELS, model_label
 from services.results import table
 
 ANGLE_PRESETS: dict[str, str] = {
-    "Gradiente Padrão (0,25 a 1,50 rad)": "Exexcitação moderada na região linear da transformação arctan.",
+    "Gradiente Padrão (0,25 a 1,50 rad)": "Excitação moderada na região linear da transformação arctan.",
     "Origem Neutra (θ = 0 rad)": "Estado basal após o deslocamento de simetria π/4 na porta RY.",
     "Regime Saturado (|θ| > 2,2 rad)": "Simula contratos nas caudas extremas de distribuição temporal.",
     "Alternância Assimétrica (+1,4 / -1,4 rad)": "Maximiza gradientes cruzados no acoplamento RZ de fio vizinho.",
@@ -45,7 +55,7 @@ def _preset_angles(name: str, n: int) -> list[float]:
 
 
 def render() -> None:
-    from stage03 import numpy_qfm_noncommuting
+    from services.quantum_sim import simulate_qfm_noncommuting
 
     page_header(
         kicker="Módulo 04 · Quantum Feature Map & Sensibilidade a Ruído",
@@ -66,9 +76,9 @@ def render() -> None:
             ("1. Origem", "28 Atributos Clássicos", "9 numéricos contínuos + 19 indicadores categóricos pré-concessão", False),
             ("2. Escala", "Pré-processamento", "Imputação por mediana + padronização ajustada apenas em TRAIN", False),
             ("3. Compressão", "Projeção PCA (nD)", "Redução linear ortogonal para n = 6 (principal) ou n = 4 (ablação)", False),
-            ("4. Adaptação", "Codificação Angular", "θᵢ = 2·arctan((zᵢ − μ_eff)/σ_eff) com amortecimento α = 0,5", True),
-            ("5. Circuito", "QFM_NC_2L", "RY(θᵢ+π/4) → Anel CNOT 1 → RZ(θ_{i+1}) → RX(θᵢ) → Anel CNOT 2", True),
-            ("6. Medição", "2n − 1 Observáveis", "6 expectativas ⟨Zᵢ⟩ + 5 correlações ⟨ZᵢZᵢ₊₁⟩ ∈ [-1, 1]", True),
+            ("4. Adaptação", "Codificação Angular", "θᵢ = 2·arctan((zᵢ − μₑ)/σₑ) com amortecimento causal α = 0,5", True),
+            ("5. Circuito", "QFM_NC_2L", "RY(θᵢ+π/4) → Anel CNOT 1 → RZ(θᵢ₊₁) → RX(θᵢ) → Anel CNOT 2", True),
+            ("6. Medição", "2n − 1 Observáveis", "6 expectativas ⟨Zᵢ⟩ + 5 correlações ⟨ZᵢZᵢ₊₁⟩ ∈ [−1, 1]", True),
             ("7. Fusão", "Classificador Híbrido", "Regressão logística L2 sobre ramo clássico ⊕ observáveis quânticos", False),
         ]
     )
@@ -82,7 +92,7 @@ def render() -> None:
     )
 
     with tab_sim:
-        c_cfg1, c_cfg2, c_cfg3 = st.columns([0.9, 1.0, 1.5])
+        c_cfg1, c_cfg2, c_cfg3 = st.columns([1.2, 1.05, 1.45])
         n_qubits = int(
             c_cfg1.radio(
                 "Largura do registrador",
@@ -103,11 +113,14 @@ def render() -> None:
         preset_choice = c_cfg3.selectbox(
             "Perfil angular sintético",
             list(ANGLE_PRESETS.keys()),
+            help=ANGLE_PRESETS.get(st.session_state.get("qlab_preset", ""), ""),
             key="qlab_preset",
         )
-        if st.button("Carregar ângulos do perfil", key="qlab_apply_preset"):
+        b_col1, b_col2 = st.columns([1.0, 2.5])
+        if b_col1.button("Carregar ângulos do perfil", key="qlab_apply_preset", **STRETCH_KW):
             for idx, val in enumerate(_preset_angles(preset_choice, 6)):
                 st.session_state[f"qlab_th_{idx}"] = val
+        b_col2.caption(ANGLE_PRESETS[preset_choice])
 
         n_gates = 5 * n_qubits if entangle else 3 * n_qubits
         n_obs = 2 * n_qubits - 1
@@ -144,10 +157,10 @@ def render() -> None:
         # Diagrama fiel do circuito com ângulos ativos nos tooltips
         chart(circuit_diagram(n_qubits=n_qubits, entangle=entangle, angles=angles), key="qlab_circuit_fig")
 
-        # Cálculo exato pelo motor científico src/stage03.py comparando com e sem emaranhamento
+        # Cálculo exato pelo simulador statevector (idêntico a src/stage03.py) comparando com e sem emaranhamento
         arr_th = np.asarray([angles], dtype=np.float64)
-        obs_ent, _ = numpy_qfm_noncommuting(arr_th, n_qubits, entangle=True)
-        obs_prod, _ = numpy_qfm_noncommuting(arr_th, n_qubits, entangle=False)
+        obs_ent, _ = simulate_qfm_noncommuting(arr_th, n_qubits, entangle=True)
+        obs_prod, _ = simulate_qfm_noncommuting(arr_th, n_qubits, entangle=False)
         active_obs = obs_ent[0] if entangle else obs_prod[0]
         labels = [f"⟨Z{i}⟩" for i in range(n_qubits)] + [f"⟨Z{i}Z{i+1}⟩" for i in range(n_qubits - 1)]
 
@@ -217,13 +230,11 @@ def render() -> None:
             & (co["model"].isin(arch_models))
         ].copy()
         sub_a["Arquitetura"] = sub_a["model"].map(lambda m: model_label(m, short=False))
-        st.dataframe(
+        data_table(
             sub_a[["Arquitetura", "AP", "ap_lift_over_prevalence", "roc_auc", "Brier"]]
             .rename(columns={"ap_lift_over_prevalence": "AP / Prev.", "roc_auc": "ROC-AUC"})
             .sort_values("Brier")
-            .style.format({"AP": "{:.6f}", "AP / Prev.": "{:.3f}×", "ROC-AUC": "{:.4f}", "Brier": "{:.6f}"}),
-            hide_index=True,
-            use_container_width=True,
+            .style.format({"AP": "{:.6f}", "AP / Prev.": "{:.3f}×", "ROC-AUC": "{:.4f}", "Brier": "{:.6f}"})
         )
         callout(
             "Interpretação Arquitetural",
@@ -315,4 +326,4 @@ def render() -> None:
                 "Brier_hibrido",
                 "delta_AP_hibrido_menos_M2",
             ]
-            st.dataframe(sub_n[cols_show], hide_index=True, use_container_width=True)
+            data_table(sub_n[cols_show])

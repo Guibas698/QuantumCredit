@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.design import MODEL_COLORS, callout, chart, kpi_grid, page_header, section_header
+from components.design import MODEL_COLORS, callout, chart, data_table, kpi_grid, page_header, section_header
 from config import COHORT_LABELS, CORE, METRICS, model_label
 from services.results import evaluation_curves, table
 
@@ -74,7 +74,7 @@ def render() -> None:
         ]
     )
 
-    ctrl1, ctrl2 = st.columns([1.0, 2.2])
+    ctrl1, ctrl2 = st.columns([0.85, 2.35])
     variant = ctrl1.radio(
         "Variante de probabilidade",
         ["raw", "sigmoid"],
@@ -158,6 +158,7 @@ def render() -> None:
                         mode="lines+markers",
                         fill="tozeroy" if len(target_mods) == 1 else None,
                         line=dict(color=MODEL_COLORS.get(m, "#f59e0b"), width=2.4),
+                        showlegend=True,
                     )
                 )
             fig_s.update_yaxes(
@@ -244,7 +245,7 @@ def render() -> None:
                 & (co["model"].isin(abl_models))
             ].copy()
             sub_ab["Estratégia"] = sub_ab["model"].map(lambda m: model_label(m, short=True))
-            st.dataframe(
+            data_table(
                 sub_ab[["Estratégia", "AP", "ap_lift_over_prevalence", "Brier", "brier_skill_score_vs_cohort_climatology"]]
                 .rename(
                     columns={
@@ -254,9 +255,7 @@ def render() -> None:
                 )
                 .style.format(
                     {"AP": "{:.6f}", "AP / Prev.": "{:.3f}×", "Brier": "{:.6f}", "BSS (Coorte)": "{:+.5f}"}
-                ),
-                hide_index=True,
-                use_container_width=True,
+                )
             )
             st.caption(
                 "Nota: E2 corresponde ao protocolo causal amortecido principal (controlled_M2 e controlled_M4, α=0,5). "
@@ -276,11 +275,23 @@ def render() -> None:
                 key="tmp_f35_choice",
             )
             f_df = table(f_choice)[["contraste", "metrica", "estimativa", "p_holm", "rejeita_H0_holm"]].copy()
-            st.dataframe(
-                f_df.style.format({"estimativa": "{:+.6f}", "p_holm": "{:.4f}"}),
-                hide_index=True,
-                use_container_width=True,
+            f_labels = {
+                "M2_E0": "M2 (E2) vs. M2_E0 (Estático)",
+                "M2_E1": "M2 (E2) vs. M2_E1 (Integral)",
+                "M4_E0": "M4 (E2) vs. M4_E0 (Estático)",
+                "M4_E1": "M4 (E2) vs. M4_E1 (Integral)",
+                "angular": "M4 (Ambos) vs. M4ang (Só Angular)",
+                "linear": "M4 (Ambos) vs. M4lin (Só Linear)",
+            }
+            f_df["Contraste"] = f_df["contraste"].map(
+                lambda c: f_labels.get(c, f"{model_label(c, short=True)} (Atualizado vs. Fixo)" if f_choice == "F5_atualizacao_defasada" else c)
             )
+            f_df["Métrica"] = f_df["metrica"].map({"average_precision": "AP", "brier_score": "Brier Score"}).fillna(f_df["metrica"])
+            f_df["Sig. Holm"] = f_df["rejeita_H0_holm"].map({True: "Sim", False: "Não"})
+            disp_f = f_df[["Contraste", "Métrica", "estimativa", "p_holm", "Sig. Holm"]].rename(
+                columns={"estimativa": "Estimativa (Δ)", "p_holm": "p Holm"}
+            )
+            data_table(disp_f.style.format({"Estimativa (Δ)": "{:+.6f}", "p Holm": "{:.4f}"}))
             if f_choice == "F5_atualizacao_defasada":
                 st.caption(
                     "A atualização supervisionada complementar (08.08) utiliza exclusivamente desfechos maduros de "

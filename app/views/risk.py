@@ -5,7 +5,17 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.design import MODEL_COLORS, callout, chart, kpi_grid, page_header, pipeline_strip, section_header
+from components.design import (
+    MODEL_COLORS,
+    STRETCH_KW,
+    callout,
+    chart,
+    data_table,
+    kpi_grid,
+    page_header,
+    pipeline_strip,
+    section_header,
+)
 from config import (
     CATEGORICAL_SPECS,
     CATEGORY_LABELS,
@@ -152,7 +162,7 @@ def render(status: dict) -> None:
         index=list(SYNTHETIC_PRESETS.keys()).index(st.session_state["sim_active_preset"]),
         key="sim_preset_picker",
     )
-    if p_cols[1].button("Aplicar perfil selecionado", use_container_width=True):
+    if p_cols[1].button("Aplicar perfil selecionado", **STRETCH_KW):
         _apply_preset_to_state(chosen_preset)
         st.rerun()
     st.caption(str(SYNTHETIC_PRESETS[chosen_preset]["subtitle"]))
@@ -213,7 +223,7 @@ def render(status: dict) -> None:
         run_btn = st.form_submit_button(
             "Executar Simulação Científica nos Modelos M1–M4",
             type="primary",
-            use_container_width=True,
+            **STRETCH_KW,
         )
 
     # Executa automaticamente na primeira abertura ou ao submeter
@@ -321,7 +331,7 @@ def render(status: dict) -> None:
         disp = df_pred[
             ["Modelo", "Regime", "Original", "Calibrada", "Δ vs M1 (p.p. · Original)", "Tempo (ms)"]
         ].copy()
-        st.dataframe(
+        data_table(
             disp.style.format(
                 {
                     "Original": "{:.3%}",
@@ -329,9 +339,7 @@ def render(status: dict) -> None:
                     "Δ vs M1 (p.p. · Original)": "{:+.4f}",
                     "Tempo (ms)": "{:.2f}",
                 }
-            ),
-            hide_index=True,
-            use_container_width=True,
+            )
         )
 
     # Explicação das etapas de processamento + Raio-X ao vivo deste contrato!
@@ -393,13 +401,11 @@ def render(status: dict) -> None:
                 "z-score Adaptado Causal (M2/M4)": xray["linear_adapted"],
             }
         )
-        st.dataframe(
+        data_table(
             df_z.style.format(
                 {
                     "z-score Estático (vs. TRAIN 2016)": "{:+.3f}",
                     "z-score Adaptado Causal (M2/M4)": "{:+.3f}",
                 }
-            ),
-            hide_index=True,
-            use_container_width=True,
+            )
         )

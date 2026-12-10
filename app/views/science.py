@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.design import callout, chart, kpi_grid, page_header, section_header
+from components.design import callout, chart, data_table, kpi_grid, page_header, section_header
 from config import COHORT_LABELS, model_label
 from services.results import research_questions_summary, table
 
@@ -20,10 +20,33 @@ CONTRAST_LABELS: dict[str, str] = {
     "C8_especificidade_M4_vs_R7a_SemEmaranhamento": "C8 · Efeito do Emaranhamento (M4 − R7a)",
 }
 
+SUPP_CONTRAST_LABELS: dict[str, str] = {
+    **CONTRAST_LABELS,
+    "M3_R4s": "M3 vs. R4s (RBF Estático)",
+    "M3_R5s": "M3 vs. R5s (Polinomial Estático)",
+    "M3_R6s": "M3 vs. R6s (Trigonométrico 1L Estático)",
+    "M3_R7s": "M3 vs. R7s (Sem Emaranhamento Estático)",
+    "M4_R6a": "M4 vs. R6a (Trigonométrico 1L Adaptativo)",
+}
+
+TASK_DISPLAY_LABELS: dict[str, str] = {
+    "08_01_final_training": "08.01 · Treinamento Final (TRAIN)",
+    "08_02_oos_retrospective": "08.02 · OOS 2016 Retrospectivo",
+    "08_03_oot_static": "08.03 · OOT 2018 Estáticos",
+    "08_04_oot_adaptive": "08.04 · OOT 2018 Adaptativos",
+    "08_05_oou_static": "08.05 · OOU 2019 Estáticos",
+    "08_06_oou_adaptive": "08.06 · OOU 2019 Adaptativos",
+    "08_07_adaptation_ablation": "08.07 · Ablações E0–E3 e Ramos",
+    "08_08_delayed_supervised_update": "08.08 · Atualização Defasada (F5)",
+    "08_09_statistical_inference": "08.09 · Inferência Bootstrap (v1.2)",
+    "08_11_exploratory_075": "08.11 · Família Exploratória 07.5",
+    "08_12_quantum_noise_sensitivity": "08.12 · Ruído Quântico Kraus/Shots",
+}
+
 CATEGORY_DISPLAY: dict[str, tuple[str, str]] = {
-    "superioridade_com_nao_inferioridade": ("Superioridade (Brier) + Não Inferioridade (AP)", "#10b981"),
-    "nao_inferioridade_em_ambas": ("Não Inferioridade em Ambas (AP e Brier)", "#f59e0b"),
-    "inferioridade": ("Inferioridade (Falha em Não Inferioridade)", "#ef4444"),
+    "superioridade_com_nao_inferioridade": ("Superioridade (Brier) + NI (AP)", "#10b981"),
+    "nao_inferioridade_em_ambas": ("Não Inferioridade (AP e Brier)", "#f59e0b"),
+    "inferioridade": ("Inferioridade (Falha em NI)", "#ef4444"),
 }
 
 
@@ -39,8 +62,8 @@ def render() -> None:
         ),
         badges=[
             ("16 Testes Bilaterais + 16 Testes NI (Holm α = 0,025)", "cyan"),
-            ("Margem δ_AP = 0,0021638", ""),
-            ("Margem δ_Brier = 0,00001083", ""),
+            ("Margem NI (AP): δ = 0,0021638", ""),
+            ("Margem NI (Brier): δ = 0,00001083", ""),
             ("Resultados Negativos Reportados Integralmente", "positive"),
         ],
     )
@@ -131,7 +154,14 @@ def render() -> None:
                     ),
                 )
             )
-        fig.add_vline(x=0.0, line_color="#cbd5e1", line_width=1.4, annotation_text="Δ = 0", annotation_position="top right")
+        fig.add_vline(
+            x=0.0,
+            line_color="#cbd5e1",
+            line_width=1.4,
+            annotation_text="Δ = 0",
+            annotation_position="top right",
+            annotation_yshift=14,
+        )
         fig.add_vline(
             x=-margin,
             line_dash="dot",
@@ -139,10 +169,12 @@ def render() -> None:
             line_width=1.8,
             annotation_text=f"Limite NI (−δ = {-margin:.6f})",
             annotation_position="top left",
+            annotation_yshift=14,
         )
-        fig.update_xaxes(title="Efeito orientado para melhoria (Δ) e IC de 95%")
+        tick_fmt = "+.5f" if m_choice == "brier_score" else "+.4f"
+        fig.update_xaxes(title="Efeito orientado para melhoria (Δ) e IC de 95%", tickformat=tick_fmt)
         fig.update_yaxes(title="")
-        chart(fig, height=390, key="sci_forest_fig")
+        chart(fig, height=400, key="sci_forest_fig")
 
         # Tabela formatada legível de F1
         out_f1 = d[
@@ -168,7 +200,7 @@ def render() -> None:
                 "cat_text": "Decisão Conjunta Pré-Registrada",
             }
         )
-        st.dataframe(
+        data_table(
             out_f1.style.format(
                 {
                     "Estimativa (Δ)": "{:+.7f}",
@@ -178,9 +210,7 @@ def render() -> None:
                     "p Holm (Sup.)": "{:.4f}",
                     "p Holm (NI)": "{:.4f}",
                 }
-            ),
-            hide_index=True,
-            use_container_width=True,
+            )
         )
 
     with tab_rq:
@@ -221,13 +251,11 @@ def render() -> None:
             )
             sub_e = exp_df[(exp_df["cohort"] == exp_coh) & (exp_df["variant"] == "raw")].copy()
             sub_e["Candidato"] = sub_e["model"].map(lambda m: model_label(m, short=False))
-            st.dataframe(
+            data_table(
                 sub_e[["Candidato", "AP", "ap_lift_over_prevalence", "roc_auc", "Brier"]]
                 .rename(columns={"ap_lift_over_prevalence": "AP / Prev.", "roc_auc": "ROC-AUC"})
                 .sort_values("AP", ascending=False)
-                .style.format({"AP": "{:.6f}", "AP / Prev.": "{:.3f}×", "ROC-AUC": "{:.4f}", "Brier": "{:.6f}"}),
-                hide_index=True,
-                use_container_width=True,
+                .style.format({"AP": "{:.6f}", "AP / Prev.": "{:.3f}×", "ROC-AUC": "{:.4f}", "Brier": "{:.6f}"})
             )
             st.caption(
                 "Em OOT 2018Q2–Q4, a regressão logística otimizada (explore_04_classic e controle explore_04_trig) "
@@ -247,9 +275,21 @@ def render() -> None:
                 horizontal=True,
                 key="sci_f2_tost",
             )
-            df_sup = table(sub_tab)
-            keep_cols = [c for c in ["contraste", "metrica", "estimativa", "p_holm", "rejeita_H0_holm", "equivalence_exploratory"] if c in df_sup.columns]
-            st.dataframe(df_sup[keep_cols], hide_index=True, use_container_width=True)
+            df_sup = table(sub_tab).copy()
+            df_sup["Contraste"] = df_sup["contraste"].map(lambda c: SUPP_CONTRAST_LABELS.get(c, c))
+            df_sup["Métrica"] = df_sup["metrica"].map({"average_precision": "AP", "brier_score": "Brier Score"}).fillna(df_sup["metrica"])
+            if "p_holm" in df_sup.columns:
+                df_sup["Sig. Holm"] = df_sup["rejeita_H0_holm"].map({True: "Sim", False: "Não"})
+                disp_sup = df_sup[["Contraste", "Métrica", "estimativa", "p_holm", "Sig. Holm"]].rename(
+                    columns={"estimativa": "Estimativa (Δ)", "p_holm": "p Holm"}
+                )
+                data_table(disp_sup.style.format({"Estimativa (Δ)": "{:+.6f}", "p Holm": "{:.4f}"}))
+            else:
+                df_sup["Equiv. (±δ)"] = df_sup["equivalence_exploratory"].map({True: "Sim", False: "Não"})
+                disp_sup = df_sup[["Contraste", "Métrica", "estimativa", "p_valor_bilateral", "Equiv. (±δ)"]].rename(
+                    columns={"estimativa": "Estimativa (Δ)", "p_valor_bilateral": "p Bilateral"}
+                )
+                data_table(disp_sup.style.format({"Estimativa (Δ)": "{:+.6f}", "p Bilateral": "{:.4f}"}))
 
     with tab_cost:
         c_cost1, c_cost2 = st.columns([1.1, 1.0], gap="large")
@@ -260,14 +300,16 @@ def render() -> None:
             )
             costs = table("custos_computacionais").copy()
             costs["Minutos"] = costs["wall_seconds"] / 60.0
+            costs["Pacote"] = costs["task"].map(lambda t: TASK_DISPLAY_LABELS.get(t, t))
             fig_c = go.Figure(
                 go.Bar(
                     x=costs["Minutos"],
-                    y=costs["task"],
+                    y=costs["Pacote"],
                     orientation="h",
                     marker_color="#22d3ee",
                     text=[f"{m:.1f} min · {r:.0f} MiB" for m, r in zip(costs["Minutos"], costs["peak_rss_mib"])],
                     textposition="outside",
+                    hovertemplate="<b>%{y}</b><br>Tempo: %{x:.2f} min<extra></extra>",
                 )
             )
             fig_c.update_xaxes(title="Tempo de execução (minutos)", range=[0, float(costs["Minutos"].max()) * 1.32])

@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from components.design import MODEL_COLORS, callout, chart, kpi_grid, page_header, section_header
+from components.design import MODEL_COLORS, callout, chart, data_table, kpi_grid, page_header, section_header
 from config import COHORT_LABELS, CORE, INVENTORY, METRICS, MODEL_META, model_label
 from services.results import dataset_overview_metrics, table
 
@@ -267,7 +267,7 @@ def render() -> None:
                 "n": "Contratos",
             }
             out_df = view_df[list(cols_map.keys())].rename(columns=cols_map).sort_values("Brier Score")
-            st.dataframe(
+            data_table(
                 out_df.style.format(
                     {
                         "AP": "{:.6f}",
@@ -278,7 +278,5 @@ def render() -> None:
                         "BSS (Prior TRAIN)": "{:+.5f}",
                         "Contratos": "{:,.0f}",
                     }
-                ),
-                hide_index=True,
-                use_container_width=True,
+                )
             )

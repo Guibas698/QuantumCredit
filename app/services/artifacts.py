@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import io
+import json
 import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
+from zipfile import ZipFile
 
 from config import ARCHIVES, ARTIFACTS_DIR, INVENTORY, KEY, OPS, PRIVATE, ROOT, WORK
 
@@ -30,15 +34,61 @@ def file_sha256(path: Path) -> str:
 
 @lru_cache(maxsize=1)
 def verify_manifest_key() -> str:
-    """Confirma que o manifesto científico da Etapa 08 permanece intocado na assinatura homologada."""
-    import stage08 as stage
+    """Confirma via stdlib que o manifesto científico da Etapa 08 e fontes congeladas permanecem intocados."""
+    import json
 
-    actual = stage.verify()
+    manifest_path = ROOT / "configs" / "stage08_manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Manifesto científico ausente: {manifest_path}")
+
+    plan = json.loads(manifest_path.read_text(encoding="utf8"))
+    canonical = json.dumps(plan, sort_keys=True, ensure_ascii=False, allow_nan=False).encode("utf8")
+    actual = hashlib.sha256(canonical).hexdigest()
     if actual != KEY:
         raise ArtifactIntegrityError(
             f"Assinatura do manifesto científico divergente: esperado {KEY}, obtido {actual}."
         )
+
+    for rel_name, expected in plan.get("sources", {}).items():
+        src_path = ROOT / rel_name
+        if not src_path.is_file():
+            raise ArtifactIntegrityError(f"Fonte congelada ausente: {rel_name}")
+        content = src_path.read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(content).hexdigest() != expected:
+            raise ArtifactIntegrityError(f"Fonte científica divergente do manifesto: {rel_name}")
+
+    for rel_name, expected in plan.get("stage075_inventory", {}).items():
+        inv_path = ROOT / rel_name
+        if not inv_path.is_file():
+            raise ArtifactIntegrityError(f"Artefato do inventário 07.5 ausente: {rel_name}")
+        if file_sha256(inv_path) != expected:
+            raise ArtifactIntegrityError(f"Artefato divergente do inventário 07.5: {rel_name}")
+
     return actual
+
+
+def read_verified_stage08_zip(raw_bytes: bytes) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """Valida manifesto interno SHA-256 e assinatura científica de um pacote Etapa 08 sem depender de matplotlib."""
+    with ZipFile(io.BytesIO(raw_bytes), "r") as zf:
+        namelist = zf.namelist()
+        names = set(namelist)
+        if "manifest.json" not in names or "report.json" not in names:
+            raise ArtifactIntegrityError("Pacote da Etapa 08 sem manifest.json ou report.json.")
+        manifest = json.loads(zf.read("manifest.json").decode("utf-8"))
+        if names != set(manifest) | {"manifest.json"} or len(names) != len(namelist):
+            raise ArtifactIntegrityError("Membros inesperados ou duplicados detectados no pacote ZIP.")
+        files_raw: dict[str, bytes] = {}
+        for member_name, expected_sha in manifest.items():
+            if member_name not in names:
+                raise ArtifactIntegrityError(f"Membro ausente no pacote ZIP: {member_name}")
+            content = zf.read(member_name)
+            if hashlib.sha256(content).hexdigest() != expected_sha:
+                raise ArtifactIntegrityError(f"SHA-256 interno divergente no membro {member_name}.")
+            files_raw[member_name] = content
+        report = json.loads(files_raw["report.json"].decode("utf-8"))
+        if report.get("manifest") != KEY:
+            raise ArtifactIntegrityError("Assinatura do manifesto científico divergente dentro do pacote ZIP.")
+        return report, files_raw
 
 
 @lru_cache(maxsize=16)
@@ -61,6 +111,20 @@ def public_archive_bytes(task_key: str) -> bytes:
     return data
 
 
+def _safe_is_file(path: Path) -> bool:
+    try:
+        return path.is_file()
+    except OSError:
+        return False
+
+
+def _safe_is_dir(path: Path) -> bool:
+    try:
+        return path.is_dir()
+    except OSError:
+        return False
+
+
 def _private_zip_candidates(filename: str) -> list[Path]:
     """Lista ordenada e contida de locais locais candidatos para o pacote privado 08.01."""
     home = Path.home()
@@ -71,11 +135,14 @@ def _private_zip_candidates(filename: str) -> list[Path]:
         WORK / "results" / "stage08" / KEY / filename,
         downloads / "QuantumCredit_Etapa_08" / "ZIPs_completos" / filename,
     ]
-    if downloads.is_dir():
-        for extra in sorted(downloads.glob("QuantumCredit_08_01_final_training*.zip"), reverse=True):
-            candidates.append(extra)
+    if _safe_is_dir(downloads):
+        try:
+            for extra in sorted(downloads.glob("QuantumCredit_08_01_final_training*.zip"), reverse=True):
+                candidates.append(extra)
+        except OSError:
+            pass
     onedrive_docs = home / "OneDrive" / "Documentos"
-    if onedrive_docs.is_dir():
+    if _safe_is_dir(onedrive_docs):
         candidates.append(onedrive_docs / filename)
 
     deduped: list[Path] = []
@@ -144,21 +211,25 @@ def discover_artifacts() -> ArtifactDiscoveryReport:
         explicit = os.getenv("QC_MODEL_ZIP", "").strip()
         if explicit:
             exp_path = Path(explicit)
-            if not exp_path.is_file():
-                priv_err = f"Caminho definido em QC_MODEL_ZIP não encontrado: {exp_path}"
+            if not _safe_is_file(exp_path):
+                priv_err = f"Caminho definido em QC_MODEL_ZIP não encontrado ou sem permissão de leitura: {exp_path}"
             else:
-                sha = file_sha256(exp_path)
-                if sha != expected_sha:
+                try:
+                    sha = file_sha256(exp_path)
+                except OSError as exc:
+                    priv_err = f"Sem permissão para ler QC_MODEL_ZIP ({exp_path}): {exc}"
+                    sha = ""
+                if sha and sha != expected_sha:
                     priv_err = (
                         f"Bloqueio de integridade em QC_MODEL_ZIP ({exp_path.name}): "
                         f"SHA-256 {sha[:16]}… diverge do pacote homologado {expected_sha[:16]}…."
                     )
-                else:
+                elif sha:
                     chosen_path = exp_path
                     verified = True
         else:
             for cand in _private_zip_candidates(filename):
-                if not cand.is_file():
+                if not _safe_is_file(cand):
                     continue
                 try:
                     sha = file_sha256(cand)
@@ -172,7 +243,7 @@ def discover_artifacts() -> ArtifactDiscoveryReport:
 
     raw_parts: list[str] = []
     for part in ("TRAIN", "OOS", "OOT", "OOU"):
-        if all((PRIVATE / sub).is_file() for sub in (f"{part}.json", f"features/{part}.parquet")):
+        if all(_safe_is_file(PRIVATE / sub) for sub in (f"{part}.json", f"features/{part}.parquet")):
             raw_parts.append(part)
 
     return ArtifactDiscoveryReport(
