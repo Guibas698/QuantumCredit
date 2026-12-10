@@ -1,0 +1,75 @@
+{
+  "08_01_final_training": {
+    "arquivo_original": "QuantumCredit_08_01_final_training.zip",
+    "sha256": "681c881595b305021b244e9de746fb1c293d39a5b760d2f2997653c47d55a83e",
+    "status": "COMPLETE",
+    "distribuicao": "privada",
+    "contagens": {
+      "failed": 0,
+      "missing_or_pending": 0,
+      "reused_checkpoints": 304,
+      "total_expected": 309,
+      "valid": 309
+    }
+  },
+  "08_02_oos_retrospective": {
+    "arquivo_original": "QuantumCredit_08_02_oos_retrospective.zip",
+    "sha256": "763212e94d70f24f775bd78d8410a3a13ce77433504e9d531c6bf280abc69bf1",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_03_oot_static": {
+    "arquivo_original": "QuantumCredit_08_03_oot_static.zip",
+    "sha256": "dc424f19bc999e0107e4657b68e53c1f9e8e1baf2e82dd39269f128f25d8bb6e",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_04_oot_adaptive": {
+    "arquivo_original": "QuantumCredit_08_04_oot_adaptive.zip",
+    "sha256": "71a0171a463359af63e18cf16e3583f5fb7c9f9f93514324b7e90d3d4ff1aed8",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_05_oou_static": {
+    "arquivo_original": "QuantumCredit_08_05_oou_static.zip",
+    "sha256": "a5e234102b897471cc02f4a0b16ea733619df4d378e92b89f2aeeaac0ce3a86e",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_06_oou_adaptive": {
+    "arquivo_original": "QuantumCredit_08_06_oou_adaptive.zip",
+    "sha256": "a6a22bd0c47180602574f0e0fe8e01bfcffac4da2da288ca48499279c210aab5",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_07_adaptation_ablation": {
+    "arquivo_original": "QuantumCredit_08_07_adaptation_ablation.zip",
+    "sha256": "31790c1d237c1c1d4aed4d5d22155317707692ac72c4d1f329496ef36abe7591",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_08_delayed_supervised_update": {
+    "arquivo_original": "QuantumCredit_08_08_delayed_supervised_update.zip",
+    "sha256": "9ad49f63477043fcbc172cb35ffa8fc0efa0f17e838478c3fd343aee23b599ef",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_09_statistical_inference": {
+    "arquivo_original": "QuantumCredit_08_09_statistical_inference.zip",
+    "sha256": "6592d45237f9fa8eac1d256b8318f3e2ce52da8f95616f7bd15ee444e52bab10",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
+  "08_11_exploratory_075": {
+    "arquivo_original": "QuantumCredit_08_11_exploratory_075.zip",
+    "sha256": "f2fec9b73a3fbe7c83109e1b43e4a18dca4cf76a9f6ef48604eafa60bdcdf944",
+    "status": "complete",
+    "distribuicao": "repositorio"
+  },
+  "08_12_quantum_noise_sensitivity": {
+    "arquivo_original": "QuantumCredit_08_12_quantum_noise_sensitivity.zip",
+    "sha256": "923107cd674380e889d005954b4bc92168691edff669784bf5ea8bf210b1e139",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  }
+}
