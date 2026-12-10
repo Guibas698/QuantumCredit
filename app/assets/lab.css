@@ -1,9 +1,372 @@
-[data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 88% 0%, #12313c 0%, transparent 36%), #0a1421; }
-[data-testid="stSidebar"] { background:#0c1825; border-right:1px solid #263b48; }
-[data-testid="stMainBlockContainer"] { max-width: 1300px; padding-top: 3rem; }
-[data-testid="stMetric"] { border:1px solid #284150; border-top:2px solid #4da7a7; padding:14px 18px; border-radius:8px; background:#101f2e; }
-[data-testid="stMetricValue"] { font-variant-numeric:tabular-nums; color:#e5ffff; }
-.labbrand { font:600 1.25rem system-ui,sans-serif; letter-spacing:-.03em; color:#f0fcff; margin:8px 0 24px; }
-.labbrand span {display:inline-grid;place-items:center;background:#55dbcc;color:#102331;width:34px;height:34px;border-radius:9px;margin-right:8px;}
-h1,h2,h3 {letter-spacing:-.035em;}
-@media(max-width:700px){[data-testid="stMainBlockContainer"]{padding-top:1.4rem;}}
+/* QuantumCredit — Credit Risk Lab · Tema Escuro Analítico Financeiro e Científico */
+
+:root {
+  --qc-bg-canvas: #071019;
+  --qc-bg-sidebar: #0b1623;
+  --qc-bg-surface: #0f1e2f;
+  --qc-bg-elevated: #14263b;
+  --qc-border: #1e354d;
+  --qc-border-strong: #2b4c6b;
+  --qc-cyan: #22d3ee;
+  --qc-cyan-soft: rgba(34, 211, 238, 0.14);
+  --qc-blue: #60a5fa;
+  --qc-positive: #10b981;
+  --qc-positive-bg: rgba(16, 185, 129, 0.12);
+  --qc-warning: #f59e0b;
+  --qc-warning-bg: rgba(245, 158, 11, 0.12);
+  --qc-negative: #ef4444;
+  --qc-negative-bg: rgba(239, 68, 68, 0.12);
+  --qc-text-primary: #f1f5f9;
+  --qc-text-secondary: #cbd5e1;
+  --qc-text-muted: #94a3b8;
+}
+
+[data-testid="stAppViewContainer"] {
+  background: radial-gradient(circle at 86% 0%, rgba(18, 53, 74, 0.42) 0%, transparent 40%), var(--qc-bg-canvas);
+  color: var(--qc-text-primary);
+}
+
+[data-testid="stHeader"] {
+  background: rgba(7, 16, 25, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+[data-testid="stSidebar"] {
+  background: var(--qc-bg-sidebar);
+  border-right: 1px solid var(--qc-border);
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1380px;
+  padding-top: 2.1rem;
+  padding-bottom: 3.5rem;
+}
+
+h1, h2, h3, h4 {
+  color: var(--qc-text-primary);
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+
+/* Marca na Sidebar */
+.qc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 2px 16px 2px;
+  border-bottom: 1px solid var(--qc-border);
+  margin-bottom: 16px;
+}
+
+.qc-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #164e63 0%, #0e7490 100%);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #ecfeff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+}
+
+.qc-brand-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--qc-text-primary);
+  line-height: 1.2;
+}
+
+.qc-brand-sub {
+  font-size: 0.75rem;
+  color: var(--qc-cyan);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Navegação na Sidebar */
+[data-testid="stSidebar"] [role="radiogroup"] {
+  gap: 6px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+  background: rgba(15, 30, 47, 0.65);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+  border-color: var(--qc-border-strong);
+  background: var(--qc-bg-surface);
+}
+
+/* Status Pill */
+.qc-mode-box {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--qc-border);
+  background: var(--qc-bg-surface);
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.qc-mode-box.full {
+  border-left: 3px solid var(--qc-positive);
+}
+
+.qc-mode-box.public {
+  border-left: 3px solid var(--qc-cyan);
+}
+
+.qc-mode-box.error {
+  border-left: 3px solid var(--qc-negative);
+}
+
+.qc-mode-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.qc-mode-box.full .qc-mode-label { color: var(--qc-positive); }
+.qc-mode-box.public .qc-mode-label { color: var(--qc-cyan); }
+.qc-mode-box.error .qc-mode-label { color: var(--qc-negative); }
+
+.qc-mode-desc {
+  font-size: 0.80rem;
+  color: var(--qc-text-secondary);
+  line-height: 1.38;
+}
+
+/* Cabeçalho de Página */
+.qc-hero {
+  background: linear-gradient(180deg, rgba(20, 38, 59, 0.75) 0%, rgba(15, 30, 47, 0.55) 100%);
+  border: 1px solid var(--qc-border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 20px;
+}
+
+.qc-kicker {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--qc-cyan);
+  margin-bottom: 6px;
+}
+
+.qc-hero-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--qc-text-primary);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.03em;
+}
+
+.qc-hero-sub {
+  font-size: 0.95rem;
+  color: var(--qc-text-secondary);
+  line-height: 1.52;
+  margin: 0;
+  max-width: 980px;
+}
+
+.qc-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.qc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--qc-border-strong);
+  background: rgba(11, 22, 35, 0.75);
+  color: var(--qc-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.qc-badge.cyan { border-color: rgba(34, 211, 238, 0.45); color: #a5f3fc; background: var(--qc-cyan-soft); }
+.qc-badge.positive { border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; background: var(--qc-positive-bg); }
+.qc-badge.warning { border-color: rgba(245, 158, 11, 0.45); color: #fde68a; background: var(--qc-warning-bg); }
+.qc-badge.negative { border-color: rgba(239, 68, 68, 0.45); color: #fecaca; background: var(--qc-negative-bg); }
+
+/* Grade de Indicadores (KPI Cards) */
+.qc-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.qc-kpi-card {
+  background: var(--qc-bg-surface);
+  border: 1px solid var(--qc-border);
+  border-top: 2px solid var(--qc-cyan);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.qc-kpi-card.positive { border-top-color: var(--qc-positive); }
+.qc-kpi-card.warning { border-top-color: var(--qc-warning); }
+.qc-kpi-card.negative { border-top-color: var(--qc-negative); }
+.qc-kpi-card.neutral { border-top-color: var(--qc-blue); }
+
+.qc-kpi-label {
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--qc-text-muted);
+  margin-bottom: 6px;
+}
+
+.qc-kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--qc-text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.18;
+  margin-bottom: 6px;
+}
+
+.qc-kpi-sub {
+  font-size: 0.80rem;
+  color: var(--qc-text-secondary);
+  line-height: 1.38;
+}
+
+/* Painéis e Callouts Semânticos */
+.qc-callout {
+  border-radius: 10px;
+  padding: 15px 18px;
+  border: 1px solid var(--qc-border);
+  background: var(--qc-bg-surface);
+  margin-bottom: 16px;
+}
+
+.qc-callout.info { border-left: 3px solid var(--qc-cyan); }
+.qc-callout.positive { border-left: 3px solid var(--qc-positive); background: rgba(16, 185, 129, 0.06); }
+.qc-callout.warning { border-left: 3px solid var(--qc-warning); background: rgba(245, 158, 11, 0.06); }
+.qc-callout.negative { border-left: 3px solid var(--qc-negative); background: rgba(239, 68, 68, 0.06); }
+
+.qc-callout-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--qc-text-primary);
+  margin-bottom: 5px;
+}
+
+.qc-callout-body {
+  font-size: 0.86rem;
+  color: var(--qc-text-secondary);
+  line-height: 1.5;
+}
+
+/* Fluxo do Pipeline Quântico-Clássico */
+.qc-pipeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin: 14px 0 20px 0;
+}
+
+.qc-step {
+  background: var(--qc-bg-surface);
+  border: 1px solid var(--qc-border);
+  border-radius: 9px;
+  padding: 12px 13px;
+  position: relative;
+}
+
+.qc-step.quantum {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: linear-gradient(180deg, rgba(22, 78, 99, 0.25) 0%, rgba(15, 30, 47, 0.9) 100%);
+}
+
+.qc-step-num {
+  font-size: 0.70rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--qc-cyan);
+  margin-bottom: 4px;
+}
+
+.qc-step-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--qc-text-primary);
+  margin-bottom: 4px;
+}
+
+.qc-step-desc {
+  font-size: 0.76rem;
+  color: var(--qc-text-muted);
+  line-height: 1.35;
+}
+
+/* Seções Internas */
+.qc-section-hdr {
+  margin: 18px 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--qc-border);
+}
+
+.qc-section-title {
+  font-size: 1.12rem;
+  font-weight: 650;
+  color: var(--qc-text-primary);
+  margin: 0;
+}
+
+.qc-section-sub {
+  font-size: 0.83rem;
+  color: var(--qc-text-muted);
+  margin: 3px 0 0 0;
+}
+
+/* Ajustes em métricas nativas e abas do Streamlit */
+[data-testid="stMetric"] {
+  border: 1px solid var(--qc-border);
+  border-top: 2px solid var(--qc-cyan);
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--qc-bg-surface);
+}
+
+[data-testid="stMetricValue"] {
+  font-variant-numeric: tabular-nums;
+  color: var(--qc-text-primary);
+}
+
+button[data-baseweb="tab"] {
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+}
+
+@media (max-width: 768px) {
+  [data-testid="stMainBlockContainer"] {
+    padding-top: 1.2rem;
+  }
+  .qc-hero {
+    padding: 16px 18px;
+  }
+  .qc-hero-title {
+    font-size: 1.32rem;
+  }
+}

@@ -1,8 +1,8 @@
 # Contexto Científico e Arquitetura Experimental — `QuantumCredit`
 
-A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 foi autorizada. O Credit Risk Lab está implementado e aguarda validação funcional e homologação pela conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 foi reconstruída como aplicação local independente em Python/Streamlit (`QuantumCredit — Credit Risk Lab`), validada em navegador (modo completo e modo público) e aguarda homologação pela conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
 
-O [protótipo](../app/main.py) e o [notebook 09.01](../notebooks/09_01_prototype_demo.ipynb) usam os resultados homologados. A validação pendente inclui navegação pública, inferência com o cache privado e acesso pelo Colab. O progresso oficial permanece em 8/10.
+O [aplicativo local](../app/main.py) é iniciado no Windows via `setup.bat` (preparação única) e `start.bat` (execução em CPU), consumindo os resultados homologados da Etapa 08 e, quando presente, o pacote privado `08.01` verificado por SHA-256 (com hidratação causal exata via momentos agregados verificados de `08.04`/`08.06`). O [notebook 09.01](../notebooks/09_01_prototype_demo.ipynb) é preservado apenas como registro histórico. O progresso oficial permanece em **8/10**.
 
 ## 1. Visão Geral e Fronteira de Escopo
 

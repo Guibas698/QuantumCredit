@@ -1,8 +1,32 @@
 # Transferência entre agentes — QuantumCredit
 
-A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 foi autorizada. O Credit Risk Lab está implementado e aguarda validação funcional e homologação pela conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
+A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026. Progresso oficial **8/10**. A Etapa 09 (**QuantumCredit — Credit Risk Lab**) foi reconstruída como aplicação local independente para Windows, validada em navegador real (modo completo com inferência privada e modo público `QC_PUBLIC_ONLY=1`) e aguarda homologação pela conversa principal. [Parecer](reports/PARECER_HOMOLOGACAO_ETAPA_08.md) · [Relatório corrigido](reports/STAGE_08_REPORT.md)
 
-O [protótipo](../app/main.py) e o [notebook 09.01](../notebooks/09_01_prototype_demo.ipynb) usam os resultados homologados. A validação pendente inclui navegação pública, inferência com o cache privado e acesso pelo Colab. O progresso oficial permanece em 8/10.
+## Registro atual (Google Antigravity, 10/12/2026)
+
+- **1. Data da última atualização:** 2026-12-10 (BRT / UTC-3)
+- **2. Agente responsável pela última execução:** Google Antigravity
+- **3. Branch e commit de referência:** Branch `main` | Remoto `origin`: `https://github.com/Guibas698/QuantumCredit.git` | Base anterior: `2e262f3f5e9994986eb00ab76ef05bc5ac771633` | Manifesto científico preservado intacto (`c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`). `QuantumAML` preservado intocado.
+- **4. Etapa e tarefa atuais:** **Etapa 09 (`Credit Risk Lab`) reconstruída e validada localmente — `Aguardando homologação`** (progresso oficial permanece **8/10**; Etapa 10 não iniciada).
+- **5. Objetivo da tarefa:** Reconstruir integralmente a camada de aplicação da Etapa 09 como software Python/Streamlit + Plotly local no Windows (execução em CPU, sem Colab obrigatório), resolver o erro de ambiente/espaço em disco, preservar integralmente os experimentos homologados da Etapa 08 e validar a interface real no navegador.
+- **6. Atividades concluídas:**
+  - Diagnóstico da limitação física do volume `C:` (espaço livre crítico) e criação de ambiente virtual dedicado fora do OneDrive em `C:\Users\games\.quantumcredit_venv` (`--system-site-packages`, `plotly 6.9.0`, `scikit-learn 1.6.1`, `streamlit 1.67.0`, com compactação NTFS transparente sem apagar arquivos do usuário).
+  - Reconstrução modular de `app/`: `config.py`, `assets/lab.css`, `components/design.py`, `services/artifacts.py`, `services/results.py`, `services/inference.py`, `check_env.py`, `main.py` e os cinco módulos (`views/dashboard.py`, `views/risk.py`, `views/temporal.py`, `views/quantum.py`, `views/science.py`).
+  - Implementação de descoberta automática e verificação criptográfica `SHA-256` do pacote privado `QuantumCredit_08_01_final_training.zip`, carregamento sob demanda por estimador (`@lru_cache`), hidratação causal exata (`erro 0.0` em `float64`) via momentos agregados verificados (`08.04`/`08.06`) e Raio-X ao vivo do pipeline (`z-scores`, PCA 6D, ângulos `θ` estáticos vs. adaptados e 11 observáveis `⟨Z⟩`/`⟨ZZ⟩`).
+  - Criação de `requirements-app.txt`, atualização de `app/requirements.txt` e scripts Windows `setup.bat` e `start.bat`.
+  - Validação real no navegador em `http://localhost:8501` (5 módulos, 0 exceções, simulação ao vivo em `M1`–`M4`) e `http://localhost:8502` (modo público `QC_PUBLIC_ONLY=1`).
+- **7. Atividades parcialmente concluídas:** Nenhuma pendência técnica na Etapa 09; aguarda homologação da conversa principal.
+- **8. Arquivos criados ou modificados:** `app/config.py`, `app/assets/lab.css`, `app/components/design.py`, `app/services/artifacts.py`, `app/services/results.py`, `app/services/inference.py`, `app/check_env.py`, `app/main.py`, `app/views/{dashboard,risk,temporal,quantum,science}.py`, `app/requirements.txt`, `requirements-app.txt`, `setup.bat`, `start.bat`, `README.md`, `docs/DECISIONS.md`, `docs/CHECKLIST.md`, `docs/CONTEXT.md`, `docs/HANDOFF.md`. *(Arquivos em `src/`, `configs/`, `results/` e `resultados_experimentos_colab/` permaneceram 100% intocados).*
+- **9. Comandos relevantes executados:** `cmd /c setup.bat`, validação CLI de inferência (`simulate_contract`) e modo público, execução do servidor Streamlit (`8501` e `8502`) e inspeção automatizada no navegador.
+- **10. Testes realizados:** Verificação de `stage08.verify()`, imports do ambiente virtual, execução de `setup.bat`, inferência real em `controlled_M1..M4` + `controlled_R4a/R5a/R7a`, verificação de `QC_PUBLIC_ONLY=1` e renderização real dos 5 módulos no navegador com zero exceções.
+- **11. Resultados efetivamente obtidos:** Aplicação local operacional em modo completo e público, preservando integralmente os achados homologados da Etapa 08 (5/8 contrastes com superioridade em Brier + NI em AP, 0/8 superioridade em AP após Holm, 2/8 NI em ambas, `C5` inferioridade, ausência de vantagem quântica e distinção obrigatória de BSS em `RQ2`).
+- **12. Localização dos artefatos:** Repositório em `C:\Users\games\OneDrive\Documentos\quantica_artigos`; pacote privado homologado `08.01` localizado em `C:\Users\games\Downloads\QuantumCredit_Etapa_08\ZIPs_completos\QuantumCredit_08_01_final_training.zip` (`SHA-256: 681c881595b305021b244e9de746fb1c293d39a5b760d2f2997653c47d55a83e`); ambiente virtual em `C:\Users\games\.quantumcredit_venv`.
+- **13. Experimentos pendentes no Colab:** Nenhum. Todas as etapas científicas (01–08) estão concluídas e homologadas; a Etapa 09 é software local em CPU.
+- **14. Erros conhecidos:** Espaço físico muito reduzido no volume `C:` do usuário (`~28–68 MiB` livres; cache HTTP do pip em `AppData\Local\pip\Cache` ocupa `~787 MB`, não apagado por regra de segurança — o usuário pode executar `python -m pip cache purge` se desejar liberar espaço).
+- **15. Bloqueadores:** Nenhum bloqueador de software; aguarda-se apenas a homologação da Etapa 09 pela conversa principal.
+- **16. Próxima ação autorizada:** Submeter o protótipo reconstruído da Etapa 09 à homologação da conversa principal (não iniciar a Etapa 10 sem autorização).
+- **17. Critérios de aceite ainda pendentes:** Homologação formal da Etapa 09 pela conversa principal (`8/10 → 9/10`).
+- **18. Alterações locais não commitadas:** Sincronizadas em `origin/main` após o commit da Etapa 09 (mantendo arquivos privados fora do Git conforme `.gitignore`).
 
 ## Registro anterior (Antigravity, 07/12/2026)
 

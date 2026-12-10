@@ -1,0 +1,8 @@
+# Dependências essenciais para execução pública do QuantumCredit — Credit Risk Lab
+# (Dashboard, Laboratório Temporal, Resultados Científicos e Diagramas Plotly)
+streamlit>=1.42,<2.0
+plotly>=6.0,<7.0
+pandas>=2.2,<3.0
+numpy>=2.0,<3.0
+pyarrow>=18.0
+packaging>=24.0

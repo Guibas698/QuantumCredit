@@ -64,3 +64,11 @@ A conversa principal homologou a Etapa 08 com ressalva documental em 10/12/2026.
 ## DEC-042 — Protótipo científico da Etapa 09
 
 A conversa principal autorizou o Credit Risk Lab em Streamlit. A demonstração pública usa agregados homologados. A inferência privada usa a assinatura registrada do 08.01, pipelines congelados e históricos permitidos pela Etapa 08. A homologação depende da avaliação funcional do protótipo.
+
+## DEC-043 — Reconstrução local do Credit Risk Lab e hidratação causal exata por momentos agregados (10/12/2026)
+
+- **Agente:** Google Antigravity
+- **Decisão:** Reconstruir a camada de aplicação da Etapa 09 (`app/`) como software local independente para Windows (`Python + Streamlit + Plotly`, execução em CPU via `setup.bat` e `start.bat`, mantendo `notebooks/09_01_prototype_demo.ipynb` apenas como registro histórico), com carregamento sob demanda por modelo (`@lru_cache`), descoberta automática de `QuantumCredit_08_01_final_training.zip` com validação criptográfica `SHA-256` obrigatória e hidratação causal dos modelos adaptativos (`OOT`/`OOU`) a partir dos `effective_moments` agregados verificados em `08.04`/`08.06` (com suporte opcional a `stage08_private` via `QC_WORK_ROOT`).
+- **Justificativa:** Eliminar dependência de Google Colab e de gigabytes de partições brutas locais, resolver a falha de instalação em disco reduzido (`OSError 28` / `plotly` ausente / incompatibilidade `scikit-learn 1.9.1` vs `1.6.1`) e elevar a interface ao padrão de produto financeiro/científico mantendo 100% de fidelidade ao motor `src/` e ao manifesto `c20ded829dbe6cf7aa6adf8bdd756701dd9bd62e44c2d74d369f32b49520be4f`.
+- **Evidências:** Equivalência numérica exata (`erro 0.0` em `float64`) comprovada entre hidratação por momentos agregados verificados e histórico bruto; validação real no navegador em `http://localhost:8501` (modo completo, 5 módulos, 0 exceções) e `http://localhost:8502` (`QC_PUBLIC_ONLY=1`).
+- **Alternativas descartadas:** Exigir Google Colab ou `stage08_private` completo localmente; reinstalar bibliotecas indiscriminadamente no disco `C:` com espaço crítico; alterar modelos, resultados homologados ou manifesto da Etapa 08.

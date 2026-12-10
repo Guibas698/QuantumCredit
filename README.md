@@ -6,30 +6,48 @@ Repositório científico compartilhado para desenvolvimento colaborativo entre *
 
 ## QuantumCredit — Credit Risk Lab
 
-O protótipo Streamlit explora as safras do FM12 Red, os oito contrastes confirmatórios e o circuito QFM_NC_2L. A fonte pública é o ZIP agregado da consolidação 08.10, verificado contra o inventário. A interpretação da RQ2 vem do relatório científico corrigido.
+Aplicação local independente em **Python + Streamlit + Plotly** (execução em CPU no Windows, sem Google Colab obrigatório) para exploração científica dos resultados homologados da Etapa 08 e simulação acadêmica sob demanda nos estimadores reais da Etapa 08.
 
-### Executar no computador
+### Estrutura local do protótipo
 
-Com Python 3.12 ou 3.13, abra um terminal na raiz do repositório e crie um ambiente dedicado.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r app/requirements.txt
-python -m streamlit run app/main.py
+```text
+QuantumCredit/
+├── app/                   # Interface modular (5 módulos, serviços de artefatos/resultados/inferência)
+├── src/                   # Motor científico congelado (Etapas 02–08, assinatura c20ded82...)
+├── configs/               # Manifestos e configurações experimentais
+├── results/               # Agregados compactos versionados
+├── artifacts/private/     # Pasta local ignorada pelo Git para o pacote privado 08.01 (opcional)
+├── requirements-app.txt   # Dependências enxutas do modo público
+├── setup.bat              # Preparação inicial única no Windows
+└── start.bat              # Inicialização rápida do Credit Risk Lab
 ```
 
-Em Linux ou macOS, ative o ambiente com `source .venv/bin/activate`. Acesse `http://127.0.0.1:8501`. O modo público funciona com os arquivos versionados. Use `QC_PUBLIC_ONLY=1` para restringir uma instalação aos resultados agregados.
+### Execução rápida no Windows (recomendado)
 
-### Inferência privada
+1. Execute **`setup.bat`** uma única vez (localiza o Python, cria o ambiente virtual dedicado `%USERPROFILE%\.quantumcredit_venv`, instala seletivamente apenas pacotes ausentes/divergentes preservando `scikit-learn==1.6.1` e valida imports e assinatura do manifesto).
+2. Execute **`start.bat`** para abrir o servidor local.
+3. Acesse **`http://localhost:8501`** no navegador.
 
-Na sua máquina ou sessão privada, configure `QC_WORK_ROOT` apontando para a pasta QuantumCredit que contém `stage08_private/` da Etapa 08. O app busca o ZIP original do 08.01 em `results/stage08/<assinatura>/` sob essa raiz e no caminho de equipe definido em `configs/stage08_operations.json`. Para um ZIP guardado em outro local, configure `QC_MODEL_ZIP` com o caminho completo. No PowerShell, use `$env:QC_WORK_ROOT = 'C:\caminho\QuantumCredit'` e, se necessário, `$env:QC_MODEL_ZIP = 'C:\caminho\QuantumCredit_08_01_final_training.zip'` antes de iniciar o Streamlit.
+### Execução manual pelo terminal
 
-O cache preparado inclui os metadados de partição, covariáveis e desfechos de TRAIN usados na hidratação. Para adaptação, a safra escolhida determina o trimestre histórico e o cache adicional necessário. Os controles RBF e polinomial incluem versões controladas e otimizadas. A interface mantém os modelos em memória privada e exibe somente estimativas para o cenário hipotético inserido. Reserve o modo completo para sessões privadas na interface local.
+```powershell
+# Preparação (uma vez)
+.\setup.bat
 
-### Demonstração no Colab
+# Execução manual com o ambiente virtual dedicado
+& "$env:USERPROFILE\.quantumcredit_venv\Scripts\python.exe" -m streamlit run app\main.py
 
-Abra o [notebook 09.01](https://colab.research.google.com/github/Guibas698/QuantumCredit/blob/main/notebooks/09_01_prototype_demo.ipynb) e execute as células. O Drive vem habilitado. A demonstração embutida mostra inferência quando os artefatos privados são válidos, além da transformação angular e dos contrastes reais. A interface Streamlit pode ser aberta pelo proxy da própria sessão do Colab; disponibilidade de iframe e WebSocket depende do ambiente. A demonstração embutida funciona independentemente do proxy.
+# Para forçar o modo público (somente agregados versionados no GitHub):
+$env:QC_PUBLIC_ONLY = "1"
+& "$env:USERPROFILE\.quantumcredit_venv\Scripts\python.exe" -m streamlit run app\main.py
+```
+
+### Modo Público vs. Inferência Privada (Simulador de Risco)
+
+- **Modo Público:** Funciona imediatamente com os 11 pacotes agregados versionados em `resultados_experimentos_colab/etapa_08/` (todos verificados por `SHA-256`). Os módulos *Visão geral*, *Laboratório temporal*, *Laboratório quântico* e *Resultados científicos* operam integralmente; o *Simulador de risco* informa exatamente qual pacote baixar.
+- **Modo Completo (Inferência Ao Vivo):** Coloque o arquivo privado homologado **`QuantumCredit_08_01_final_training.zip`** (`SHA-256`: `681c881595b305021b244e9de746fb1c293d39a5b760d2f2997653c47d55a83e`) em `artifacts/private/` (ou aponte `QC_MODEL_ZIP` / `QC_ARTIFACTS_DIR`). O sistema também detecta automaticamente cópias verificadas em `Downloads`. Não é necessário baixar os datasets brutos (`TRAIN.parquet`, `OOT.parquet`, `OOU.parquet`): a adaptação causal utiliza os momentos agregados verificados de `08.04`/`08.06` com equivalência numérica exata (`erro 0.0` em `float64`), mantendo suporte opcional a `stage08_private` via `QC_WORK_ROOT`.
+
+> **Registro histórico:** O [notebook 09.01](notebooks/09_01_prototype_demo.ipynb) criado na primeira iteração permanece preservado apenas como registro histórico, fora do fluxo oficial de execução local.
 
 ## Governança e Navegação Rápida
 

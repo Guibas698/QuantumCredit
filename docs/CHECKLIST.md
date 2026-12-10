@@ -132,3 +132,16 @@ Seis testes locais adicionais cobrem busca, retomada, folds, fallback de GPU e i
 | **08.11** | `08_11_exploratory_075.ipynb` (`04/classic`, `05/original`, `06/hybrid`, `07/hybrid` + controles do lock) | `Homologada` | Pacote completo registrado no inventário |
 | **08.12** | `08_12_quantum_noise_sensitivity.ipynb` (ruído Kraus e shots finitos em `QFM_NC_2L`) | `Homologada` | Pacote completo registrado no inventário |
 | **08.10** | `08_10_consolidation.ipynb` (`QuantumCredit_08_consolidation.zip` + `STAGE_08_REPORT.md` sem retreino) | `Homologada` | Pacote completo registrado no inventário |
+
+---
+
+## Etapa 09 — Protótipo Científico Local (`QuantumCredit — Credit Risk Lab`)
+
+**Estado geral da Etapa 09:** `Aguardando homologação` *(progresso oficial permanece **8/10** até homologação pela conversa principal; Etapa 10 não iniciada).*
+
+| Tarefa | Descrição | Estado | Evidência |
+|---|---|---|---|
+| **09.1** | Ambiente virtual dedicado (`C:\Users\games\.quantumcredit_venv`), `requirements-app.txt`, `setup.bat` e `start.bat` | `Testada` | `setup.bat` aprovado (`streamlit 1.67.0`, `plotly 6.9.0`, `scikit-learn 1.6.1`), manifesto `c20ded82...` verificado |
+| **09.2** | Reconstrução dos 5 módulos (*Visão geral*, *Simulador de risco*, *Laboratório temporal*, *Laboratório quântico*, *Resultados científicos*) | `Testada` | Todos os 5 módulos renderizados em navegador real (`http://localhost:8501`) com `0` exceções |
+| **09.3** | Inferência privada sob demanda (`08.01` verificado SHA-256) com hidratação causal exata por momentos agregados (`08.04`/`08.06`) e modo público (`QC_PUBLIC_ONLY=1`) | `Testada` | Inferência real validada em `M1`–`M4` + controles (`R4a`, `R5a`, `R7a`) e fallback público validado em `http://localhost:8502` |
+| **09.4** | Homologação final da Etapa 09 pela conversa principal | `Aguardando homologação` | Publicado no GitHub e submetido à conferência científica |
