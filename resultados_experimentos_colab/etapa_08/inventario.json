@@ -60,6 +60,12 @@
     "status": "COMPLETE",
     "distribuicao": "repositorio"
   },
+  "08_10_consolidation": {
+    "arquivo_original": "QuantumCredit_08_consolidation.zip",
+    "sha256": "b8a501803c2030ab56784cc9a9198c48b88aaab5c4a69db56e8d01bc8a1304a1",
+    "status": "COMPLETE",
+    "distribuicao": "repositorio"
+  },
   "08_11_exploratory_075": {
     "arquivo_original": "QuantumCredit_08_11_exploratory_075.zip",
     "sha256": "f2fec9b73a3fbe7c83109e1b43e4a18dca4cf76a9f6ef48604eafa60bdcdf944",
