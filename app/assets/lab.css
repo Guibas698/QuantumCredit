@@ -31,6 +31,11 @@
   backdrop-filter: blur(8px);
 }
 
+[data-testid="stAppDeployButton"],
+.stAppDeployButton {
+  display: none !important;
+}
+
 [data-testid="stSidebar"] {
   background: var(--qc-bg-sidebar);
   border-right: 1px solid var(--qc-border);
@@ -91,11 +96,14 @@ h1, h2, h3, h4 {
 /* Navegação na Sidebar */
 [data-testid="stSidebar"] [role="radiogroup"] {
   gap: 6px;
+  width: 100%;
 }
 
 [data-testid="stSidebar"] [role="radiogroup"] label {
+  width: 100%;
+  box-sizing: border-box;
   background: rgba(15, 30, 47, 0.65);
-  border: 1px solid transparent;
+  border: 1px solid rgba(30, 53, 77, 0.55);
   border-radius: 8px;
   padding: 9px 12px;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -104,6 +112,11 @@ h1, h2, h3, h4 {
 [data-testid="stSidebar"] [role="radiogroup"] label:hover {
   border-color: var(--qc-border-strong);
   background: var(--qc-bg-surface);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.14) 0%, rgba(15, 30, 47, 0.92) 100%);
 }
 
 /* Status Pill */
@@ -280,8 +293,8 @@ h1, h2, h3, h4 {
 /* Fluxo do Pipeline Quântico-Clássico */
 .qc-pipeline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  gap: 9px;
   margin: 14px 0 20px 0;
 }
 

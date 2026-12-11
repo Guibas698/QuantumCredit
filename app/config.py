@@ -166,7 +166,7 @@ MODEL_META: dict[str, dict[str, str]] = {
         "title": "R0 — Classificador Dummy (Prevalência de TRAIN)",
         "family": "Referência basal",
         "regime": "Estático",
-        "desc": "Prediz constantemente a prevalência histórica observada em TRAIN 2016 (1,531%).",
+        "desc": "Prediz constantemente a prevalência histórica observada em TRAIN 2016 (1,153%).",
     },
     "R1s": {
         "short": "R1s · XGBoost Estático",
@@ -238,6 +238,122 @@ MODEL_META: dict[str, dict[str, str]] = {
         "regime": "Adaptativo parcial",
         "desc": "Mantém o ramo clássico estático e adapta somente os 6 ângulos de entrada do circuito QFM_NC_2L.",
     },
+    "M2_E0": {
+        "short": "M2_E0 · Clássico Estático (α=0)",
+        "title": "M2_E0 — Ablação Clássica Estática (Sem Recentragem)",
+        "family": "Ablação temporal",
+        "regime": "E0 · Estático",
+        "desc": "Mantém momentos congelados de TRAIN no ramo linear clássico (equivalente funcional a M1).",
+    },
+    "M2_E1": {
+        "short": "M2_E1 · Clássico Recentragem Integral",
+        "title": "M2_E1 — Ablação Clássica de Recentragem Causal Integral (α=1)",
+        "family": "Ablação temporal",
+        "regime": "E1 · Integral",
+        "desc": "Substitui integralmente média e desvio do ramo clássico pelo trimestre histórico elegível.",
+    },
+    "M2_E3": {
+        "short": "M2_E3 · Clássico Lote Transdutivo",
+        "title": "M2_E3 — Sensibilidade Clássica Transdutiva no Lote Contemporâneo",
+        "family": "Sensibilidade transdutiva",
+        "regime": "E3 · Transdutivo",
+        "desc": "Estima momentos do ramo linear no próprio lote avaliado (análise separada).",
+    },
+    "M1_enriched": {
+        "short": "M1_enriched · Reamostrado + Elkan",
+        "title": "M1_enriched — Clássico com Subamostragem Enriquecida e Correção Bayes/Elkan",
+        "family": "Ablação de amostragem",
+        "regime": "Estático",
+        "desc": "Treinado em subamostra balanceada com correção analítica de prior para a prevalência natural.",
+    },
+    "controlled_R3a": {
+        "short": "R3a · Quântico Isolado Adaptativo",
+        "title": "R3a — Observáveis Quânticos Isolados Adaptativos (Controlado)",
+        "family": "Controle quântico",
+        "regime": "Adaptativo causal (α=0,5)",
+        "desc": "Classificador alimentado apenas pelos 11 observáveis Z/ZZ com codificação angular adaptativa.",
+    },
+    "R2": {
+        "short": "R2 · PCA 6D (Otimizado)",
+        "title": "R2 — Projeção Linear PCA 6D Isolada (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Estático",
+        "desc": "Projeção PCA de 6 componentes sob seleção individual de regularização.",
+    },
+    "R3s": {
+        "short": "R3s · Quântico Isolado (Otimizado)",
+        "title": "R3s — Observáveis Quânticos Isolados Estático (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Estático",
+        "desc": "Circuito QFM_NC_2L isolado sob seleção individual de hiperparâmetros.",
+    },
+    "R3a": {
+        "short": "R3a · Quântico Isolado Adapt. (Otimizado)",
+        "title": "R3a — Observáveis Quânticos Isolados Adaptativo (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Adaptativo causal",
+        "desc": "Circuito QFM_NC_2L isolado adaptativo sob seleção individual de hiperparâmetros.",
+    },
+    "R4s": {
+        "short": "R4s · RBF Estático (Otimizado)",
+        "title": "R4s — Controle RBF Estático (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Estático",
+        "desc": "Controle RBF estático sob seleção individual de hiperparâmetros.",
+    },
+    "R5s": {
+        "short": "R5s · Polinomial Estático (Otimizado)",
+        "title": "R5s — Controle Polinomial Estático (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Estático",
+        "desc": "Controle polinomial grau 2 estático sob seleção individual de hiperparâmetros.",
+    },
+    "R6s": {
+        "short": "R6s · Trig. 1L Estático (Otimizado)",
+        "title": "R6s — Equivalente Trigonométrico 1L Estático (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Estático",
+        "desc": "Equivalente analítico 1L estático sob seleção individual de hiperparâmetros.",
+    },
+    "R6a": {
+        "short": "R6a · Trig. 1L Adaptativo (Otimizado)",
+        "title": "R6a — Equivalente Trigonométrico 1L Adaptativo (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Adaptativo causal",
+        "desc": "Equivalente analítico 1L adaptativo sob seleção individual de hiperparâmetros.",
+    },
+    "R7s": {
+        "short": "R7s · Sem Emaranhamento Est. (Otimizado)",
+        "title": "R7s — Circuito Produto Sem Emaranhamento Estático (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Estático",
+        "desc": "Circuito sem CNOT estático sob seleção individual de hiperparâmetros.",
+    },
+    "R7a": {
+        "short": "R7a · Sem Emaranhamento Adapt. (Otimizado)",
+        "title": "R7a — Circuito Produto Sem Emaranhamento Adaptativo (Otimizado)",
+        "family": "Controle complementar",
+        "regime": "Adaptativo causal",
+        "desc": "Circuito sem CNOT adaptativo sob seleção individual de hiperparâmetros.",
+    },
+}
+
+EXPLORATORY_075_LABELS: dict[str, tuple[str, str]] = {
+    "explore_04_classic": ("07.5 · LogReg Clássico (04/classic)", "07.5 [Candidato 04/classic] — Regressão Logística Otimizada"),
+    "explore_04_hybrid": ("07.5 · LogReg Híbrido (04/hybrid)", "07.5 [Controle Lock 04] — Regressão Logística Híbrida Pareada"),
+    "explore_04_trig": ("07.5 · LogReg Trigonométrico (04/trig)", "07.5 [Controle Lock 04] — Regressão Logística Trigonométrica"),
+    "explore_05_original": ("07.5 · XGBoost Base (05/original)", "07.5 [Candidato 05/original] — XGBoost Clássico Otimizado"),
+    "explore_05_matched_derived": ("07.5 · XGBoost Derivadas (05/derived)", "07.5 [Controle Lock 05] — XGBoost com Features Financeiras Derivadas"),
+    "explore_05_matched_hybrid": ("07.5 · XGBoost Híbrido (05/hybrid)", "07.5 [Controle Lock 05] — XGBoost Híbrido Pareado"),
+    "explore_05_matched_trig": ("07.5 · XGBoost Trig. (05/trig)", "07.5 [Controle Lock 05] — XGBoost com Controle Trigonométrico"),
+    "explore_06_hybrid": ("07.5 · CatBoost Híbrido (06/hybrid)", "07.5 [Candidato 06/hybrid] — CatBoost Híbrido Selecionado"),
+    "explore_06_classic": ("07.5 · CatBoost Clássico (06/classic)", "07.5 [Controle Lock 06] — CatBoost Clássico Melhor da Grade"),
+    "explore_06_matched_hybrid": ("07.5 · CatBoost Híbrido Pareado", "07.5 [Controle Lock 06] — CatBoost Híbrido Pareado"),
+    "explore_06_classic_same_hp": ("07.5 · CatBoost Clássico Mesmos HPs", "07.5 [Controle Lock 06] — CatBoost Clássico com Mesmos Hiperparâmetros"),
+    "explore_07_hybrid": ("07.5 · LightGBM Híbrido (07/hybrid)", "07.5 [Candidato 07/hybrid] — LightGBM Híbrido Selecionado"),
+    "explore_07_classic": ("07.5 · LightGBM Clássico (07/classic)", "07.5 [Controle Lock 07] — LightGBM Clássico Melhor da Grade"),
+    "explore_07_matched_hybrid": ("07.5 · LightGBM Híbrido Pareado", "07.5 [Controle Lock 07] — LightGBM Híbrido Pareado"),
+    "explore_07_classic_same_hp": ("07.5 · LightGBM Clássico Mesmos HPs", "07.5 [Controle Lock 07] — LightGBM Clássico com Mesmos Hiperparâmetros"),
 }
 
 
@@ -245,8 +361,11 @@ def model_label(name: str, short: bool = False) -> str:
     meta = MODEL_META.get(name)
     if meta:
         return meta["short"] if short else meta["title"]
-    if name.startswith("exp075_"):
-        return name.replace("exp075_", "07.5 · ")
+    exp_meta = EXPLORATORY_075_LABELS.get(name)
+    if exp_meta:
+        return exp_meta[0] if short else exp_meta[1]
+    if name.startswith(("exp075_", "explore_")):
+        return name.replace("exp075_", "07.5 · ").replace("explore_", "07.5 · ")
     return name
 
 
@@ -416,7 +535,7 @@ CATEGORICAL_SPECS: dict[str, dict[str, str]] = {
     "loan_purpose": {
         "label": "Finalidade da operação de crédito",
         "default": "purc",
-        "help": "ingrediente contratual de originação: compra ou modalidade de refinanciamento.",
+        "help": "Enquadramento contratual de originação: compra ou modalidade de refinanciamento.",
         "group": "origination",
     },
     "origination_channel": {

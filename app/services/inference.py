@@ -8,7 +8,6 @@ from functools import lru_cache
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
-import joblib
 import numpy as np
 import pandas as pd
 from packaging.version import Version
@@ -22,16 +21,23 @@ from config import (
     PRIVATE,
     model_label,
 )
-from services.artifacts import ArtifactIntegrityError, discover_artifacts
+from services.artifacts import ArtifactIntegrityError, discover_artifacts, read_verified_stage08_zip
 from services.results import adaptive_effective_moments, table
 
 
-def check_runtime_compatibility(expected_runtime: dict[str, str] | None = None) -> tuple[bool, str]:
-    """Verifica compatibilidade de ABI para desserialização segura dos estimadores scikit-learn 1.6.1."""
+def check_runtime_compatibility(expected_runtime: dict[str, str] | None = None) -> tuple[bool, str, bool]:
+    """Verifica compatibilidade de ABI para desserialização segura dos estimadores scikit-learn 1.6.1.
+
+    Retorna `(abi_ok, mensagem, is_version_conflict)`.
+    """
     try:
         sk_ver = version("scikit-learn")
     except PackageNotFoundError:
-        return False, "Biblioteca scikit-learn não instalada no ambiente virtual."
+        return (
+            False,
+            "Runtime essencial ativo (scikit-learn/joblib não instalados). Execute setup.bat para habilitar inferência privada.",
+            False,
+        )
 
     req_sk = (expected_runtime or {}).get("scikit-learn", "1.6.1")
     if sk_ver != req_sk:
@@ -39,22 +45,23 @@ def check_runtime_compatibility(expected_runtime: dict[str, str] | None = None) 
             False,
             f"Versão de scikit-learn ({sk_ver}) incompatível com os estimadores serializados ({req_sk}). "
             f"Execute setup.bat para alinhar scikit-learn=={req_sk}.",
+            True,
         )
 
     for pkg, min_major in (("numpy", 2), ("pandas", 2), ("scipy", 1), ("joblib", 1)):
         try:
             v = Version(version(pkg))
             if v.major != min_major:
-                return False, f"Versão principal incompatível de {pkg} ({v}); esperado {min_major}.x."
+                return False, f"Versão principal incompatível de {pkg} ({v}); esperado {min_major}.x.", True
         except PackageNotFoundError:
-            return False, f"Dependência científica ausente: {pkg}."
-    return True, f"scikit-learn {sk_ver} · ABI verificada"
+            return False, f"Dependência científica opcional ausente ({pkg}). Execute setup.bat para instalar.", False
+    return True, f"scikit-learn {sk_ver} · ABI verificada", False
 
 
 def runtime_status() -> dict[str, Any]:
     """Retorna diagnóstico leve de prontidão sem carregar estimadores na inicialização."""
     disc = discover_artifacts()
-    abi_ok, abi_msg = check_runtime_compatibility()
+    abi_ok, abi_msg, is_conflict = check_runtime_compatibility()
 
     if disc.public_only_forced:
         return {
@@ -101,10 +108,20 @@ def runtime_status() -> dict[str, Any]:
         }
 
     if not abi_ok:
+        if is_conflict:
+            return {
+                "mode": "error",
+                "ready": False,
+                "badge": "Dependência Incompatível",
+                "detail": abi_msg,
+                "discovery": disc,
+                "abi_ok": abi_ok,
+                "abi_msg": abi_msg,
+            }
         return {
-            "mode": "error",
+            "mode": "public",
             "ready": False,
-            "badge": "Dependência Incompatível",
+            "badge": "Modo Público · Pacote Essencial",
             "detail": abi_msg,
             "discovery": disc,
             "abi_ok": abi_ok,
@@ -131,8 +148,6 @@ def runtime_status() -> dict[str, Any]:
 @lru_cache(maxsize=1)
 def _verified_training_archive() -> tuple[dict[str, Any], dict[str, bytes]]:
     """Valida SHA-256 externo e manifesto interno SHA-256 do pacote 08.01 uma única vez sob demanda."""
-    from stage08_colab import read_verified_zip
-
     disc = discover_artifacts()
     if disc.public_only_forced or disc.private_zip_path is None:
         raise FileNotFoundError("Pacote privado QuantumCredit_08_01_final_training.zip indisponível.")
@@ -144,9 +159,9 @@ def _verified_training_archive() -> tuple[dict[str, Any], dict[str, bytes]]:
     if hashlib.sha256(raw_bytes).hexdigest() != expected_sha:
         raise ArtifactIntegrityError("Assinatura SHA-256 do pacote 08.01 divergente durante leitura.")
 
-    report, members = read_verified_zip(io.BytesIO(raw_bytes))
+    report, members = read_verified_stage08_zip(raw_bytes)
     runtime_loaded = report["dependencies"]["_runtime_audit"]["loaded_in_memory"]
-    abi_ok, abi_msg = check_runtime_compatibility(runtime_loaded)
+    abi_ok, abi_msg, _ = check_runtime_compatibility(runtime_loaded)
     if not abi_ok:
         raise ValueError(abi_msg)
     return report, members
@@ -167,8 +182,10 @@ def available_full_models() -> list[str]:
 @lru_cache(maxsize=20)
 def load_single_model(model_name: str) -> dict[str, Any]:
     """Carrega e audita sob demanda um único estimador serializado (full, seed=202603)."""
+    import joblib
     import stage08 as stage
 
+    stage.verify()
     report, members = _verified_training_archive()
     member_key = f"trained_models/{model_name}__full_202603.joblib"
     if member_key not in members:
@@ -267,13 +284,21 @@ def _apply_verified_aggregate_moments(
     cloned_est = dict(est)
     active_pipe = deepcopy(est["pipe"])
     for sub in prep.frozen._iter_estimators(active_pipe):
-        if isinstance(sub, prep.frozen.AdaptiveLinearStandardizer) and "linear" in eff:
+        if (
+            isinstance(sub, prep.frozen.AdaptiveLinearStandardizer)
+            and sub.mode in prep.frozen.NONSTATIC_HISTORY_MODES
+            and "linear" in eff
+        ):
             mu_eff, sig_eff = eff["linear"]
             sub.mode = "causal_full"
             sub.ref_mu_ = np.asarray(mu_eff, dtype=np.float64)
             sub.ref_sigma_ = np.asarray(sig_eff, dtype=np.float64)
             sub.history_updated_ = True
-        elif isinstance(sub, stage03.AdaptiveAngularEncoder) and "angular" in eff:
+        elif (
+            isinstance(sub, stage03.AdaptiveAngularEncoder)
+            and sub.mode in prep.frozen.NONSTATIC_HISTORY_MODES
+            and "angular" in eff
+        ):
             mu_eff, sig_eff = eff["angular"]
             sub.mode = "causal_full"
             sub.ref_mu_ = np.asarray(mu_eff, dtype=np.float64)
